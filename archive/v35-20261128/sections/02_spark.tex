@@ -1,0 +1,127 @@
+% ===== PHẦN 2A – Người 2: Trần Xuân Vũ =====
+\section{2A. Spark: nền tảng và thực thi}
+\begin{frame}[t]{2A. Spark – nền tảng và thực thi}
+\usebeamerfont{normal text}
+\PipelineBar{2}
+\begin{block}{Nội dung phần này}
+\begin{itemize}
+\item Tổng quan; kiến trúc và tài nguyên
+\item Cài đặt và chạy PySpark
+\item RDD, phân vùng và cơ chế thực thi
+\end{itemize}
+\end{block}
+\vfill\PartMap
+\end{frame}
+
+\begin{frame}[t]{Spark – bộ máy tính toán phân tán}
+\usebeamerfont{normal text}
+\begin{sparkcompact}
+\PipelineBar{2}
+\begin{block}{Là gì?}
+Spark là bộ máy tính toán phân tán đa mục đích.
+\end{block}
+
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[flowbox,text width=22mm] (a) at (0,0) {SQL};
+\node[flowbox,text width=22mm] (b) at (29,0) {Streaming};
+\node[flowbox,text width=22mm] (c) at (58,0) {MLlib};
+\node[flowbox,text width=22mm] (d) at (87,0) {GraphX};
+\node[core,text width=106mm] (e) at (43.5,-17) {Spark Core: lập lịch, bộ nhớ, phục hồi\\DAG: đồ thị có hướng, không chu trình};
+\foreach \n in {a,b,c,d}{\draw[bluegray] (\n)--(\n|-e.north);}
+\end{tikzpicture}\end{center}
+\textbf{Ví dụ:} PySpark ghép CSV, SQL tính doanh thu.
+\vfill\PipelineLink{Engine bán hàng → kiến trúc.}
+\end{sparkcompact}
+\end{frame}
+
+\begin{frame}[t]{Kiến trúc – phân công và cấp tài nguyên}
+\usebeamerfont{normal text}
+\begin{sparkcompact}
+\PipelineBar{2}
+\begin{block}{Là gì?}
+Kiến trúc Spark tách điều phối, cấp tài nguyên và tính toán.
+\end{block}
+
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[flowbox,text width=34mm] (d) at (0,0) {Driver: điều phối\\SparkSession};
+\node[flowbox,text width=43mm] (m) at (61,0) {Cluster manager\\Standalone/YARN\\Kubernetes};
+\node[flowbox,text width=34mm] (e) at (0,-17) {Executor: tính toán\\Task: tác vụ\\Cache: bộ nhớ đệm};
+\node[flowbox,text width=43mm] (c) at (61,-17) {Lưu trữ\\dùng chung};
+\draw[arr] (d.east)--node[above,font=\fontsize{10.5}{12}\selectfont]{yêu cầu}(m.west);
+\draw[arr] (d)--(e);
+\draw[arr] (m.south west)--node[above,sloped]{tài nguyên}(e.north east);
+\draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]},deepblue,thick,dashed]
+ (e.east)--node[below,font=\fontsize{10.5}{12}\selectfont]{đọc/ghi}(c.west);
+\end{tikzpicture}\end{center}
+\textbf{Ví dụ:} \texttt{local[4]}: tối đa 4 task đồng thời, một máy.
+\vfill\PipelineLink{Điều phối báo cáo → PySpark.}
+\end{sparkcompact}
+\end{frame}
+
+\begin{frame}[t]{PySpark – cài đặt và kiểm tra chạy}
+\usebeamerfont{normal text}
+\begin{sparkcompact}
+\PipelineBar{2}
+\begin{block}{Là gì?}
+PySpark là API Python để khởi tạo và sử dụng Spark.
+\end{block}
+\begin{tabularx}{\linewidth}{@{}YY@{}}\toprule
+\textbf{Môi trường} & \textbf{Kiểm tra lỗi}\\\midrule
+Python 3.11; PySpark 3.5.8 & Import lỗi: interpreter\\[.3mm]
+JDK 17; JAVA\_HOME & Gateway lỗi: JAVA\_HOME\\\bottomrule
+\end{tabularx}
+\begin{codebox}
+pip install pyspark==3.5.8\\
+from pyspark.sql import SparkSession\\
+spark = SparkSession.builder.getOrCreate()\\
+assert spark.range(5).count() == 5
+\end{codebox}
+\vfill\PipelineLink{Nạp dữ liệu → RDD/phân vùng.}
+\end{sparkcompact}
+\end{frame}
+
+\begin{frame}[t]{RDD – tập dữ liệu phân tán}
+\usebeamerfont{normal text}
+\begin{sparkcompact}
+\PipelineBar{2}
+\begin{block}{Là gì?}
+RDD là tập dữ liệu bất biến, chia thành partition (phân vùng).
+\end{block}
+
+\begin{itemize}
+\item Lineage: chuỗi phụ thuộc, tính lại phân vùng mất.
+\item Cache/persist: lưu để dùng lại, tùy mức RAM/đĩa.
+\item Checkpoint: lưu bền, cắt chuỗi phụ thuộc dài.
+\end{itemize}
+\begin{codebox}
+rdd = spark.sparkContext.parallelize([1,2,3,4,5], 2)\\
+even = rdd.filter(lambda x: x \% 2 == 0)\\
+even.cache()\\
+even.reduce(lambda a,b: a+b)  \# 6
+\end{codebox}
+\vfill\PipelineLink{Chia giao dịch → tác vụ thực thi.}
+\end{sparkcompact}
+\end{frame}
+
+\begin{frame}[t]{Thực thi – từ kế hoạch đến tác vụ}
+\usebeamerfont{normal text}
+\begin{sparkcompact}
+\PipelineBar{2}
+\begin{block}{Là gì?}
+Spark lập kế hoạch lười; action kích hoạt thực thi.
+\end{block}
+
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[flowbox,text width=28mm] (a) at (0,0) {Transformation\\Biến đổi};
+\node[flowbox,text width=25mm] (b) at (39,0) {Action\\collect, count};
+\node[flowbox,text width=28mm] (c) at (78,0) {Job: công việc\\Gồm các stage};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);
+\node[core,text width=40mm] (s1) at (6,-17) {Stage 1: giai đoạn\\map/filter (hẹp)\\Task / partition};
+\node[core,text width=40mm] (s2) at (72,-17) {Stage 2\\groupBy (gom nhóm)\\Task / partition};
+\draw[arr] (c.south) -- ++(0,-.6) -| (s1.north);
+\draw[arr] (s1)--node[above,align=center,font=\fontsize{10.5}{12}\selectfont]{Rộng: shuffle}(s2);
+\end{tikzpicture}\end{center}
+\textbf{Ví dụ:} filter → shuffle (xáo trộn theo khóa) → tổng hợp.
+\vfill\PipelineLink{Tác vụ bán hàng → DataFrame/SQL.}
+\end{sparkcompact}
+\end{frame}

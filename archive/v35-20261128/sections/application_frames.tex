@@ -1,0 +1,109 @@
+\begin{frame}[t]{Northwind – dữ liệu đầu vào}
+\usebeamerfont{normal text}
+\PipelineBar{1}
+\begin{sparkcompact}
+\begin{block}{Bộ lọc}
+France · 01/01–31/12/1997 · Top 5.
+\end{block}
+\begin{tabularx}{\linewidth}{@{}Yrl@{}}\toprule
+\textbf{CSV nguồn} & \textbf{Dòng} & \textbf{Khóa nối}\\\midrule
+Customers & 91 & CustomerID\\[0mm]
+Orders & 830 & CustomerID, OrderID\\[0mm]
+OrderDetails & 2.155 & OrderID, ProductID\\[0mm]
+Products & 77 & ProductID\\\bottomrule
+\end{tabularx}
+
+\textbf{Kiểu:} schema, ngày, giá, lượng, chiết khấu.\par
+Kiểm tra khóa; cách ly lỗi trước join.\par
+\vfill\textbf{Báo cáo:} doanh thu, đơn, khách, lượng; tháng.
+\vspace*{2mm}\end{sparkcompact}
+\end{frame}
+
+\begin{frame}[t]{Ghép bảng – dùng giá bán lịch sử}
+\usebeamerfont{normal text}
+\PipelineBar{3}
+\begin{sparkcompact}
+\textbf{Đơn 10450 · 19/02/1997 · France · VICTE}\par
+Victuailles en stock\par\vspace{2mm}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+\textbf{Mặt hàng} & \textbf{Lượng} & \textbf{Giá} & \textbf{Giảm} & \textbf{Doanh thu}\\\midrule
+Ikura & 20 & 24,8 & 20\% & 396,8\\[.7mm]
+Tourtière & 6 & 5,9 & 20\% & 28,32\\\bottomrule
+\end{tabularx}
+
+\[\mathrm{Revenue}=\mathrm{UnitPrice}\times\mathrm{Quantity}\times(1-\mathrm{Discount})\]
+\textbf{Tổng: 425,12}; một đơn, hai chi tiết.\par
+\vfill Join N:1 → sales giữ 2.155 dòng → cache.\par
+\textbf{Liên hệ:} BroadcastHashJoin; đếm đơn phân biệt.
+\vspace*{2mm}\end{sparkcompact}
+\end{frame}
+
+\begin{frame}[t]{Tổng hợp – quan sát kế hoạch Spark}
+\usebeamerfont{normal text}
+\PipelineBar{3}
+\begin{columns}[T,onlytextwidth]
+\column{.44\textwidth}
+\includegraphics[width=\linewidth]{figures/spark_ui_jobs_france_1997.jpg}
+\par\vspace{2mm}\textbf{Spark UI}\par
+Lần chạy đã lưu.
+\column{.53\textwidth}
+\begin{itemize}
+\item Đếm đơn/khách: countDistinct.
+\item Tháng/Top: groupBy; HashAggregate/Exchange.
+\item Đổi lọc: InMemoryTableScan (cache).
+\item Khi chạy: AQEShuffleRead (AQE).
+\end{itemize}
+\end{columns}
+\vfill\texttt{local[4]}, Windows; Top N không đổi KPI.
+\par\vspace*{3mm}
+\end{frame}
+
+\begin{frame}[t]{Demo – từ bộ lọc đến báo cáo}
+\usebeamerfont{normal text}
+\PipelineBar{5}
+\begin{center}
+\includegraphics[width=\linewidth,height=50mm,keepaspectratio]{figures/dashboard_france_1997.jpg}
+\end{center}
+\textbf{France 1997 · SQL:} lọc → cache → action.
+\end{frame}
+
+\begin{frame}[t]{Kết quả – doanh thu và phân bố}
+\usebeamerfont{normal text}
+\PipelineBar{5}
+\begin{sparkcompact}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}\toprule
+\textbf{Phạm vi} & \textbf{Doanh thu} & \textbf{Đơn} & \textbf{Khách} & \textbf{Lượng}\\\midrule
+Tất cả & 1.265.793,0395 & 830 & 89 & 51.317\\[.3mm]
+France 1997 & 45.263,3825 & 39 & 9 & 1.807\\\bottomrule
+\end{tabularx}
+\par\vspace{3mm}
+\begin{columns}[T,onlytextwidth]
+\column{.62\textwidth}
+\begin{tikzpicture}
+\begin{axis}[width=6.8cm,height=3.5cm,ybar,bar width=2.2mm,ymin=0,ymax=8000,
+scaled y ticks=false,ytick={0,4000,8000},yticklabels={0,4.000,8.000},xtick={1,...,12},
+tick label style={font=\fontsize{9.5}{11}\selectfont},ymajorgrids=true,grid style={gray!20},axis lines*=left,enlarge x limits=.06]
+\addplot[draw=blue,fill=blue] table[x expr=\coordindex+1,y=Revenue,col sep=comma]{data/monthly.csv};
+\end{axis}\end{tikzpicture}
+\column{.35\textwidth}
+\textbf{Tháng 12}\par 7.365,36: cao nhất.\par\vspace{2mm}
+\textbf{Carnarvon Tigers}\par 7.456,25; lượng 128.
+\end{columns}
+\vfill Hiển thị: \textbf{45.263,38}; đơn vị tiền chưa xác định.
+\vspace*{2mm}\end{sparkcompact}
+\end{frame}
+
+\begin{frame}[t]{Kiểm chứng kết quả}
+\usebeamerfont{normal text}
+\PipelineBar{5}
+\begin{tabularx}{\linewidth}{@{}YY@{}}\toprule
+\textbf{Hạng mục} & \textbf{Đối chiếu gốc}\\\midrule
+Đủ dữ liệu & 4 CSV; join giữ 2.155 dòng\\[.7mm]
+Đối chiếu & DataFrame/SQL; Decimal; 12 tháng\\[.7mm]
+Mẫu thử riêng & 3 chi tiết; 2 đơn; doanh thu 53\\[.7mm]
+Đọc lại & CSV/JSON; Parquet khớp dòng\\\bottomrule
+\end{tabularx}
+
+\vfill\textbf{Giới hạn:} local; thiếu mẫu để tính lại 53.\par
+\textbf{Tiếp theo:} so sánh Hadoop.
+\end{frame}

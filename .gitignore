@@ -1,0 +1,17 @@
+# Local tools and generated build/review files
+.DS_Store
+.venv/
+tmp/
+**/build/
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.nav
+*.snm
+*.toc
+*.out
+*.xdv
+*.synctex.gz
+*.fdb_latexmk
+*.fls

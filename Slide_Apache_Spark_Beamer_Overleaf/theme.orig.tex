@@ -1,0 +1,56 @@
+% Rebuilt from the latest reference PDF; measured colors and original VNSS family.
+\definecolor{deepblue}{RGB}{0,0,128}
+\definecolor{blue}{RGB}{51,51,179}
+\definecolor{pale}{RGB}{240,240,250}
+\definecolor{bluegray}{RGB}{160,160,210}
+\definecolor{coverblue}{RGB}{20,76,164}
+\definecolor{footergray}{RGB}{220,220,220}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=blue}
+\setbeamercolor{title}{fg=white,bg=deepblue}
+\setbeamercolor{frametitle}{fg=white,bg=blue}
+\setbeamercolor{block title}{fg=white,bg=blue}
+\setbeamercolor{block body}{fg=black,bg=pale}
+\useinnertheme[shadow=true]{rounded}
+\setbeamerfont{normal text}{family=\sffamily,size=\fontsize{12}{14}\selectfont}
+\setbeamerfont{frametitle}{family=\sffamily,size=\fontsize{17.28}{20.7}\selectfont,series=\mdseries}
+\setbeamerfont{block title}{family=\sffamily,size=\fontsize{12}{14}\selectfont}
+\setbeamerfont{block body}{family=\sffamily,size=\fontsize{12}{14}\selectfont}
+\setbeamerfont{section in toc}{family=\sffamily,size=\fontsize{12}{14.4}\selectfont}
+\setbeamerfont{subsection in toc}{family=\sffamily,size=\fontsize{11}{13}\selectfont}
+\setbeamertemplate{navigation symbols}[default]
+\setbeamertemplate{section in toc}[ball]
+\setbeamercolor{section in toc}{fg=black}
+\setbeamercolor{section in toc shaded}{fg=black}
+\setbeamertemplate{section in toc shaded}[default][20]
+\makeatletter
+\patchcmd{\beamer@sectionintoc}{\vskip1.5em}{\vskip1.1em}{}{\errmessage{TOC spacing patch failed}}
+\makeatother
+\setbeamersize{text margin left=7.5mm,text margin right=7.5mm}
+\setlength{\parskip}{1pt}
+\setlength{\tabcolsep}{3pt}
+\renewenvironment{center}{\par\centering}{\par}
+\AtBeginEnvironment{tabularx}{\fontsize{11.2}{13}\selectfont}
+\newcommand{\SetSource}[1]{}
+\setbeamertemplate{headline}{%
+ \begin{beamercolorbox}[wd=\paperwidth,ht=2.65mm,dp=1.15mm,leftskip=5mm]{title}
+ \sffamily\fontsize{6}{7}\selectfont Big Data với Apache Spark và ứng dụng phân tích bán hàng
+ \end{beamercolorbox}}
+\setbeamertemplate{frametitle}{\nointerlineskip
+ \begin{beamercolorbox}[wd=\paperwidth,ht=7.7mm,dp=2.9mm,leftskip=3mm]{frametitle}
+ \usebeamerfont{frametitle}\insertframetitle\strut
+ \end{beamercolorbox}\vskip2mm}
+\setbeamercolor{footline}{fg=black,bg=footergray}
+\setbeamertemplate{footline}{%
+ \begin{beamercolorbox}[wd=\paperwidth,ht=2.65mm,dp=1.15mm,rightskip=5mm]{footline}
+ \hfill\sffamily\fontsize{6}{7}\selectfont\insertframenumber/\inserttotalframenumber
+ \end{beamercolorbox}}
+\tikzset{every node/.style={font=\sffamily\fontsize{11.2}{13}\selectfont},
+ flowbox/.style={draw=blue,fill=pale,rounded corners=1mm,align=center,inner sep=1.5mm,minimum height=10mm},
+ core/.style={draw=deepblue,fill=pale,align=center,inner sep=2mm,minimum height=11mm},
+ entity/.style={draw=blue,fill=pale,align=center,rounded corners=.8mm,inner sep=1.5mm,text width=28mm,minimum height=14mm},
+ vbox/.style={draw=blue,fill=pale,rounded corners=1mm,text width=29mm,align=center,inner sep=2mm,minimum height=15mm},
+ vertex/.style={circle,draw=deepblue,fill=pale,minimum size=9mm},
+ arr/.style={-{Stealth[length=1.6mm]},deepblue,thick}}
+\newenvironment{codebox}{\par\begingroup\ttfamily\fontsize{10.5}{13}\selectfont\raggedright}{\par\endgroup}
+\setbeameroption{hide notes}

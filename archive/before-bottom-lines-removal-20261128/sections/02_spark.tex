@@ -1,0 +1,332 @@
+% ===== PHẦN 2: APACHE SPARK =====
+\section{2. Apache Spark}
+% Nhóm slide 7–11: lõi tính toán.
+% Slide mới 7; slide v35: 8.
+\begin{frame}[t]{Spark dùng chung lõi cho nhiều kiểu xử lý}
+\usebeamerfont{normal text}
+\begin{storycompact}
+\SparkLayout
+\begin{columns}[T,onlytextwidth]
+\column{.56\textwidth}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[process,text width=24mm] (a) at (0,0) {SQL/\\DataFrame};
+\node[extension,text width=24mm] (b) at (30,0) {Streaming};
+\node[extension,text width=24mm] (c) at (0,-15) {MLlib};
+\node[extension,text width=24mm] (d) at (30,-15) {GraphX};
+\node[process,text width=52mm] (core) at (15,-35) {Spark Core\\Lập lịch, bộ nhớ, phục hồi};
+\draw[bluegray] (a.south)--(0,-8.5)--(-13.5,-8.5)--(-13.5,-25)--(15,-25)--(core.north);
+\draw[bluegray] (b.south)--(30,-8.5)--(43.5,-8.5)--(43.5,-25)--(15,-25);
+\draw[bluegray] (c.south)--(0,-25);\draw[bluegray] (d.south)--(30,-25);
+\end{tikzpicture}\end{center}
+
+\column{.40\textwidth}
+\begin{itemize}
+\item Spark Core phân phối phép tính trên các phân vùng.
+\item Các API gồm Python, Scala, Java, R và SQL.
+\item Spark khởi đầu tại AMPLab, Berkeley năm 2009.
+\end{itemize}
+
+\end{columns}
+\SparkTakeaway{DAG là đồ thị công việc có hướng và không có chu trình.}
+\end{storycompact}
+\end{frame}
+
+% Slide mới 8; slide v35: 9.
+\begin{frame}[t]{Driver điều phối, executor tính toán}
+\usebeamerfont{normal text}
+\begin{storycompact}
+\SparkLayout
+\begin{columns}[T,onlytextwidth]
+\column{.56\textwidth}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[process,text width=24mm] (d) at (0,0) {Driver\\SparkSession};
+\node[process,text width=24mm] (m) at (34,0) {Cluster\\manager};
+\node[process,text width=24mm] (e) at (0,-24) {Executor\\Task, cache};
+\node[data,text width=24mm] (f) at (34,-24) {Lưu trữ\\dùng chung};
+\draw[arr] (d.east)--(m.west);\draw[arr] (d.south)--(e.north);
+\draw[arr] (m.south west)--(e.north east);
+\draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]},deepblue,dashed] (e.east)--(f.west);
+\end{tikzpicture}\end{center}
+
+\column{.40\textwidth}
+\begin{itemize}
+\item Driver điều phối các task (tác vụ) của ứng dụng.
+\item Cluster manager cấp tài nguyên qua Standalone, YARN hoặc Kubernetes.
+\item Executor chạy task và giữ cache (bộ nhớ đệm).
+\end{itemize}
+
+\end{columns}
+\SparkTakeaway{\InlineCode{local[4]} dùng bốn luồng trên một máy, chưa phải một cụm.}
+\end{storycompact}
+\end{frame}
+
+% Slide mới 9; slide v35: 10.
+\begin{frame}[t]{PySpark bắt đầu từ một phiên làm việc}
+\usebeamerfont{normal text}
+\begin{storycompact}
+\SparkLayout
+\begin{columns}[T,onlytextwidth]
+\column{.56\textwidth}
+\begin{codebox}
+import pyspark.sql as ps\\
+b = ps.SparkSession.builder\\
+spark = b.getOrCreate()\\
+assert spark.range(5).count()==5
+\end{codebox}
+\column{.40\textwidth}
+\begin{itemize}
+\item Cài PySpark 3.5.8 cho Python 3.11 và JDK 17.
+\item Import lỗi thường do chọn sai interpreter (trình thông dịch).
+\item Gateway lỗi cần kiểm tra đường dẫn \InlineCode{JAVA\_HOME}.
+\end{itemize}
+
+\end{columns}
+\SparkTakeaway{Tạo môi trường ảo và kiểm tra phép đếm trả 5.}
+\end{storycompact}
+\end{frame}
+
+% Slide mới 10; slide v35: 11.
+\begin{frame}[t]{RDD chia dữ liệu để xử lý song song}
+\usebeamerfont{normal text}
+\begin{storycompact}
+\SparkLayout
+\begin{columns}[T,onlytextwidth]
+\column{.56\textwidth}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[data,text width=24mm,minimum height=17mm] (p1) at (0,0) {Partition 1\\France: 40\\Germany: 30};
+\node[data,text width=24mm,minimum height=17mm] (p2) at (32,0) {Partition 2\\France: 40};
+\node[process,text width=52mm] (op) at (16,-21) {reduceByKey\\Cộng Amount theo Country};
+\node[result,text width=52mm] (out) at (16,-36) {France: 80; Germany: 30};
+\draw[arr] (p1.south)--(op.north west);\draw[arr] (p2.south)--(op.north east);\draw[arr] (op)--(out);
+\end{tikzpicture}\end{center}
+
+\column{.40\textwidth}
+\begin{itemize}
+\item RDD là tập bất biến, được chia thành partition (phân vùng).
+\item Lineage ghi phụ thuộc để tính lại phân vùng bị mất.
+\item Cache giữ kết quả, còn checkpoint cắt chuỗi phụ thuộc dài.
+\end{itemize}
+
+\end{columns}
+\SparkTakeaway{Hai phân vùng trong minh họa vẫn có thể nằm trên một máy.}
+\end{storycompact}
+\end{frame}
+
+% Slide mới 11; slide v35: 12.
+\begin{frame}[t]{Spark chỉ tính toán khi có yêu cầu}
+\usebeamerfont{normal text}
+\begin{storycompact}
+\SparkLayout
+\begin{columns}[T,onlytextwidth]
+\column{.56\textwidth}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[align=center] at (0,12) {Một job gồm các stage};
+\node[process,text width=51mm] (a) at (0,0) {Stage 1\\Task map theo partition};
+\node[process,text width=51mm] (b) at (0,-27) {Stage 2\\Task cộng theo Country\\France: 80; Germany: 30};
+\draw[arr] (a)--node[right,align=left]{shuffle\\theo Country}(b);
+\end{tikzpicture}\end{center}
+
+\column{.40\textwidth}
+\begin{itemize}
+\item Transformation khai báo phép biến đổi và chưa tính dữ liệu.
+\item Action như \InlineCode{count} hoặc \InlineCode{collect} kích hoạt một công việc.
+\item Shuffle xáo trộn theo khóa và thường ngăn cách các stage.
+\end{itemize}
+
+\end{columns}
+\SparkTakeaway{Mỗi stage chạy các task tương ứng với các phân vùng.}
+\end{storycompact}
+\end{frame}
+
+% Nhóm slide 12–18: xử lý bảng, đọc/tối ưu, mở rộng và ứng dụng.
+% Giữ bố cục/sơ đồ; viết câu đầy đủ, không lặp nhãn giải thích.
+% Slide mới 12; slide v35: 14.
+\begin{frame}[t]{DataFrame/SQL diễn đạt truy vấn dạng bảng}
+\usebeamerfont{normal text}
+\begin{storycompact}
+\SparkLayout
+\begin{columns}[T,onlytextwidth]
+\column{.56\textwidth}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+\multicolumn{4}{l}{Dữ liệu bán hàng minh họa}\\\textbf{Country} & \textbf{Quantity} & \textbf{Price} & \textbf{Amount}\\\midrule
+France & 2 & 20 & 40\\[.7mm]
+France & 4 & 10 & 40\\[.7mm]
+Germany & 3 & 10 & 30\\[.7mm]
+\multicolumn{4}{l}{\textbf{Tổng: France 80; Germany 30}}\\\bottomrule
+\end{tabularx}
+
+\column{.40\textwidth}
+\begin{itemize}
+\item DataFrame là bảng phân tán có lược đồ cột và kiểu.
+\item API và SQL cùng biểu đạt phép lọc, nối, tổng hợp.
+\item Hai cách đều trả France 80 và Germany 30.
+\end{itemize}
+
+\end{columns}
+\SparkTakeaway{Với dữ liệu dạng bảng, ưu tiên DataFrame/SQL.}
+\end{storycompact}
+\end{frame}
+
+% Slide mới 13; slide v35: 16.
+\begin{frame}[t]{Nhiều nguồn dữ liệu cùng thành DataFrame}
+\usebeamerfont{normal text}
+\begin{storycompact}
+\SparkLayout
+\begin{columns}[T,onlytextwidth]
+\column{.56\textwidth}
+\begin{tabularx}{\linewidth}{@{}L{13mm}YY@{}}\toprule
+\textbf{Nguồn} & \textbf{Đặc điểm} & \textbf{Dùng khi}\\\midrule
+CSV & Phẳng & Trao đổi\\[.7mm]
+JSON & Lồng & API/sự kiện\\[.7mm]
+Parquet & Cột/schema & Lưu kết quả\\[.7mm]
+JDBC & Quan hệ & Đọc CSDL\\[.7mm]
+Hive & Catalog, metastore & Tra bảng\\\bottomrule
+\end{tabularx}
+
+\column{.40\textwidth}
+\begin{itemize}
+\item Dữ liệu từ nhiều nguồn được đọc thành DataFrame.
+\item Schema xác định kiểu ngày, giá và số lượng.
+\item Đọc thành công vẫn cần kiểm tra khóa, giá trị.
+\end{itemize}
+
+\end{columns}
+\SparkTakeaway{Báo cáo đọc CSV và lưu kết quả bằng Parquet.}
+\end{storycompact}
+\end{frame}
+
+% Slide mới 14; slide v35: 15.
+\begin{frame}[t]{Catalyst và AQE tối ưu truy vấn}
+\usebeamerfont{normal text}
+\begin{storycompact}
+\SparkLayout
+\begin{columns}[T,onlytextwidth]
+\column{.56\textwidth}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[data,text width=51mm,minimum height=10.5mm] (a) at (0,0) {Phân tích cột và kiểu};
+\node[process,text width=51mm,minimum height=10.5mm] (b) at (0,-12.5) {Catalyst tối ưu logic};
+\node[process,text width=51mm,minimum height=10.5mm] (c) at (0,-25) {Kế hoạch vật lý};
+\node[process,text width=51mm,minimum height=10.5mm] (d) at (0,-37.5) {AQE cập nhật khi chạy};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);\draw[arr] (c)--(d);
+\draw[arr,dashed] (d.west)--(-30,-37.5)--(-30,-25)--(c.west);
+\end{tikzpicture}\end{center}
+
+\column{.40\textwidth}
+\begin{itemize}
+\item Truy vấn nêu kết quả, Spark chọn cách thực hiện.
+\item Catalyst có thể đẩy lọc và bỏ cột thừa.
+\item AQE điều chỉnh kế hoạch bằng thống kê khi chạy.
+\end{itemize}
+
+\end{columns}
+\SparkTakeaway{Dùng \InlineCode{explain} hoặc Spark UI để xem kế hoạch.}
+\end{storycompact}
+\end{frame}
+
+% Slide mới 15; slide v35: 17.
+\begin{frame}[t]{Streaming xử lý dữ liệu đang đến}
+\usebeamerfont{normal text}
+\begin{storycompact}
+\SparkLayout
+\begin{columns}[T,onlytextwidth]
+\column{.56\textwidth}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[data,text width=50mm] (i) at (0,0) {Đơn hàng mới};
+\node[process,text width=50mm,minimum height=17mm] (s) at (0,-20) {Structured Streaming\\DataFrame/SQL};
+\node[result,text width=50mm] (o) at (0,-40) {Kết quả cập nhật};
+\draw[arr] (i)--(s);\draw[arr] (s)--(o);
+\end{tikzpicture}\end{center}
+
+\column{.40\textwidth}
+\begin{itemize}
+\item Structured Streaming xem luồng như bảng được bổ sung liên tục.
+\item Watermark quản lý dữ liệu trễ theo thời gian sự kiện.
+\item Checkpoint hỗ trợ phục hồi trạng thái xử lý.
+\end{itemize}
+
+\end{columns}
+\SparkTakeaway{DStream là API cũ. Northwind hiện xử lý theo lô.}
+\end{storycompact}
+\end{frame}
+
+% Slide mới 16; slide v35: 18.
+\begin{frame}[t]{MLlib học từ dữ liệu bán hàng}
+\usebeamerfont{normal text}
+\begin{storycompact}
+\SparkLayout
+\begin{columns}[T,onlytextwidth]
+\column{.56\textwidth}
+\begin{tabularx}{\linewidth}{@{}YY@{}}\toprule
+\textbf{Nhóm và thuật toán} & \textbf{Bán hàng minh họa}\\\midrule
+Phân loại: logistic, cây, Naïve Bayes & Dự đoán khách rời bỏ\\[.7mm]
+Hồi quy & Dự báo doanh thu\\[.7mm]
+Phân cụm: K-means & Phân nhóm khách\\[.7mm]
+Khuyến nghị: ALS & Gợi ý sản phẩm\\\bottomrule
+\end{tabularx}
+
+\column{.40\textwidth}
+\begin{itemize}
+\item Tổng hợp mô tả quá khứ, học máy tìm quy luật.
+\item MLlib hỗ trợ tạo đặc trưng, huấn luyện và đánh giá.
+\item API \InlineCode{spark.ml} dùng DataFrame xuyên suốt quy trình học máy.
+\end{itemize}
+
+\end{columns}
+\SparkTakeaway{Báo cáo hiện chỉ tổng hợp dữ liệu, chưa huấn luyện mô hình.}
+\end{storycompact}
+\end{frame}
+
+% Slide mới 17; slide v35: 19.
+\begin{frame}[t]{GraphX mô hình hóa quan hệ}
+\usebeamerfont{normal text}
+\begin{storycompact}
+\SparkLayout
+\begin{columns}[T,onlytextwidth]
+\column{.56\textwidth}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node at (20,11) {Đồ thị minh họa};
+\node[vertex] (a) at (0,0) {A};\node[vertex] (b) at (40,0) {B};\node[vertex] (c) at (20,-22) {C};
+\draw[arr] (a)--node[above]{1}(b);\draw[arr] (a)--node[left]{5}(c);\draw[arr] (b)--node[right]{2}(c);
+\end{tikzpicture}\end{center}
+
+\column{.40\textwidth}
+\begin{itemize}
+\item GraphX xử lý dữ liệu dưới dạng đỉnh và cạnh.
+\item Quan hệ khách–sản phẩm có thể mô hình hóa bằng đồ thị.
+\item PageRank xếp hạng, còn liên thông tìm nhóm liên kết.
+\end{itemize}
+
+\end{columns}
+\SparkTakeaway{GraphX dùng Scala và chưa có trong demo PySpark.}
+\end{storycompact}
+\end{frame}
+
+% Slide mới 18; slide v35: 20.
+\begin{frame}[t]{Báo cáo chỉ dùng một phần của Spark}
+\usebeamerfont{normal text}
+\begin{storycompact}
+\SparkLayout
+\begin{columns}[T,onlytextwidth]
+\column{.56\textwidth}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[process,text width=24mm] (a) at (0,0) {SQL/\\DataFrame\\Catalyst, AQE};
+\node[extension,text width=24mm] (b) at (30,0) {Streaming};
+\node[extension,text width=24mm] (c) at (0,-15) {MLlib};
+\node[extension,text width=24mm] (d) at (30,-15) {GraphX};
+\node[process,text width=52mm] (core) at (15,-35) {Spark Core và cache\\Đọc CSV, ghi Parquet};
+\draw[bluegray] (a.south)--(0,-8.5)--(-13.5,-8.5)--(-13.5,-25)--(15,-25)--(core.north);
+\draw[bluegray] (b.south)--(30,-8.5)--(43.5,-8.5)--(43.5,-25)--(15,-25);
+\draw[bluegray] (c.south)--(0,-25);\draw[bluegray] (d.south)--(30,-25);
+\end{tikzpicture}\end{center}
+
+\column{.40\textwidth}
+\begin{itemize}
+\item Báo cáo dùng DataFrame/SQL để nối, lọc và tổng hợp.
+\item Cache tái dùng dữ liệu khi người dùng đổi bộ lọc.
+\item Streaming, MLlib và GraphX là các hướng mở rộng.
+\end{itemize}
+
+\end{columns}
+\SparkTakeaway{Phần tiếp theo trình bày cách xử lý bốn bảng Northwind.}
+\end{storycompact}
+\end{frame}

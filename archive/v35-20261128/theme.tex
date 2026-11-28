@@ -1,0 +1,108 @@
+% Rebuilt from the latest reference PDF; measured colors and original VNSS family.
+\definecolor{deepblue}{RGB}{0,0,128}
+\definecolor{blue}{RGB}{51,51,179}
+\definecolor{pale}{RGB}{240,240,250}
+\definecolor{bluegray}{RGB}{160,160,210}
+\definecolor{coverblue}{RGB}{20,76,164}
+\definecolor{footergray}{RGB}{220,220,220}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=blue}
+\setbeamercolor{title}{fg=white,bg=deepblue}
+\setbeamercolor{frametitle}{fg=white,bg=blue}
+\setbeamercolor{block title}{fg=white,bg=blue}
+\setbeamercolor{block body}{fg=black,bg=pale}
+\useinnertheme[shadow=true]{rounded}
+\setbeamerfont{normal text}{family=\sffamily,size=\fontsize{12}{14}\selectfont}
+\setbeamerfont{frametitle}{family=\sffamily,size=\fontsize{17.28}{20.7}\selectfont,series=\mdseries}
+\setbeamerfont{block title}{family=\sffamily,size=\fontsize{12}{14}\selectfont}
+\setbeamerfont{block body}{family=\sffamily,size=\fontsize{12}{14}\selectfont}
+\setbeamerfont{section in toc}{family=\sffamily,size=\fontsize{12}{14.4}\selectfont}
+\setbeamerfont{subsection in toc}{family=\sffamily,size=\fontsize{11}{13}\selectfont}
+\setbeamertemplate{navigation symbols}[default]
+\setbeamertemplate{section in toc}[ball]
+\setbeamercolor{section in toc}{fg=black}
+\setbeamercolor{section in toc shaded}{fg=black}
+\setbeamertemplate{section in toc shaded}[default][20]
+\makeatletter
+\patchcmd{\beamer@sectionintoc}{\vskip1.5em}{\vskip1.1em}{}{\errmessage{TOC spacing patch failed}}
+\makeatother
+\setbeamersize{text margin left=7.5mm,text margin right=7.5mm}
+\setlength{\parskip}{1pt}
+\setlength{\tabcolsep}{3pt}
+\renewenvironment{center}{\par\centering}{\par}
+\AtBeginEnvironment{tabularx}{\fontsize{11.2}{13}\selectfont}
+\newcommand{\SetSource}[1]{}
+\setbeamertemplate{headline}{%
+ \begin{beamercolorbox}[wd=\paperwidth,ht=2.65mm,dp=1.15mm,leftskip=5mm]{title}
+ \sffamily\fontsize{6}{7}\selectfont Big Data với Apache Spark và ứng dụng phân tích bán hàng
+ \end{beamercolorbox}}
+\setbeamertemplate{frametitle}{\nointerlineskip
+ \begin{beamercolorbox}[wd=\paperwidth,ht=7.7mm,dp=2.9mm,leftskip=3mm]{frametitle}
+ \usebeamerfont{frametitle}\insertframetitle\strut
+ \end{beamercolorbox}\vskip2mm}
+\setbeamercolor{footline}{fg=black,bg=footergray}
+\setbeamertemplate{footline}{%
+ \begin{beamercolorbox}[wd=\paperwidth,ht=2.65mm,dp=1.15mm,rightskip=5mm]{footline}
+ \hfill\sffamily\fontsize{6}{7}\selectfont\insertframenumber/\inserttotalframenumber
+ \end{beamercolorbox}}
+\tikzset{every node/.style={font=\sffamily\fontsize{11.2}{13}\selectfont},
+ flowbox/.style={draw=blue,fill=pale,rounded corners=1mm,align=center,inner sep=1.5mm,minimum height=10mm},
+ core/.style={draw=deepblue,fill=pale,align=center,inner sep=2mm,minimum height=11mm},
+ entity/.style={draw=blue,fill=pale,align=center,rounded corners=.8mm,inner sep=1.5mm,text width=28mm,minimum height=14mm},
+ vbox/.style={draw=blue,fill=pale,rounded corners=1mm,text width=29mm,align=center,inner sep=2mm,minimum height=15mm},
+ vertex/.style={circle,draw=deepblue,fill=pale,minimum size=9mm},
+ arr/.style={-{Stealth[length=1.6mm]},deepblue,thick}}
+\newenvironment{codebox}{\par\begingroup\ttfamily\fontsize{10.5}{13}\selectfont\raggedright}{\par\endgroup}
+\setbeameroption{hide notes}
+
+% Pipeline diagram: same blue palette; label size matches existing code captions.
+\newcommand{\PipelineBar}[1]{%
+\par\noindent\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \i/\lab in {1/{Nguồn\\dữ liệu},2/{Kiến trúc\\và thực thi},3/{DataFrame/\\SQL},4/{Thư viện\\mở rộng},5/{Ứng dụng\\báo cáo}} {
+ \ifnum\i=#1\relax\def\stepfill{blue}\def\steptext{white}\else\def\stepfill{pale}\def\steptext{deepblue}\fi
+ \node[fill=\stepfill,text=\steptext,align=center,minimum width=20mm,minimum height=7mm,inner sep=.4mm,font=\sffamily\fontsize{8}{9}\selectfont] (p\i) at ({(\i-1)*22.6},0) {\lab};
+ \ifnum\i>1\relax\pgfmathtruncatemacro{\prev}{\i-1}\draw[arr] (p\prev.east)--(p\i.west);\fi
+}
+\end{tikzpicture}\par\vspace{1mm}}
+\newcommand{\PipelineLink}[1]{\par\textcolor{deepblue}{\textbf{Trong pipeline:} #1}\par\vspace*{3mm}}
+\newcommand{\PartMap}{%
+\begin{beamercolorbox}[sep=2mm]{block body}
+\fontsize{11.2}{13}\selectfont
+\textcolor{blue}{1 Big Data}\;→\;\textcolor{blue}{2A Nền tảng}\;→\;\textcolor{blue}{2B Xử lý}\par
+\textcolor{blue}{3 Ứng dụng}\;→\;\textcolor{blue}{4 Hadoop và tổng kết}
+\end{beamercolorbox}}
+
+% Keep navigation symbols, but lift link rectangles clear of the page edge.
+\setbeamertemplate{navigation symbols}{\raisebox{1mm}{\hbox{%
+\insertslidenavigationsymbol\insertframenavigationsymbol\insertsubsectionnavigationsymbol
+\insertsectionnavigationsymbol\insertdocnavigationsymbol\insertbackfindforwardnavigationsymbol}}}
+% No redundant numeric bullets before the explicit 1/2A/2B/3/4 labels.
+\setbeamertemplate{section in toc}{\inserttocsection\par}
+
+% Compatibility: old pgfsys-dvipdfmx uses an invalid expanded \let for mask IDs.
+% Exact token patch is a no-op on drivers where this has already been corrected.
+\makeatletter
+\patchcmd{\pgf@sys@pdf@install@mask}
+ {\expandafter\let\csname pgfsmask@#1\endcsname\expandafter\csname pgfsmaskxform@#1\endcsname}
+ {\csletcs{pgfsmask@#1}{pgfsmaskxform@#1}}{}{}
+\makeatother
+% A diagram of the five updated blocks, used on each section divider.
+\renewcommand{\PartMap}{%
+\begin{tikzpicture}[x=1mm,y=1mm]
+\foreach \i/\x/\y/\lab in {1/0/0/{1 Big Data},2/39/0/{2A Nền tảng},3/78/0/{2B Xử lý},4/20/-13/{3 Ứng dụng},5/66/-13/{4 Hadoop và tổng kết}} {
+\ifnum\i=\value{section}\relax\def\mf{blue}\def\mt{white}\else\def\mf{pale}\def\mt{deepblue}\fi
+\node[fill=\mf,text=\mt,align=center,minimum height=7mm,inner sep=1mm] (m\i) at (\x,\y) {\lab};}
+\draw[arr] (m1.east)--(m2.west);\draw[arr] (m2.east)--(m3.west);
+% Continue from 2B to part 3 through the clear corridor between the rows.
+\draw[arr] (m3.east)--(96,0)--(96,-6.5)--(20,-6.5)--(m4.north);
+\draw[arr] (m4.east)--(m5.west);
+\end{tikzpicture}}
+
+\newenvironment{sparkcompact}{%
+\begingroup
+\setlength{\parskip}{0pt}%
+\setlength{\medskipamount}{2pt plus 1pt minus 1pt}%
+\setlength{\smallskipamount}{1pt}%
+\setlength{\abovedisplayskip}{2pt}%
+\setlength{\belowdisplayskip}{2pt}%
+}{\endgroup}

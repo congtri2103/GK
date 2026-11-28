@@ -1,0 +1,42 @@
+% ===== MỞ ĐẦU =====
+% Slide mới 1; slide v35: 1. Giữ nguyên bìa.
+\SetSource{Báo cáo nhóm, tr. 1}
+\begingroup\setbeamertemplate{navigation symbols}{}
+\begin{frame}[plain,t]
+\usebeamerfont{normal text}
+
+\setbeamertemplate{navigation symbols}{}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[black!20] ([yshift=-33mm]current page.north west) rectangle ([yshift=-34mm]current page.north east);
+\node[anchor=north,fill=coverblue,text=white,align=center,text width=118mm,minimum height=30mm,inner sep=5mm,font=\sffamily\fontsize{19}{24}\selectfont\bfseries]
+ at ([yshift=-3mm]current page.north) {Big Data với Apache Spark\\và ứng dụng phân tích bán hàng};
+\node[anchor=north,align=center,inner sep=0mm] at ([yshift=-44mm]current page.north) {%
+\fontsize{11.5}{14}\selectfont
+\begin{tabular}{@{}l@{\hspace{9mm}}l@{}}
+\textbf{Phạm Nhật Quang} & 23001920\\[1mm]
+\textbf{Trần Xuân Vũ} & 23001957 \\[1mm]
+\textbf{Nguyễn Ngọc Tuấn} & 23001948 \\[1mm]
+\textbf{Nguyễn Công Trí} & 23001945 \\[1mm]
+\textbf{Nguyễn Minh Thao} & 23001936
+\end{tabular}};
+\node[anchor=south,align=center,text width=118mm,inner sep=0mm,font=\sffamily\fontsize{9.5}{12}\selectfont]
+ at ([yshift=5mm]current page.south) {Lớp K68A4\\[1mm]Trường Đại học Khoa học Tự nhiên, ĐHQGHN};
+\end{tikzpicture}
+
+\end{frame}
+\endgroup
+
+% Slide mới 2; slide v35: 2.
+\begin{frame}[t]{Nội dung chính}
+\usebeamerfont{normal text}
+\begin{storycompact}
+\begin{tabularx}{\linewidth}{@{}L{33mm}Y@{}}\toprule
+\textbf{Chặng trình bày} & \textbf{Vai trò}\\\midrule
+Big Data & Dữ liệu lớn đặt ra yêu cầu xử lý nào?\\[3mm]
+Apache Spark & Lõi và thư viện giải quyết những yêu cầu đó.\\[3mm]
+Ứng dụng thực tế & Northwind được biến thành báo cáo bán hàng.\\[3mm]
+Demo trực tiếp & Quan sát báo cáo và kiểm tra kế hoạch chạy.\\[3mm]
+Đánh giá & Hadoop giúp làm rõ lựa chọn công cụ.\\\bottomrule
+\end{tabularx}
+\end{storycompact}
+\end{frame}

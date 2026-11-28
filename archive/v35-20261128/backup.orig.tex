@@ -1,0 +1,120 @@
+% !TeX program = xelatex
+\RequirePackage{fix-cm}
+\documentclass[12pt,aspectratio=43]{beamer}
+\usepackage{dblaccnt}
+\usepackage[T5]{fontenc}
+\renewcommand{\sfdefault}{cmss}
+\renewcommand{\rmdefault}{cmr}
+\renewcommand{\ttdefault}{cmtt}
+\usefonttheme{professionalfonts}
+\input{unicode-vn.tex}
+\begingroup\fontencoding{T5}\fontfamily{cmss}\selectfont\endgroup
+\DeclareFontShape{T5}{cmss}{m}{n}{<-8.5> vnss8 <8.5-9.5> vnss9 <9.5-11> vnss10 <11-15.5> vnss12 <15.5-> sparkvnss17}{}
+\AtBeginDvi{\special{pdf:mapline +sparkvnss17 default sparkvnss17.pfb}}
+\begingroup\fontencoding{OMX}\fontfamily{cmex}\selectfont\endgroup
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareFontShape{OT1}{cmr}{m}{n}{<-6>cmr5<6-7>cmr6<7-8>cmr7<8-9>cmr8<9-9.5>cmr9<9.5-11>cmr10<11-15.5>cmr12<15.5->cmr17}{}
+\usepackage{graphicx,booktabs,tabularx,array,tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\pgfplotsset{compat=1.18}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\input{theme.tex}
+\hypersetup{unicode=true,colorlinks=false,pdfborder={0 0 0},urlcolor=blue,linkcolor=blue,
+ pdfauthor={Phạm Nhật Quang; Trần Xuân Vũ; Nguyễn Ngọc Tuấn; Nguyễn Công Trí; Nguyễn Minh Thao},
+ pdftitle={Apache Spark - nội dung dự phòng}}
+\begin{document}
+\SetSource{Báo cáo nhóm, tr. 10, 11}
+\begin{frame}[t]{Naïve Bayes: phép tính minh họa}
+\usebeamerfont{normal text}
+
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+Xác suất giả định & Thư rác R & Thư thường T\\\midrule
+Xác suất lớp & 0,40 & 0,60\\[2mm]
+Có “khuyến mại” khi biết lớp & 0,80 & 0,10\\[2mm]
+Có liên kết khi biết lớp & 0,70 & 0,20\\\bottomrule
+\end{tabularx}\par
+\vspace{4mm}
+$R=0{,}40\times0{,}80\times0{,}70=0{,}224$\\[2mm]
+$T=0{,}60\times0{,}10\times0{,}20=0{,}012$\\[2mm]
+$P(R\mid X)\approx0{,}949$ sau chuẩn hóa trong mô hình giả định.\\[3mm]
+{\small Tính bằng log và làm trơn khi phù hợp. 0,949 không phải độ chính xác trên dữ liệu thực.}
+
+\end{frame}
+\SetSource{Báo cáo nhóm, tr. 17, 18}
+\begin{frame}[t]{RDD: ví dụ tự chứa}
+\usebeamerfont{normal text}
+
+\begin{codebox}
+sc = spark.sparkContext\\
+numbers = sc.parallelize([1,2,3,4,5], 2)\\
+even = numbers.filter(lambda x: x \% 2 == 0)\\
+print(sorted(even.collect()))\\
+print(even.reduce(lambda a,b: a+b))
+\end{codebox}
+\vspace{3mm}
+Kết quả: \textbf{[2, 4]} và \textbf{6}.\\[3mm]
+\begin{codebox}
+pairs = sc.parallelize([("A",2),("B",1),\\
+\quad ("A",3),("B",4)], 2)\\
+totals = pairs.reduceByKey(lambda a,b: a+b)
+\end{codebox}
+Kết quả theo khóa: \textbf{A = 5, B = 5}. Hai partition không phải hai máy.
+
+\end{frame}
+\SetSource{Báo cáo nhóm, tr. 38}
+\begin{frame}[t]{KPI và Top sản phẩm}
+\usebeamerfont{normal text}
+
+\begin{tabularx}{\linewidth}{@{}Yr@{\hspace{3mm}}r@{\hspace{3mm}}r@{\hspace{3mm}}r@{}}\toprule
+Phạm vi & Doanh thu & Đơn & Khách & Lượng\\\midrule
+Toàn khoảng & 1.265.793,0395 & 830 & 89 & 51.317\\
+France 1997 & 45.263,3825 & 39 & 9 & 1.807\\\bottomrule
+\end{tabularx}\par
+\vspace{1mm}
+\begin{tabularx}{\linewidth}{@{}Yr@{}}\toprule
+Top 5 France 1997 & Doanh thu\\\midrule
+Carnarvon Tigers & 7.456,25\\
+Tarte au sucre & 6.799,00\\
+Uncle Bob's Organic Dried Pears & 2.989,80\\
+Thüringer Rostbratwurst & 2.352,01\\
+Ikura & 2.176,20\\\bottomrule
+\end{tabularx}\par
+\vspace{2mm}
+{\small 91 khách nguồn; 89 khách có giao dịch. Top N không đổi KPI.}
+
+\end{frame}
+\SetSource{Báo cáo nhóm, tr. 36, 38}
+\begin{frame}[t]{Đối soát tháng và dữ liệu lưu}
+\usebeamerfont{normal text}
+
+\begin{tabularx}{\linewidth}{@{}Cr@{\hspace{6mm}}Cr@{}}\toprule
+Tháng 1997 & Doanh thu & Tháng 1997 & Doanh thu\\\midrule
+1 & 4.105,60 & 7 & 723,25\\[1mm]
+2 & 6.248,24 & 8 & 5.491,30\\[1mm]
+3 & 3.048,00 & 9 & 3.573,50\\[1mm]
+4 & 3.681,66 & 10 & 1.296,00\\[1mm]
+5 & 3.630,40 & 11 & 3.224,9125\\[1mm]
+6 & 2.875,16 & 12 & 7.365,36\\\bottomrule
+\end{tabularx}\par
+\vspace{3mm}
+\textbf{Tổng = 45.263,3825}, cùng KPI France 1997.\\[2mm]
+Tiny: Parquet đọc lại \textbf{3 dòng}, kiểm chứng 17/10.\\
+Northwind: sales Parquet \textbf{2.155 dòng}, bằng chứng 10/10.
+
+\end{frame}
+\SetSource{Báo cáo nhóm, tr. 39}
+\begin{frame}[t]{Spark UI và phạm vi bằng chứng}
+\usebeamerfont{normal text}
+
+\begin{center}
+\includegraphics[width=\linewidth,height=38mm,keepaspectratio]{figures/spark_ui_jobs_france_1997.jpg}
+\end{center}
+\vspace{2mm}
+Job \textbf{156} thuộc lần phân tích France 1997.\\
+\textbf{157 completed jobs} là tổng của phiên.\\
+Ảnh/plan ghi nhận cơ chế; chưa đo tăng tốc hoặc chịu lỗi node.
+
+\end{frame}
+\end{document}

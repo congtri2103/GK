@@ -1,0 +1,157 @@
+% ===== PHẦN 2B – Người 3: Nguyễn Ngọc Tuấn =====
+\section{2B. Spark: dữ liệu và thư viện}
+\begin{frame}[t]{2B. Spark – dữ liệu và thư viện}
+\usebeamerfont{normal text}
+\PipelineBar{3}
+\begin{block}{Nội dung phần này}
+Tiếp nối 2A: từ cơ chế thực thi đến xử lý dữ liệu.
+\begin{itemize}
+\item DataFrame/SQL; schema, Catalyst và AQE
+\item Nguồn dữ liệu; Streaming, MLlib, GraphX
+\item Bản đồ pipeline sang ứng dụng bán hàng
+\end{itemize}
+\end{block}
+\vfill\PartMap
+\end{frame}
+
+\begin{frame}[t]{DataFrame/SQL – bảng và truy vấn}
+\usebeamerfont{normal text}
+\begin{sparkcompact}
+\PipelineBar{3}
+\begin{block}{Là gì?}
+DataFrame là bảng phân tán có schema; SQL dùng chung engine.
+\end{block}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+\textbf{Country} & \textbf{Quantity} & \textbf{Price} & \textbf{Amount}\\\midrule
+France & 2 & 20 & 40\\[.3mm]
+France & 4 & 10 & 40\\[.3mm]
+Germany & 3 & 10 & 30\\\bottomrule
+\end{tabularx}
+\textbf{Ví dụ, sales giả định:} France $40+40=80$; Germany $30$.
+\begin{codebox}
+SELECT Country,SUM(Amount) FROM sales\\
+GROUP BY Country
+\end{codebox}
+\vfill\PipelineLink{Tổng hợp bán hàng → tối ưu.}
+\end{sparkcompact}
+\end{frame}
+
+\begin{frame}[t]{Schema và Catalyst – tối ưu truy vấn}
+\usebeamerfont{normal text}
+\begin{sparkcompact}
+\PipelineBar{3}
+\begin{block}{Là gì?}
+Schema: cột/kiểu/null; Catalyst tối ưu; AQE điều chỉnh khi chạy.
+\end{block}
+
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[flowbox,text width=22mm] (a) at (0,0) {Schema\\Cột/kiểu/null};
+\node[flowbox,text width=22mm] (b) at (29,0) {Catalyst\\Phân giải cột\\Tối ưu logic};
+\node[flowbox,text width=22mm] (c) at (58,0) {Kế hoạch\\vật lý};
+\node[flowbox,text width=22mm] (d) at (87,0) {AQE\\Tối ưu\\khi chạy};
+\draw[arr] (a.east)--(b.west);\draw[arr] (b.east)--(c.west);\draw[arr] (c.east)--(d.west);
+% AQE updates the physical plan using runtime information.
+\draw[arr,dashed] (d.north)--(87,12)--node[above,font=\fontsize{10.5}{12}\selectfont]{điều chỉnh}(58,12)--(c.north);
+\end{tikzpicture}\end{center}
+\begin{codebox}
+sales.filter("Country = 'France'").explain("formatted")
+\end{codebox}
+\textbf{Ví dụ:} đẩy lọc; gộp phân vùng sau shuffle.
+\vfill\PipelineLink{Tối ưu báo cáo → đọc nguồn.}
+\end{sparkcompact}
+\end{frame}
+
+\begin{frame}[t]{Nguồn dữ liệu – đọc thành DataFrame}
+\usebeamerfont{normal text}
+\begin{sparkcompact}
+\PipelineBar{1}
+\begin{block}{Là gì?}
+Spark SQL đọc nhiều nguồn thành DataFrame có schema.
+\end{block}
+\begin{tabularx}{\linewidth}{@{}L{25mm}Y@{}}\toprule
+\textbf{Nguồn} & \textbf{Khác biệt chính}\\\midrule
+CSV / JSON & Phẳng / lồng\\[.3mm]
+Parquet & Dạng cột, giữ schema\\[.3mm]
+JDBC & Kết nối cơ sở dữ liệu\\[.3mm]
+Hive & Catalog và metastore\\\bottomrule
+\end{tabularx}
+\begin{codebox}
+reader = spark.read.schema(schema)\\
+df = reader.option("header", True).csv(path)
+\end{codebox}
+\vfill\PipelineLink{CSV bán hàng → mở rộng luồng.}
+\end{sparkcompact}
+\end{frame}
+
+\begin{frame}[t]{Streaming – xử lý luồng}
+\usebeamerfont{normal text}
+\begin{sparkcompact}
+\PipelineBar{4}
+\begin{block}{Là gì?}
+Structured Streaming biểu diễn luồng như bảng tăng dần.
+\end{block}
+\begin{tabularx}{\linewidth}{@{}L{22mm}YY@{}}\toprule
+& \textbf{DStream} & \textbf{Structured Streaming}\\\midrule
+API & Cũ, ngừng cập nhật & Hiện nay\\[.3mm]
+Mô hình & RDD theo lô & DataFrame/SQL\\[.3mm]
+Phục hồi & Checkpoint & Checkpoint, trạng thái\\\bottomrule
+\end{tabularx}
+
+\textbf{Ví dụ:} 10:00:10, 10:00:40 → [10:00,10:01).\par
+Watermark: ngưỡng trễ.
+\vfill\PipelineLink{Giao dịch mới → dự đoán MLlib.}
+\end{sparkcompact}
+\end{frame}
+
+\begin{frame}[t]{MLlib – quy trình học máy}
+\usebeamerfont{normal text}
+\begin{sparkcompact}
+\PipelineBar{4}
+\begin{block}{Là gì?}
+MLlib cung cấp pipeline học máy; API chính: spark.ml.
+\end{block}
+
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[flowbox,text width=22mm] (a) at (0,0) {Làm sạch\\Tách tập};
+\node[flowbox,text width=22mm] (b) at (29,0) {Tokenizer\\HashingTF};
+\node[flowbox,text width=22mm] (c) at (58,0) {Huấn luyện\\Naïve Bayes};
+\node[flowbox,text width=22mm] (d) at (87,0) {Đánh giá\\Triển khai};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);\draw[arr] (c)--(d);
+\end{tikzpicture}\end{center}
+\textbf{Ví dụ giả định:} thư có “khuyến mại” và liên kết.\par
+$R=0{,}40\times0{,}80\times0{,}70=0{,}224$\par
+$T=0{,}60\times0{,}10\times0{,}20=0{,}012$; chọn thư rác.\par
+Giả định: đặc trưng độc lập khi biết lớp.
+\vfill\PipelineLink{Mở rộng dự đoán khách → GraphX.}
+\end{sparkcompact}
+\end{frame}
+
+\begin{frame}[t]{GraphX – phân tích quan hệ dạng đồ thị}
+\usebeamerfont{normal text}
+\begin{sparkcompact}
+\PipelineBar{4}
+\begin{block}{Là gì?}
+GraphX xử lý đồ thị thuộc tính bằng API Scala trên RDD.
+\end{block}
+
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[vertex] (a) at (0,0) {A};\node[vertex] (b) at (44,0) {B};\node[vertex] (c) at (22,-17) {C};
+\draw[arr] (a)--node[above]{1}(b);\draw[arr] (b)--node[right]{2}(c);\draw[arr] (a)--node[left]{5}(c);
+\node[align=left,anchor=west] at (56,-12) {Đỉnh: đối tượng\\Cạnh: quan hệ\\Pregel: lặp thông điệp};
+\end{tikzpicture}\end{center}
+\textbf{Ví dụ từ A:} $(0,\infty,\infty)\rightarrow(0,1,5)\rightarrow(0,1,3)$.
+\vfill\PipelineLink{Quan hệ khách–hàng → bản đồ xử lý.}
+\end{sparkcompact}
+\end{frame}
+
+\begin{frame}[t]{Bản đồ pipeline}
+\usebeamerfont{normal text}
+\PipelineBar{5}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[core,text width=101mm] (a) at (0,0) {\textbf{Dữ liệu vào}\\CSV, schema; hướng mở rộng: giao dịch luồng};
+\node[core,text width=101mm] (b) at (0,-18) {\textbf{Spark xử lý}\\DataFrame/SQL → Catalyst → kế hoạch\\Driver → task/partition: join, tổng hợp, cache; AQE};
+\node[core,text width=101mm] (c) at (0,-38) {\textbf{Báo cáo ra}\\KPI, tháng, Top sản phẩm → Streamlit, CSV/JSON, Parquet};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);
+\end{tikzpicture}\end{center}
+\vfill\textbf{Tiếp:} Northwind; MLlib/GraphX là hướng mở rộng.\par\vspace*{3mm}
+\end{frame}

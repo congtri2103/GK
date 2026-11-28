@@ -1,0 +1,111 @@
+% ===== PHẦN 5: SO SÁNH VỚI HADOOP VÀ TỔNG KẾT =====
+\section{5. Hadoop và tổng kết}
+% Slide mới 26; slide v35: 29, 31.
+\begin{frame}[t]{Spark và Hadoop có thể bổ trợ nhau}
+\usebeamerfont{normal text}
+\begin{storycompact}
+\begin{columns}[T,onlytextwidth]
+\column{.56\textwidth}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\draw[blue,rounded corners=1mm] (-29,10) rectangle (29,-24);
+\node[font=\bfseries] at (0,7) {Hadoop};
+\node[data,text width=23mm] (h) at (-14,-2) {HDFS\\Lưu trữ};
+\node[data,text width=23mm] (y) at (14,-2) {YARN\\Tài nguyên};
+\node[extension,text width=23mm] at (-14,-16) {Common\\Tiện ích};
+\node[process,text width=23mm] at (14,-16) {MapReduce\\Tính toán};
+\node[process,text width=52mm] (sp) at (0,-36) {Spark tính toán};
+\draw[arr,dashed] (sp.west)--(-31,-36)--(-31,-2)--(h.west);
+\draw[arr,dashed] (y.east)--(31,-2)--(31,-36)--(sp.east);
+\end{tikzpicture}\end{center}
+
+\column{.40\textwidth}
+\begin{itemize}
+\item Hai tên thường đi cùng nhau nên dễ bị đánh đồng.
+\item Spark và MapReduce là hai lựa chọn cho lớp tính toán.
+\item HDFS và YARN vẫn có thể phục vụ ứng dụng Spark.
+\end{itemize}
+
+\end{columns}
+\end{storycompact}
+\end{frame}
+
+% Slide mới 27; slide v35: 30–31.
+\begin{frame}[t]{Một bài toán có hai cách thực thi}
+\usebeamerfont{normal text}
+\begin{storycompact}
+Minh họa cùng phép lọc, nối và tổng hợp trên hai engine.\par\vspace{2mm}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[anchor=west,font=\bfseries] at (-12,10) {MapReduce};
+\node[process,text width=22mm] (a) at (0,0) {Job 1\\Đọc, nối};
+\node[data,text width=22mm] (b) at (29,0) {Ghi đĩa\\giữa job};
+\node[process,text width=22mm] (c) at (58,0) {Job 2\\Tổng hợp};
+\node[result,text width=22mm] (d) at (87,0) {Báo cáo};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);\draw[arr] (c)--(d);
+\node[anchor=west,font=\bfseries] at (-12,-17) {Spark};
+\node[process,text width=22mm] (e) at (0,-28) {DAG\\Đọc, nối};
+\node[data,text width=22mm] (f) at (29,-28) {sales\\Đã cache};
+\node[process,text width=22mm] (g) at (58,-28) {Lọc,\\tổng hợp};
+\node[result,text width=22mm] (h) at (87,-28) {Báo cáo};
+\draw[arr] (e)--(f);\draw[arr] (f)--(g);\draw[arr] (g)--(h);
+\end{tikzpicture}\end{center}
+
+\end{storycompact}
+\end{frame}
+
+% Slide mới 28; slide v35: 30–31.
+\begin{frame}[t]{Chọn engine theo tác vụ và tài nguyên}
+\usebeamerfont{normal text}
+\begin{storycompact}
+\begin{tabularx}{\linewidth}{@{}L{25mm}YY@{}}\toprule
+\textbf{Tiêu chí} & \textbf{Spark} & \textbf{MapReduce}\\\midrule
+Mô hình & DAG liền mạch & Map–shuffle–reduce\\[1.5mm]
+Trung gian & RAM/cache, có thể ghi đĩa & Ghi đĩa giữa các job\\[1.5mm]
+Lặp, tương tác & Tái dùng kết quả & Chạy chuỗi job tiếp\\[1.5mm]
+API, thư viện & SQL, Streaming, MLlib & Map/reduce, công cụ khác\\[1.5mm]
+Tài nguyên & RAM, CPU, mạng & I/O, đĩa, CPU\\[1.5mm]
+Phù hợp & Tương tác, lặp, ML, luồng & Lô một lượt, mã sẵn có\\\bottomrule
+\end{tabularx}
+
+\end{storycompact}
+\end{frame}
+
+% Slide mới 29; slide v35: 32.
+\begin{frame}[t]{Thực nghiệm local chưa đủ để suy rộng}
+\usebeamerfont{normal text}
+\begin{storycompact}
+\begin{columns}[T,onlytextwidth]
+\column{.56\textwidth}
+\begin{tabularx}{\linewidth}{@{}L{21mm}Y@{}}\toprule
+\textbf{Phạm vi} & \textbf{Bằng chứng}\\\midrule
+Đã kiểm tra & Northwind trên một máy\\[.7mm]
+Chưa đo & Mức tăng tốc\\[.7mm]
+Chưa thử & Vượt RAM, cụm, luồng thật, mất nút\\\bottomrule
+\end{tabularx}
+
+\column{.40\textwidth}
+\begin{itemize}
+\item \InlineCode{collect} kéo dữ liệu về driver, có thể tràn RAM.
+\item Lệch khóa hoặc shuffle lớn có thể làm task chậm.
+\item Cache chiếm RAM nên cần \InlineCode{unpersist} khi dùng xong.
+\item Trạng thái cần được kiểm tra khi thử phục hồi.
+\end{itemize}
+
+\end{columns}
+\end{storycompact}
+\end{frame}
+
+% Slide mới 30; slide v35: 33.
+\begin{frame}[t]{Báo cáo cần dữ liệu và xử lý đúng}
+\usebeamerfont{normal text}
+\begin{storycompact}
+\begin{itemize}
+\item Big Data cần mục tiêu và dữ liệu đáng tin.
+\item Spark thống nhất xử lý, SQL và thư viện.
+\item Northwind minh họa báo cáo đối chiếu từ bốn tệp.
+\end{itemize}
+
+\vspace{4mm}
+Đo dữ liệu lớn có kiểm soát rồi thử cụm.\par
+Thử phục hồi rồi mở rộng sang luồng và học máy.
+\end{storycompact}
+\end{frame}

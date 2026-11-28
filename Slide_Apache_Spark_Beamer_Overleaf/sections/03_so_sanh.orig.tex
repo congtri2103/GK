@@ -1,0 +1,25 @@
+\section{So sánh với Hadoop}
+\SetSource{Báo cáo nhóm, tr. 40, 41, 42}
+\begin{frame}[plain,t]{Nội dung chính}
+\usebeamerfont{normal text}
+\vspace{5mm}\tableofcontents[currentsection,hideallsubsections,sectionstyle=show/shaded]
+\end{frame}
+
+\SetSource{Báo cáo nhóm, tr. 40, 41, 42}
+\begin{frame}[t]{Spark và Hadoop MapReduce}
+\usebeamerfont{normal text}
+
+\textbf{Cùng hướng tới xử lý song song, phân tán và phục hồi.}
+\vspace{2mm}
+\begin{tabularx}{\linewidth}{@{}L{20mm}YY@{}}\toprule
+ & \textbf{Spark} & \textbf{MapReduce/Hadoop}\\\midrule
+Kiến trúc & DAG, nối phép hẹp & Job map–shuffle–reduce\\[2mm]
+Hiệu năng & Tái dùng khi lặp & Đọc/ghi giữa các job\\[2mm]
+Cách dùng & DataFrame/SQL, đa API & Map/reduce, Hive SQL\\[2mm]
+Chi phí & RAM, shuffle, thời gian & I/O, lưu và vận hành\\[2mm]
+Máy học & MLlib & Thư viện/engine khác\\\bottomrule
+\end{tabularx}\par
+\vspace{2mm}
+{\small \textbf{HDFS} lưu trữ, \textbf{YARN} cấp tài nguyên. Spark dùng được cả hai.\\So tốc độ cần cùng điều kiện đo.}
+
+\end{frame}

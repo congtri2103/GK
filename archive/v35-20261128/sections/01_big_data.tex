@@ -1,0 +1,57 @@
+% ===== PHẦN 1 – Người 1: Phạm Nhật Quang =====
+\section{1. Big Data}
+\begin{frame}[t]{1. Big Data}
+\usebeamerfont{normal text}
+\begin{block}{Nội dung phần này}
+\begin{itemize}
+\item Khái niệm, 5V và khó khăn
+\item Ứng dụng; xử lý theo lô và luồng
+\item Công cụ; vì sao cần Spark
+\end{itemize}
+\end{block}
+\vfill\PartMap
+\end{frame}
+
+\begin{frame}[t]{Big Data – khái niệm và 5V}
+\usebeamerfont{normal text}
+\begin{block}{Khái niệm tương đối}
+Big Data vượt khả năng xử lý hiện có về quy mô, tốc độ hoặc độ phức tạp.
+\end{block}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[vbox] at (0,0) {\textbf{Volume}\\Khối lượng};
+\node[vbox] at (38,0) {\textbf{Velocity}\\Tốc độ};
+\node[vbox] at (76,0) {\textbf{Variety}\\Đa dạng};
+\node[vbox] at (19,-20) {\textbf{Veracity}\\Độ tin cậy};
+\node[vbox] at (57,-20) {\textbf{Value}\\Giá trị};
+\end{tikzpicture}\end{center}
+\vfill\textbf{Đánh giá:} thời gian, chi phí và tài nguyên.
+\end{frame}
+
+\begin{frame}[t]{Yêu cầu và cách xử lý}
+\usebeamerfont{normal text}
+\begin{tabularx}{\linewidth}{@{}L{27mm}YY@{}}\toprule
+\textbf{Khó khăn} & \textbf{Ứng dụng} & \textbf{Xử lý}\\\midrule
+Dung lượng & Bán lẻ: doanh thu & Batch: theo lô\\[2mm]
+Tốc độ cao & Ngân hàng: cảnh báo & Stream: theo luồng\\[2mm]
+Chất lượng & Y tế: hồ sơ & Kiểm tra\\\bottomrule
+\end{tabularx}
+
+\vspace{3mm}Batch: tập hữu hạn; stream: sự kiện liên tục.\par
+\vfill\textbf{Cần:} đúng, kịp thời, phục hồi.
+\end{frame}
+
+\begin{frame}[t]{Hệ sinh thái – vì sao cần Spark?}
+\usebeamerfont{normal text}
+\begin{tabularx}{\linewidth}{@{}YY@{}}\toprule
+\textbf{Vai trò} & \textbf{Công cụ}\\\midrule
+Lưu trữ & Cassandra, MongoDB\\[.7mm]
+Hạ tầng & Hadoop: HDFS, YARN\\[.7mm]
+Engine: bộ máy xử lý & Spark, Storm\\[.7mm]
+Phân tích & RapidMiner\\\bottomrule
+\end{tabularx}
+
+\begin{block}{Cầu nối sang Spark}
+Ghép nhiều bảng, tổng hợp và đổi bộ lọc; tái dùng kết quả trung gian.
+\end{block}
+\end{frame}
+

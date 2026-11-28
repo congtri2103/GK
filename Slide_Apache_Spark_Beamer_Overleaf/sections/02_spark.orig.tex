@@ -1,0 +1,278 @@
+\section{Apache Spark}
+\SetSource{Báo cáo nhóm, tr. 14, 20, 21, 34}
+\begin{frame}[plain,t]{Nội dung chính}
+\usebeamerfont{normal text}
+\vspace{5mm}\tableofcontents[currentsection,hideallsubsections,sectionstyle=show/shaded]
+\end{frame}
+
+\subsection{Vấn đề và giải pháp}
+\SetSource{Báo cáo nhóm, tr. 14, 20, 21, 34}
+\begin{frame}[t]{Tổng quan Apache Spark}
+\usebeamerfont{normal text}
+
+\begin{block}{Engine tính toán phân tán đa mục đích}
+Biểu đạt phép tính bằng API cấp cao, thực thi song song trên các phần dữ liệu.
+\end{block}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[flowbox,text width=21mm] (sql) at (0,0) {Spark SQL};
+\node[flowbox,text width=25mm] (str) at (28,0) {Streaming};
+\node[flowbox,text width=20mm] (ml) at (56,0) {MLlib};
+\node[flowbox,text width=20mm] (gr) at (83,0) {GraphX};
+\node[core,text width=102mm,minimum height=8mm] (core) at (41.5,-14) {\textbf{Spark Core}: lập lịch, bộ nhớ, RDD và phục hồi};
+\foreach \n in {sql,str,ml,gr}{\draw[thin,bluegray] (\n)--(\n|-core.north);}
+\end{tikzpicture}\end{center}
+\vspace{1mm}
+\textbf{API:} Python, Scala, Java, R và SQL.\\
+\textbf{Ứng dụng:} ETL, truy vấn, học máy, log/IoT và quan hệ.
+\par\vspace{1mm}{\small Khởi đầu tại AMPLab, Berkeley năm 2009; sau đó thuộc Apache.}
+
+\end{frame}
+
+\SetSource{Báo cáo nhóm, tr. 15, 16}
+\begin{frame}[t]{Khó khăn và giải pháp lựa chọn}
+\usebeamerfont{normal text}
+
+\begin{block}{Bài toán}
+Giữ kết quả đúng và nhất quán khi chuẩn hóa, nối và tổng hợp nhiều bảng bán hàng.
+\end{block}
+\begin{tabularx}{\linewidth}{@{}L{33mm}Y@{}}\toprule
+\textbf{Nguy cơ} & \textbf{Quy tắc nhóm xây dựng}\\\midrule
+Kiểu/khóa sai & Kiểm tra, cách ly lỗi trước join\\[1mm]
+Join/phép tính sai & Nối nhiều–một (N:1), đúng mức chi tiết/KPI\\[1mm]
+Khó đối soát & Đáp án độc lập, đọc lại đầu ra\\[1mm]
+Khó truy vết & Lưu nguồn, bộ lọc và quan sát plan/UI\\\bottomrule
+\end{tabularx}\par
+\vspace{2mm}
+\textbf{Spark cung cấp engine; nhóm xây quy tắc dữ liệu.}
+
+\end{frame}
+
+\subsection{Kiến trúc và thực thi}
+\SetSource{Báo cáo nhóm, tr. 16, 19, 20}
+\begin{frame}[t]{Kiến trúc Apache Spark}
+\usebeamerfont{normal text}
+
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[flowbox,text width=37mm,minimum height=14mm] (driver) at (0,0) {\textbf{Driver}\\SparkSession / SparkContext\\Kế hoạch và lập lịch};
+\node[flowbox,text width=35mm,minimum height=14mm] (manager) at (55,0) {\textbf{Cluster manager}\\Cấp tài nguyên};
+\node[flowbox,text width=34mm,minimum height=12mm] (e1) at (0,-23) {\textbf{Executor}\\Task / Partition\\Cache};
+\node[flowbox,text width=34mm,minimum height=12mm] (e2) at (55,-23) {\textbf{Executor}\\Task / Partition\\Cache};
+\draw[arr] (driver)--node[above,font=\fontsize{10.5}{11}\selectfont]{yêu cầu}(manager);
+\draw[arr] (driver)--node[left,font=\fontsize{10.5}{11}\selectfont]{task}(e1);
+\draw[arr] (manager)--node[right,font=\fontsize{10.5}{11}\selectfont]{tài nguyên}(e2);
+\draw[arr] (driver.south east)--(e2.north west);
+\node[draw=deepblue,ellipse,inner sep=1.2mm] (data) at (27.5,-41) {Nguồn dữ liệu dùng chung};
+\draw[arr] (data.north west)--(e1.south);\draw[arr] (data.north east)--(e2.south);
+\end{tikzpicture}\end{center}
+{\small Cluster: Standalone/YARN/Kubernetes. Local: một máy.}
+
+\end{frame}
+
+\SetSource{Báo cáo nhóm, tr. 17, 18}
+\begin{frame}[t]{RDD và phân vùng}
+\usebeamerfont{normal text}
+
+\begin{block}{RDD: tập dữ liệu phân tán bất biến}
+Mỗi partition là một phần dữ liệu; transformation tạo RDD mới.
+\end{block}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[flowbox,text width=25mm] (a) at (0,0) {Partition 1\\1, 2};
+\node[flowbox,text width=25mm] (b) at (0,-15) {Partition 2\\3, 4, 5};
+\node[flowbox,text width=28mm] (f1) at (39,0) {Lọc số chẵn: \textbf{2}};
+\node[flowbox,text width=28mm] (f2) at (39,-15) {Lọc số chẵn: \textbf{4}};
+\node[flowbox,text width=23mm] (r) at (78,-7.5) {Action reduce\\Tổng = \textbf{6}};
+\draw[arr] (a)--(f1);\draw[arr] (b)--(f2);\draw[arr] (f1)--(r);\draw[arr] (f2)--(r);
+\end{tikzpicture}\end{center}
+\begin{itemize}
+\item \textbf{Lineage}: chuỗi phụ thuộc để tính lại partition bị mất.
+\item \textbf{Persist/cache}: tái sử dụng ở RAM/đĩa theo mức lưu.
+\item \textbf{Checkpoint}: vật chất hóa dữ liệu để cắt lineage dài.
+\end{itemize}
+
+\end{frame}
+
+\SetSource{Báo cáo nhóm, tr. 15, 18, 19, 20}
+\begin{frame}[t]{Từ kế hoạch đến thực thi}
+\usebeamerfont{normal text}
+
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[flowbox,text width=28mm] (a) at (0,0) {Transformation\\Dựng kế hoạch lười};
+\node[flowbox,text width=24mm] (b) at (38,0) {Action\\Kích hoạt tính};
+\node[flowbox,text width=29mm] (c) at (77,0) {Job · Stage · Task\\Chạy trên partition};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);
+\node[core,text width=37mm] (s1) at (6,-22) {\textbf{Stage trước shuffle}\\map / filter / cộng cục bộ};
+\node[core,text width=37mm] (s2) at (70,-22) {\textbf{Stage sau shuffle}\\Gom khóa / hoàn tất tổng};
+\draw[arr] (s1)--node[above,font=\small]{shuffle}(s2);
+\end{tikzpicture}\end{center}
+\vspace{1mm}
+\begin{itemize}
+\item Phụ thuộc \textbf{hẹp}: thường xử lý trong từng partition.
+\item Phụ thuộc \textbf{rộng}: cần trao đổi dữ liệu theo khóa.
+\item Phép hẹp có thể cùng stage; action có thể tạo nhiều job.
+\end{itemize}
+
+\end{frame}
+
+\subsection{API và thư viện}
+\SetSource{Báo cáo nhóm, tr. 21, 22, 23}
+\begin{frame}[t]{DataFrame và Spark SQL}
+\usebeamerfont{normal text}
+
+\begin{block}{Bảng có schema, cùng một engine}
+SparkSession tạo DataFrame từ dữ liệu nhỏ, RDD hoặc nguồn lưu. PySpark không có typed Dataset như Scala/Java.
+\end{block}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\textbf{DataFrame API}\par\smallskip
+\begin{codebox}
+(sales\\
+\quad .groupBy("Country")\\
+\quad .agg(F.sum("Amount")))
+\end{codebox}
+\column{.48\textwidth}
+\textbf{SQL qua view tạm}\par\smallskip
+\begin{codebox}
+SELECT Country, SUM(Amount)\\
+FROM sales\\
+GROUP BY Country
+\end{codebox}
+\end{columns}
+\vspace{1mm}
+\begin{tabularx}{\linewidth}{@{}Ycc@{}}\toprule
+Ví dụ ba giao dịch & France & Germany\\\midrule
+Tổng Quantity $\times$ Price & \textbf{80} & \textbf{30}\\\bottomrule
+\end{tabularx}\par
+
+\end{frame}
+
+\SetSource{Báo cáo nhóm, tr. 21, 23, 29}
+\begin{frame}[t]{Schema và kế hoạch truy vấn}
+\usebeamerfont{normal text}
+
+\textbf{Schema}: tên cột, kiểu và khả năng nhận null.\par
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[flowbox,text width=23mm] (a) at (0,0) {DataFrame\\hoặc SQL};
+\node[flowbox,text width=23mm] (b) at (29,0) {Phân tích\\cột và kiểu};
+\node[flowbox,text width=23mm] (c) at (58,0) {Catalyst\\tối ưu logic};
+\node[flowbox,text width=23mm] (d) at (86,0) {Kế hoạch\\vật lý};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);\draw[arr] (c)--(d);
+\end{tikzpicture}\end{center}
+\begin{itemize}
+\item Có thể đẩy filter, chỉ đọc cột cần và chọn chiến lược join.
+\item \texttt{df.rdd} đưa Row về RDD; hàm Python tùy ý ít thông tin tối ưu hơn biểu thức dựng sẵn.
+\item Đọc theo schema, kiểm tra dữ liệu; ghi rồi đọc lại để đối soát.
+\item \texttt{explain} xem plan, AQE có thể điều chỉnh khi chạy.
+\end{itemize}
+
+\end{frame}
+
+\SetSource{Báo cáo nhóm, tr. 23, 24, 25, 34}
+\begin{frame}[t]{Spark Streaming}
+\usebeamerfont{normal text}
+
+\begin{tabularx}{\linewidth}{@{}L{23mm}YY@{}}\toprule
+ & \textbf{DStream} & \textbf{Structured Streaming}\\\midrule
+Mô hình & RDD theo lô & Bảng tăng dần\\[1mm]
+Điểm vào & StreamingContext & SparkSession\\[1mm]
+Thời gian & Lô và cửa sổ & Event time, watermark, trạng thái\\\bottomrule
+\end{tabularx}\par
+\begin{block}{Ví dụ cửa sổ một phút}
+10:00:10 và 10:00:40 cùng thuộc [10:00, 10:01).\\
+10:01:05 thuộc cửa sổ tiếp theo.
+\end{block}
+\textbf{Watermark}: quản lý trạng thái/trễ. \textbf{Checkpoint}: phục hồi. Nguồn và sink cùng quyết định bảo đảm đầu cuối.
+
+\end{frame}
+
+\SetSource{Báo cáo nhóm, tr. 25, 26, 34}
+\begin{frame}[t]{Spark MLlib}
+\usebeamerfont{normal text}
+
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[flowbox,text width=23mm] (a) at (0,0) {Văn bản};
+\node[flowbox,text width=23mm] (b) at (29,0) {Tokenizer\\Tách từ};
+\node[flowbox,text width=23mm] (c) at (58,0) {HashingTF\\Vector};
+\node[flowbox,text width=23mm] (d) at (86,0) {Mô hình\\Dự đoán};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);\draw[arr] (c)--(d);
+\end{tikzpicture}\end{center}
+\begin{tabularx}{\linewidth}{@{}L{23mm}YY@{}}\toprule
+\textbf{Bài toán} & \textbf{Thuật toán ví dụ} & \textbf{Đánh giá}\\\midrule
+Phân loại & Logistic, cây, Naïve Bayes & Precision, recall, F1\\
+Hồi quy & Linear regression & MAE, RMSE\\
+Phân cụm & K-means & Silhouette, ý nghĩa nhóm\\
+Khuyến nghị & ALS & Xếp hạng trên tương tác mới\\\bottomrule
+\end{tabularx}\par
+\vspace{2mm}
+\textbf{Fit trên train}, chọn bằng validation, đánh giá trên test.\\
+{\small \texttt{fit} học tham số; \texttt{transform} biến đổi. API chính: \texttt{spark.ml}.}
+
+\end{frame}
+
+\SetSource{Báo cáo nhóm, tr. 27, 28, 34}
+\begin{frame}[t]{Spark GraphX}
+\usebeamerfont{normal text}
+
+\textbf{Đồ thị thuộc tính}: đỉnh, cạnh có hướng và trọng số.\par
+\begin{columns}[T,onlytextwidth]
+\column{.43\textwidth}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[vertex] (a) at (0,0) {A};\node[vertex] (b) at (34,0) {B};\node[vertex] (c) at (17,-26) {C};
+\draw[arr] (a)--node[above]{1}(b);
+\draw[arr] (b)--node[right]{2}(c);
+\draw[arr] (a)--node[left]{5}(c);
+\end{tikzpicture}\end{center}
+\column{.54\textwidth}
+\textbf{Nhóm toán tử}\par\smallskip
+\texttt{reverse}: đảo hướng\\
+\texttt{subgraph}: lọc đỉnh/cạnh\\
+\texttt{joinVertices}: thêm thuộc tính\\
+\texttt{aggregateMessages}: gom thông điệp
+\end{columns}
+\vspace{2mm}
+\textbf{Pregel}: đỉnh nhận thông điệp, lặp đến hội tụ.\\
+Từ A: $(0,\infty,\infty)\ \rightarrow\ (0,1,5)\ \rightarrow\ (0,1,3)$.
+\par\vspace{1mm}{\small API Scala trên RDD. Ứng dụng: PageRank, liên thông, quan hệ.}
+
+\end{frame}
+
+\subsection{Triển khai và ứng dụng}
+\SetSource{Báo cáo nhóm, tr. 28, 29}
+\begin{frame}[t]{Nguồn dữ liệu}
+\usebeamerfont{normal text}
+
+\begin{tabularx}{\linewidth}{@{}L{29mm}Y@{}}\toprule
+\textbf{Nguồn} & \textbf{Điểm cần kiểm tra}\\\midrule
+CSV & Header, phân cách, encoding, kiểu, null\\[2mm]
+JSON & Theo dòng/nhiều dòng, cấu trúc lồng nhau\\[2mm]
+Parquet, ORC & Theo cột, giữ schema, phân vùng, tệp nhỏ\\[2mm]
+JDBC & Driver, quyền, tải lên cơ sở dữ liệu nguồn\\[2mm]
+Hive & Catalog/metastore, vị trí và quyền dữ liệu\\[2mm]
+Connector khác & MongoDB/Cassandra: phiên bản, xác thực\\\bottomrule
+\end{tabularx}\par
+\vspace{3mm}
+\textbf{Nơi lưu khác định dạng.}\\
+Parquet: local, HDFS hoặc kho đối tượng.
+
+\end{frame}
+
+\SetSource{Báo cáo nhóm, tr. 29, 30, 31, 32, 33}
+\begin{frame}[t]{Triển khai PySpark}
+\usebeamerfont{normal text}
+
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[flowbox,text width=26mm] (a) at (0,0) {VS Code\\Interpreter};
+\node[flowbox,text width=26mm] (b) at (37,0) {Python 3.11\\PySpark 3.5.8};
+\node[flowbox,text width=26mm] (c) at (74,0) {JDK 17\\JVM Spark};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);
+\end{tikzpicture}\end{center}
+\begin{enumerate}
+\item Tạo môi trường ảo, cài PySpark; lỗi import: kiểm tra interpreter.
+\item Lỗi gateway/worker: Java/JAVA\_HOME và Python driver/worker.
+\item SparkSession: \texttt{range(5).count()} = \textbf{5}. I/O: kiểm tra quyền/đường dẫn qua UI/log.
+\end{enumerate}
+\begin{block}{Local và cluster}
+\texttt{local[4]}: tối đa 4 task đồng thời, \textbf{một máy}.\\
+Cluster: manager, dependencies và nguồn dùng chung.
+\end{block}
+
+\end{frame}

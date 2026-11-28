@@ -1,0 +1,77 @@
+% ===== PHẦN 1: BIG DATA =====
+\section{1. Big Data}
+% Slide mới 3; slide v35: 4.
+\begin{frame}[t]{Big Data vượt khả năng xử lý hiện có}
+\usebeamerfont{normal text}
+\begin{storycompact}
+Big Data vượt giải pháp hiện có về dung lượng và tốc độ.\par
+Độ phức tạp cũng có thể vượt khả năng xử lý.\par\vspace{3mm}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[data,text width=29mm] at (0,0) {Volume\\Khối lượng};
+\node[data,text width=29mm] at (38,0) {Velocity\\Tốc độ};
+\node[data,text width=29mm] at (76,0) {Variety\\Đa dạng};
+\node[data,text width=29mm] at (19,-18) {Veracity\\Độ tin cậy};
+\node[result,text width=29mm] at (57,-18) {Value\\Giá trị};
+\end{tikzpicture}\end{center}
+
+\end{storycompact}
+\end{frame}
+
+% Slide mới 4; slide v35: 5.
+\begin{frame}[t]{Nhu cầu thực tế dẫn đến khó khăn kỹ thuật}
+\usebeamerfont{normal text}
+\begin{storycompact}
+\begin{columns}[T,onlytextwidth]
+\column{.56\textwidth}
+\begin{tabularx}{\linewidth}{@{}L{19mm}Y@{}}\toprule
+\textbf{Lĩnh vực} & \textbf{Câu hỏi}\\\midrule
+Bán lẻ & Sản phẩm nào bán tốt?\\[.7mm]
+Ngân hàng & Giao dịch nào bất thường?\\[.7mm]
+Y tế & Nhu cầu khám thay đổi thế nào?\\[.7mm]
+Tiếp thị số & Kênh nào tạo chuyển đổi?\\\bottomrule
+\end{tabularx}
+
+\column{.40\textwidth}
+\begin{itemize}
+\item Dữ liệu có thể vượt bộ nhớ RAM của máy.
+\item Các nguồn có lược đồ cột khác nhau.
+\item Giá trị thiếu, trùng hoặc thiếu khóa làm sai chỉ số.
+\item Độ trễ quyết định tính kịp thời của kết quả.
+\end{itemize}
+
+\end{columns}
+\end{storycompact}
+\end{frame}
+
+% Slide mới 5; slide v35: 5.
+\begin{frame}[t]{Theo lô và theo luồng đáp ứng nhịp khác nhau}
+\usebeamerfont{normal text}
+\begin{storycompact}
+\begin{tabularx}{\linewidth}{@{}L{23mm}YY@{}}\toprule
+& \textbf{Theo lô (batch)} & \textbf{Theo luồng (stream)}\\\midrule
+Đầu vào & Tập hữu hạn đã chốt & Sự kiện đến liên tục\\[3mm]
+Bán hàng & Doanh thu theo tháng & Giao dịch từng phút\\[3mm]
+Kiểm soát & Chất lượng và khả năng chạy lại & Trạng thái, trễ và trùng sự kiện\\\bottomrule
+\end{tabularx}
+
+\vspace{4mm}Báo cáo tháng có thể đợi dữ liệu được chốt.\par
+Cảnh báo giao dịch cần phản hồi khi sự kiện đang đến.\par
+\end{storycompact}
+\end{frame}
+
+% Slide mới 6; slide v35: 6.
+\begin{frame}[t]{Công cụ Big Data để lại nhu cầu phối hợp}
+\usebeamerfont{normal text}
+\begin{storycompact}
+\begin{tabularx}{\linewidth}{@{}L{35mm}Y@{}}\toprule
+\textbf{Vai trò} & \textbf{Công cụ tiêu biểu}\\\midrule
+Lưu trữ & Cassandra, MongoDB\\[.7mm]
+Hạ tầng & Hadoop với HDFS và YARN\\[.7mm]
+Bộ máy tính toán & Spark, Storm\\[.7mm]
+Quy trình phân tích & RapidMiner\\\bottomrule
+\end{tabularx}
+
+\vspace{4mm}Báo cáo cần ghép nhiều bảng và tính các chỉ số.\par
+Người dùng còn muốn đổi bộ lọc và tái dùng kết quả.\par
+\end{storycompact}
+\end{frame}

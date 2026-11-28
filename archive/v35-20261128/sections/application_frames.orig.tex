@@ -1,0 +1,236 @@
+\begin{frame}[t]{Dữ liệu bán hàng Northwind}
+\usebeamerfont{normal text}
+
+\textbf{Northwind là bộ dữ liệu bán hàng mẫu của Microsoft.}\par
+Mẫu mô tả các đơn bán hàng cho khách ở nhiều nước, từ 1996 đến 1998.
+\par\vspace{4mm}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[flowbox,text width=28mm,minimum height=22mm,font=\sffamily\fontsize{11}{13}\selectfont] (a) at (0,0) {\textbf{Khách hàng}\\Tên khách\\Quốc gia};
+\node[flowbox,text width=28mm,minimum height=22mm,font=\sffamily\fontsize{11}{13}\selectfont] (b) at (38,0) {\textbf{Đơn đặt hàng}\\Thông tin khách\\Ngày đặt hàng};
+\node[flowbox,text width=28mm,minimum height=22mm,font=\sffamily\fontsize{11}{13}\selectfont] (c) at (76,0) {\textbf{Từng mặt hàng}\\Hàng gì, số lượng\\Giá, chiết khấu};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);
+\end{tikzpicture}\end{center}
+\par\vspace{3mm}
+\begin{block}{Tình huống của người quản lý}
+Từ các đơn đã ghi nhận, cần biết bán được bao nhiêu, cho nhóm khách nào, vào thời gian nào.
+\end{block}
+
+\end{frame}
+
+\begin{frame}[t]{Đơn hàng minh họa}
+\usebeamerfont{normal text}
+
+\begin{beamercolorbox}[sep=2mm]{block body}
+\textbf{Đơn 10450}\hfill{}Ngày đặt: 19/02/1997\par
+Khách: \textbf{Victuailles en stock} (mã VICTE)\par
+Quốc gia của khách: \textbf{France}
+\end{beamercolorbox}
+\par\vspace{4mm}
+\begin{tabularx}{\linewidth}{@{}Yr@{\hspace{3mm}}r@{\hspace{3mm}}r@{}}\toprule
+\textbf{Mặt hàng} & \textbf{Số lượng} & \textbf{Giá bán} & \textbf{Chiết khấu}\\\midrule
+Ikura & 20 & 24,8 & 20\%\\[2mm]
+Tourtière & 6 & 5,9 & 20\%\\\bottomrule
+\end{tabularx}\par\par
+\par\vspace{3mm}
+\textbf{Đây là 1 đơn với 2 dòng mặt hàng.}\par
+Mỗi dòng lưu lượng mua, giá bán tại lúc mua và tỷ lệ chiết khấu để tính doanh thu.
+\par\vspace{1mm}
+{\fontsize{10.5}{12.5}\selectfont Dựng lại từ CSV gốc; giá theo đơn vị nguồn chưa xác định.}
+
+\end{frame}
+
+\begin{frame}[t]{Yêu cầu báo cáo bán hàng}
+\usebeamerfont{normal text}
+
+\begin{block}{Phạm vi demo}
+Khách hàng tại \textbf{France}, đơn đặt từ \textbf{01/01 đến 31/12/1997}; xem \textbf{Top 5 sản phẩm}.
+\end{block}
+\par\vspace{3mm}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\textbf{Vấn đề cần giải quyết}\par
+Ghép bốn nguồn đúng khóa.\par
+Đếm đúng đơn và khách.\par
+Dùng đúng giá, chiết khấu và bộ lọc.
+\column{.48\textwidth}
+\textbf{Đầu ra cần có}\par
+Doanh thu, đơn, khách, lượng.\par
+Báo cáo tháng và Top sản phẩm.\par
+Giao diện đổi bộ lọc, tải báo cáo và kiểm tra lại.
+\end{columns}
+\par\vspace{3mm}
+\textcolor{deepblue}{\textbf{Giải pháp:}} Spark xử lý → báo cáo tương tác và tệp kết quả.
+
+\end{frame}
+
+\begin{frame}[t]{1. Chuẩn bị dữ liệu đầu vào}
+\usebeamerfont{normal text}
+
+\begin{columns}[T,onlytextwidth]
+\column{.43\textwidth}
+\begin{tabularx}{\linewidth}{@{}Yr@{}}\toprule
+\textbf{CSV nguồn} & \textbf{Dòng}\\\midrule
+Customers & 91\\[1mm]
+Orders & 830\\[1mm]
+OrderDetails & 2.155\\[1mm]
+Products & 77\\\bottomrule
+\end{tabularx}\par\par
+\column{.53\textwidth}
+\textbf{Spark chuẩn hóa và kiểm tra}\par
+Chuyển kiểu ngày, giá, lượng.\par
+Kiểm giá, lượng, chiết khấu và khóa.\par
+Loại bản trùng; tách dòng lỗi kèm nguyên nhân.
+\end{columns}
+\par\vspace{3mm}
+\begin{block}{Đầu ra của bước chuẩn bị}
+Bốn bảng hợp lệ, số dòng khớp nguồn. Northwind giữ đủ \textbf{2.155 chi tiết đơn} để ghép.
+\end{block}
+\DemoAction{\textbf{Dữ liệu và chất lượng}: xem số dòng và lỗi.}
+
+\end{frame}
+
+\begin{frame}[t]{2. Ghép dữ liệu và tính doanh thu}
+\usebeamerfont{normal text}
+
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[flowbox,text width=24mm] (a) at (0,0) {Chi tiết đơn\\hợp lệ};
+\node[flowbox,text width=34mm,font=\sffamily\fontsize{10.5}{12}\selectfont] (b) at (40,0) {Ghép đơn, khách,\\sản phẩm theo khóa};
+\node[core,text width=22mm] (c) at (80,0) {\textbf{sales}\\2.155 dòng};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);
+\end{tikzpicture}\end{center}
+\par\vspace{2mm}
+Mỗi dòng sales giữ \textbf{một mặt hàng trong một đơn}, kèm ngày, quốc gia, tên hàng và giá bán lịch sử.
+\par\vspace{1mm}
+\begin{center}{\fontsize{11.5}{14}\selectfont
+$\mathrm{Revenue}=\mathrm{UnitPrice}\times\mathrm{Quantity}\times(1-\mathrm{Discount})$}
+\end{center}
+\par\vspace{2mm}
+\begin{tabularx}{\linewidth}{@{}L{29mm}Y@{}}\toprule
+\textbf{Đơn 10450} & \textbf{Doanh thu sau chiết khấu}\\\midrule
+Ikura & $24{,}8\times20\times0{,}8=396{,}8$\\[1mm]
+Tourtière & $5{,}9\times6\times0{,}8=28{,}32$\\\bottomrule
+\end{tabularx}\par\par
+\par\vspace{2mm}
+\textbf{Một đơn, hai chi tiết, doanh thu 425,12.}\par
+{\fontsize{10.5}{12.5}\selectfont Giá theo chi tiết đơn; ghép N:1; cache sales để dùng lại.}
+
+\end{frame}
+
+\begin{frame}[t]{3. Tổng hợp theo phạm vi chọn}
+\usebeamerfont{normal text}
+
+\textcolor{deepblue}{\textbf{Bộ lọc: France · 01/01--31/12/1997 · Top 5}}
+\par\vspace{3mm}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[core,text width=85mm,minimum height=8mm,inner sep=1.5mm,font=\sffamily\fontsize{11}{13}\selectfont] (a) at (0,0) {sales lọc theo \textbf{quốc gia khách} và \textbf{ngày đặt đơn}};
+\node[flowbox,text width=32mm,minimum height=21mm,font=\sffamily\fontsize{10.5}{12.5}\selectfont] (k) at (-38,-19) {\textbf{KPI}\\Tổng Revenue\\Tổng Quantity\\Số đơn, số khách};
+\node[flowbox,text width=32mm,minimum height=21mm,font=\sffamily\fontsize{10.5}{12.5}\selectfont] (m) at (0,-19) {\textbf{Theo tháng}\\Nhóm năm--tháng\\Cộng Revenue};
+\node[flowbox,text width=32mm,minimum height=21mm,font=\sffamily\fontsize{10.5}{12.5}\selectfont] (t) at (38,-19) {\textbf{Top 5 sản phẩm}\\Nhóm mã/tên\\Cộng Revenue\\Xếp giảm dần};
+\draw[arr] (a.south)--++(0,-3)-|(k.north);
+\draw[arr] (a.south)--(m.north);
+\draw[arr] (a.south)--++(0,-3)-|(t.north);
+\end{tikzpicture}\end{center}
+\par\vspace{2mm}
+DataFrame/SQL lập kế hoạch; \textbf{collect} lấy bảng kết quả nhỏ.
+\par\vspace{2mm}
+{\fontsize{10.5}{12.5}\selectfont Ngày gồm hai đầu; đơn/khách đếm phân biệt. Top N không đổi KPI.}
+\DemoAction{Chọn bộ lọc trên và Spark SQL; bấm \textbf{Phân tích}.}
+
+\end{frame}
+
+\begin{frame}[t]{Spark trong quy trình triển khai}
+\usebeamerfont{normal text}
+
+\begin{tabularx}{\linewidth}{@{}L{34mm}Y@{}}\toprule
+\textbf{Việc cần làm} & \textbf{Spark được áp dụng}\\\midrule
+Ghép nguồn & Nối theo khóa: \texttt{BroadcastHashJoin}\\[2mm]
+Đổi bộ lọc & Dùng cache: \texttt{InMemoryTableScan}\\[2mm]
+Tính tháng, Top & Gom theo khóa: \texttt{HashAggregate}, \texttt{Exchange}\\[2mm]
+Chạy truy vấn & AQE điều chỉnh: \texttt{AQEShuffleRead}\\\bottomrule
+\end{tabularx}\par\par
+\par\vspace{3mm}
+PySpark chạy \textbf{local[4] trên Windows}; Streamlit gọi Spark, nhận bảng kết quả nhỏ để hiển thị.
+\par\vspace{2mm}
+{\fontsize{10.5}{12.5}\selectfont local[4]: bốn luồng trên một máy; kế hoạch có thể đổi khi chạy.}
+\DemoAction{Tab Spark → xem kế hoạch formatted.}
+
+\end{frame}
+
+\begin{frame}[t]{4. Demo ứng dụng bán hàng}
+\usebeamerfont{normal text}
+
+\begin{center}
+\includegraphics[width=\linewidth,height=60mm,keepaspectratio]{figures/dashboard_france_1997.jpg}
+\end{center}
+\par\vspace{1mm}
+{\fontsize{10.5}{12.5}\selectfont France · 1997 · Top 5 · Spark SQL. Bộ lọc → \textbf{Phân tích} → báo cáo.}
+
+\end{frame}
+
+\begin{frame}[t]{Kết quả phân tích bán hàng}
+\usebeamerfont{normal text}
+
+\begin{tabularx}{\linewidth}{@{}Yr@{\hspace{3mm}}r@{\hspace{2mm}}r@{\hspace{2mm}}r@{}}\toprule
+\textbf{Phạm vi} & \textbf{Doanh thu} & \textbf{Đơn} & \textbf{Khách} & \textbf{Lượng}\\\midrule
+Tất cả & 1.265.793,0395 & 830 & 89 & 51.317\\[1mm]
+France 1997 & \textbf{45.263,3825} & \textbf{39} & \textbf{9} & \textbf{1.807}\\\bottomrule
+\end{tabularx}\par\par
+\par\vspace{3mm}
+\begin{columns}[T,onlytextwidth]
+\column{.64\textwidth}
+{\fontsize{10.5}{12.5}\selectfont\textbf{Doanh thu theo tháng, France 1997}}\par
+\begin{tikzpicture}
+\begin{axis}[width=7.1cm,height=3.7cm,ybar,bar width=2.2mm,ymin=0,ymax=8000,
+scaled y ticks=false,ytick={0,4000,8000},yticklabels={0,4.000,8.000},xtick={1,...,12},
+tick label style={font=\fontsize{9.5}{11}\selectfont},ymajorgrids=true,grid style={gray!20},axis lines*=left,enlarge x limits=.06]
+\addplot[draw=blue,fill=blue] table[x expr=\coordindex+1,y=Revenue,col sep=comma]{data/monthly.csv};
+\end{axis}\end{tikzpicture}
+\column{.32\textwidth}
+\textbf{Tháng 12 cao nhất}\par
+7.365,36\par\par\vspace{2mm}
+\textbf{Carnarvon Tigers}\par
+Dẫn đầu Top 5:\par
+7.456,25; lượng 128.
+\end{columns}
+\par\vspace{2mm}
+{\fontsize{10.5}{12.5}\selectfont Báo cáo cho thấy thời điểm và mặt hàng đóng góp nhiều. Doanh thu sau chiết khấu; đơn vị tiền nguồn chưa xác định.}
+
+\end{frame}
+
+\begin{frame}[t]{5. Nghiệm thu giải pháp}
+\usebeamerfont{normal text}
+
+\begin{tabularx}{\linewidth}{@{}L{30mm}Y@{}}\toprule
+\textbf{Hạng mục} & \textbf{Kết quả đã kiểm tra}\\\midrule
+Nạp, làm sạch & Đủ 4 CSV; số dòng khớp, lỗi được cách ly\\[1.5mm]
+Ghép, tính & Giữ 2.155 dòng; mẫu nhỏ: 2 đơn, doanh thu 53\\[1.5mm]
+Báo cáo & Tổng/tháng/Top khớp hai API và tính độc lập\\[1.5mm]
+Giao diện web & Bộ lọc, tải tệp, ngày sai và dữ liệu rỗng đạt\\[1.5mm]
+Lưu kết quả & CSV đúng bộ lọc; Parquet khớp 2.155 dòng\\[1.5mm]
+Triển khai & Chạy local; đủ mã, hướng dẫn và kiểm thử\\\bottomrule
+\end{tabularx}\par\par
+\par\vspace{2mm}
+\textbf{Đạt phạm vi demo local.}\par
+{\fontsize{10.5}{12.5}\selectfont Cluster, nhiều người dùng và đo tăng tốc: hướng thử tiếp.}
+\DemoAction{\textbf{Đối chiếu hai cách}; tải CSV và metadata.}
+
+\end{frame}
+
+\begin{frame}[t]{Lợi ích và sản phẩm bàn giao}
+\usebeamerfont{normal text}
+
+\begin{tabularx}{\linewidth}{@{}L{29mm}Y@{}}\toprule
+\textbf{Khó khăn} & \textbf{Kết quả của giải pháp}\\\midrule
+4 nguồn rời & Một bảng sales, truy lại được đơn và mặt hàng\\[2mm]
+Dễ tính sai & Thống nhất giá bán, chiết khấu và cách đếm\\[2mm]
+Đổi phạm vi & Dùng lại sales; chọn quốc gia/ngày/Top trên web\\[2mm]
+Kiểm tra lại & Báo cáo kèm bộ lọc; dữ liệu lưu và đọc lại khớp\\\bottomrule
+\end{tabularx}\par\par
+\par\vspace{3mm}
+\textbf{Sản phẩm bàn giao}\par
+Ứng dụng, hướng dẫn; báo cáo CSV/JSON, Parquet; mã nguồn, kiểm thử và hồ sơ nghiệm thu.
+\par\vspace{3mm}
+\textcolor{deepblue}{\textbf{Từ bốn CSV đến báo cáo tương tác: tính đúng, kiểm tra được, sẵn sàng bàn giao.}}
+
+\end{frame}
+

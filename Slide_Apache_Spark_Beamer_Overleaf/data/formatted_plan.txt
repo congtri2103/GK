@@ -1,0 +1,485 @@
+== Physical Plan ==
+AdaptiveSparkPlan (64)
++- == Final Plan ==
+   TakeOrderedAndProject (57)
+   +- * HashAggregate (56)
+      +- AQEShuffleRead (55)
+         +- ShuffleQueryStage (54), Statistics(sizeInBytes=6.1 KiB, rowCount=75)
+            +- Exchange (53)
+               +- * HashAggregate (52)
+                  +- * Project (51)
+                     +- * Filter (50)
+                        +- TableCacheQueryStage (49), Statistics(sizeInBytes=221.8 KiB, rowCount=2.16E+3)
+                           +- InMemoryTableScan (1)
+                                 +- InMemoryRelation (2)
+                                       +- AdaptiveSparkPlan (48)
+                                       +- == Final Plan ==
+                                          * Project (34)
+                                          +- * BroadcastHashJoin Inner BuildRight (33)
+                                             :- * Project (25)
+                                             :  +- * BroadcastHashJoin Inner BuildRight (24)
+                                             :     :- * Project (16)
+                                             :     :  +- * BroadcastHashJoin Inner BuildRight (15)
+                                             :     :     :- * Filter (7)
+                                             :     :     :  +- TableCacheQueryStage (6), Statistics(sizeInBytes=58.9 KiB, rowCount=2.16E+3)
+                                             :     :     :     +- InMemoryTableScan (3)
+                                             :     :     :           +- InMemoryRelation (4)
+                                             :     :     :                 +- * Scan ExistingRDD (5)
+                                             :     :     +- BroadcastQueryStage (14), Statistics(sizeInBytes=1030.5 KiB, rowCount=830)
+                                             :     :        +- BroadcastExchange (13)
+                                             :     :           +- * Filter (12)
+                                             :     :              +- TableCacheQueryStage (11), Statistics(sizeInBytes=13.8 KiB, rowCount=830)
+                                             :     :                 +- InMemoryTableScan (8)
+                                             :     :                       +- InMemoryRelation (9)
+                                             :     :                             +- * Scan ExistingRDD (10)
+                                             :     +- BroadcastQueryStage (23), Statistics(sizeInBytes=4.0 MiB, rowCount=91)
+                                             :        +- BroadcastExchange (22)
+                                             :           +- * Filter (21)
+                                             :              +- TableCacheQueryStage (20), Statistics(sizeInBytes=3.7 KiB, rowCount=91)
+                                             :                 +- InMemoryTableScan (17)
+                                             :                       +- InMemoryRelation (18)
+                                             :                             +- * Scan ExistingRDD (19)
+                                             +- BroadcastQueryStage (32), Statistics(sizeInBytes=1024.6 KiB, rowCount=77)
+                                                +- BroadcastExchange (31)
+                                                   +- * Filter (30)
+                                                      +- TableCacheQueryStage (29), Statistics(sizeInBytes=2.4 KiB, rowCount=77)
+                                                         +- InMemoryTableScan (26)
+                                                               +- InMemoryRelation (27)
+                                                                     +- * Scan ExistingRDD (28)
+                                       +- == Initial Plan ==
+                                          Project (47)
+                                          +- BroadcastHashJoin Inner BuildRight (46)
+                                             :- Project (43)
+                                             :  +- BroadcastHashJoin Inner BuildRight (42)
+                                             :     :- Project (39)
+                                             :     :  +- BroadcastHashJoin Inner BuildRight (38)
+                                             :     :     :- Filter (35)
+                                             :     :     :  +- InMemoryTableScan (3)
+                                             :     :     :        +- InMemoryRelation (4)
+                                             :     :     :              +- * Scan ExistingRDD (5)
+                                             :     :     +- BroadcastExchange (37)
+                                             :     :        +- Filter (36)
+                                             :     :           +- InMemoryTableScan (8)
+                                             :     :                 +- InMemoryRelation (9)
+                                             :     :                       +- * Scan ExistingRDD (10)
+                                             :     +- BroadcastExchange (41)
+                                             :        +- Filter (40)
+                                             :           +- InMemoryTableScan (17)
+                                             :                 +- InMemoryRelation (18)
+                                             :                       +- * Scan ExistingRDD (19)
+                                             +- BroadcastExchange (45)
+                                                +- Filter (44)
+                                                   +- InMemoryTableScan (26)
+                                                         +- InMemoryRelation (27)
+                                                               +- * Scan ExistingRDD (28)
++- == Initial Plan ==
+   TakeOrderedAndProject (63)
+   +- HashAggregate (62)
+      +- Exchange (61)
+         +- HashAggregate (60)
+            +- Project (59)
+               +- Filter (58)
+                  +- InMemoryTableScan (1)
+                        +- InMemoryRelation (2)
+                              +- AdaptiveSparkPlan (48)
+                              +- == Final Plan ==
+                                 * Project (34)
+                                 +- * BroadcastHashJoin Inner BuildRight (33)
+                                    :- * Project (25)
+                                    :  +- * BroadcastHashJoin Inner BuildRight (24)
+                                    :     :- * Project (16)
+                                    :     :  +- * BroadcastHashJoin Inner BuildRight (15)
+                                    :     :     :- * Filter (7)
+                                    :     :     :  +- TableCacheQueryStage (6), Statistics(sizeInBytes=58.9 KiB, rowCount=2.16E+3)
+                                    :     :     :     +- InMemoryTableScan (3)
+                                    :     :     :           +- InMemoryRelation (4)
+                                    :     :     :                 +- * Scan ExistingRDD (5)
+                                    :     :     +- BroadcastQueryStage (14), Statistics(sizeInBytes=1030.5 KiB, rowCount=830)
+                                    :     :        +- BroadcastExchange (13)
+                                    :     :           +- * Filter (12)
+                                    :     :              +- TableCacheQueryStage (11), Statistics(sizeInBytes=13.8 KiB, rowCount=830)
+                                    :     :                 +- InMemoryTableScan (8)
+                                    :     :                       +- InMemoryRelation (9)
+                                    :     :                             +- * Scan ExistingRDD (10)
+                                    :     +- BroadcastQueryStage (23), Statistics(sizeInBytes=4.0 MiB, rowCount=91)
+                                    :        +- BroadcastExchange (22)
+                                    :           +- * Filter (21)
+                                    :              +- TableCacheQueryStage (20), Statistics(sizeInBytes=3.7 KiB, rowCount=91)
+                                    :                 +- InMemoryTableScan (17)
+                                    :                       +- InMemoryRelation (18)
+                                    :                             +- * Scan ExistingRDD (19)
+                                    +- BroadcastQueryStage (32), Statistics(sizeInBytes=1024.6 KiB, rowCount=77)
+                                       +- BroadcastExchange (31)
+                                          +- * Filter (30)
+                                             +- TableCacheQueryStage (29), Statistics(sizeInBytes=2.4 KiB, rowCount=77)
+                                                +- InMemoryTableScan (26)
+                                                      +- InMemoryRelation (27)
+                                                            +- * Scan ExistingRDD (28)
+                              +- == Initial Plan ==
+                                 Project (47)
+                                 +- BroadcastHashJoin Inner BuildRight (46)
+                                    :- Project (43)
+                                    :  +- BroadcastHashJoin Inner BuildRight (42)
+                                    :     :- Project (39)
+                                    :     :  +- BroadcastHashJoin Inner BuildRight (38)
+                                    :     :     :- Filter (35)
+                                    :     :     :  +- InMemoryTableScan (3)
+                                    :     :     :        +- InMemoryRelation (4)
+                                    :     :     :              +- * Scan ExistingRDD (5)
+                                    :     :     +- BroadcastExchange (37)
+                                    :     :        +- Filter (36)
+                                    :     :           +- InMemoryTableScan (8)
+                                    :     :                 +- InMemoryRelation (9)
+                                    :     :                       +- * Scan ExistingRDD (10)
+                                    :     +- BroadcastExchange (41)
+                                    :        +- Filter (40)
+                                    :           +- InMemoryTableScan (17)
+                                    :                 +- InMemoryRelation (18)
+                                    :                       +- * Scan ExistingRDD (19)
+                                    +- BroadcastExchange (45)
+                                       +- Filter (44)
+                                          +- InMemoryTableScan (26)
+                                                +- InMemoryRelation (27)
+                                                      +- * Scan ExistingRDD (28)
+
+
+(1) InMemoryTableScan
+Output [6]: [Country#578, OrderDate#3563, ProductID#5380, ProductName#2053, Quantity#5434, Revenue#7195]
+Arguments: [Country#578, OrderDate#3563, ProductID#5380, ProductName#2053, Quantity#5434, Revenue#7195], [isnotnull(OrderDate#3563), (Country#578 = France), (OrderDate#3563 >= 1997-01-01), (OrderDate#3563 <= 1997-12-31)]
+
+(2) InMemoryRelation
+Arguments: [OrderID#5353, OrderDate#3563, CustomerID#3521, CompanyName#571, Country#578, ProductID#5380, ProductName#2053, UnitPrice#5407, Quantity#5434, Discount#5461, Revenue#7195, OrderMonth#7207], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@4593480f,StorageLevel(disk, memory, deserialized, 1 replicas),AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(4) Project [OrderID#5353, OrderDate#3563, CustomerID#3521, CompanyName#571, Country#578, ProductID#5380, ProductName#2053, UnitPrice#5407, Quantity#5434, Discount#5461, (cast((UnitPrice#5407 * cast(Quantity#5434 as decimal(10,0))) as decimal(28,4)) * (1 - Discount#5461)) AS Revenue#7195, trunc(OrderDate#3563, month) AS OrderMonth#7207]
+   +- *(4) BroadcastHashJoin [ProductID#5380], [ProductID#2046], Inner, BuildRight, false
+      :- *(4) Project [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461, CustomerID#3521, OrderDate#3563, CompanyName#571, Country#578]
+      :  +- *(4) BroadcastHashJoin [CustomerID#3521], [CustomerID#564], Inner, BuildRight, false
+      :     :- *(4) Project [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461, CustomerID#3521, OrderDate#3563]
+      :     :  +- *(4) BroadcastHashJoin [OrderID#5353], [OrderID#3542], Inner, BuildRight, false
+      :     :     :- *(4) Filter (isnotnull(OrderID#5353) AND isnotnull(ProductID#5380))
+      :     :     :  +- TableCacheQueryStage 0
+      :     :     :     +- InMemoryTableScan [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461], [isnotnull(OrderID#5353), isnotnull(ProductID#5380)]
+      :     :     :           +- InMemoryRelation [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461], StorageLevel(disk, memory, deserialized, 1 replicas)
+      :     :     :                 +- *(1) Scan ExistingRDD[ProductID#5380,OrderID#5353,UnitPrice#5407,Quantity#5434,Discount#5461]
+      :     :     +- BroadcastQueryStage 4
+      :     :        +- BroadcastExchange HashedRelationBroadcastMode(List(cast(input[1, int, false] as bigint)),false), [plan_id=4788]
+      :     :           +- *(1) Filter (isnotnull(OrderID#3542) AND isnotnull(CustomerID#3521))
+      :     :              +- TableCacheQueryStage 1
+      :     :                 +- InMemoryTableScan [CustomerID#3521, OrderID#3542, OrderDate#3563], [isnotnull(OrderID#3542), isnotnull(CustomerID#3521)]
+      :     :                       +- InMemoryRelation [CustomerID#3521, OrderID#3542, OrderDate#3563], StorageLevel(disk, memory, deserialized, 1 replicas)
+      :     :                             +- *(1) Scan ExistingRDD[CustomerID#3521,OrderID#3542,OrderDate#3563]
+      :     +- BroadcastQueryStage 5
+      :        +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=4802]
+      :           +- *(2) Filter isnotnull(CustomerID#564)
+      :              +- TableCacheQueryStage 2
+      :                 +- InMemoryTableScan [CustomerID#564, CompanyName#571, Country#578], [isnotnull(CustomerID#564)]
+      :                       +- InMemoryRelation [CustomerID#564, CompanyName#571, Country#578], StorageLevel(disk, memory, deserialized, 1 replicas)
+      :                             +- *(1) Scan ExistingRDD[CustomerID#564,CompanyName#571,Country#578]
+      +- BroadcastQueryStage 6
+         +- BroadcastExchange HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=4816]
+            +- *(3) Filter isnotnull(ProductID#2046)
+               +- TableCacheQueryStage 3
+                  +- InMemoryTableScan [ProductID#2046, ProductName#2053], [isnotnull(ProductID#2046)]
+                        +- InMemoryRelation [ProductID#2046, ProductName#2053, CatalogPrice#2025], StorageLevel(disk, memory, deserialized, 1 replicas)
+                              +- *(1) Scan ExistingRDD[ProductID#2046,ProductName#2053,CatalogPrice#2025]
++- == Initial Plan ==
+   Project [OrderID#5353, OrderDate#3563, CustomerID#3521, CompanyName#571, Country#578, ProductID#5380, ProductName#2053, UnitPrice#5407, Quantity#5434, Discount#5461, (cast((UnitPrice#5407 * cast(Quantity#5434 as decimal(10,0))) as decimal(28,4)) * (1 - Discount#5461)) AS Revenue#7195, trunc(OrderDate#3563, month) AS OrderMonth#7207]
+   +- BroadcastHashJoin [ProductID#5380], [ProductID#2046], Inner, BuildRight, false
+      :- Project [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461, CustomerID#3521, OrderDate#3563, CompanyName#571, Country#578]
+      :  +- BroadcastHashJoin [CustomerID#3521], [CustomerID#564], Inner, BuildRight, false
+      :     :- Project [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461, CustomerID#3521, OrderDate#3563]
+      :     :  +- BroadcastHashJoin [OrderID#5353], [OrderID#3542], Inner, BuildRight, false
+      :     :     :- Filter (isnotnull(OrderID#5353) AND isnotnull(ProductID#5380))
+      :     :     :  +- InMemoryTableScan [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461], [isnotnull(OrderID#5353), isnotnull(ProductID#5380)]
+      :     :     :        +- InMemoryRelation [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461], StorageLevel(disk, memory, deserialized, 1 replicas)
+      :     :     :              +- *(1) Scan ExistingRDD[ProductID#5380,OrderID#5353,UnitPrice#5407,Quantity#5434,Discount#5461]
+      :     :     +- BroadcastExchange HashedRelationBroadcastMode(List(cast(input[1, int, false] as bigint)),false), [plan_id=4685]
+      :     :        +- Filter (isnotnull(OrderID#3542) AND isnotnull(CustomerID#3521))
+      :     :           +- InMemoryTableScan [CustomerID#3521, OrderID#3542, OrderDate#3563], [isnotnull(OrderID#3542), isnotnull(CustomerID#3521)]
+      :     :                 +- InMemoryRelation [CustomerID#3521, OrderID#3542, OrderDate#3563], StorageLevel(disk, memory, deserialized, 1 replicas)
+      :     :                       +- *(1) Scan ExistingRDD[CustomerID#3521,OrderID#3542,OrderDate#3563]
+      :     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=4689]
+      :        +- Filter isnotnull(CustomerID#564)
+      :           +- InMemoryTableScan [CustomerID#564, CompanyName#571, Country#578], [isnotnull(CustomerID#564)]
+      :                 +- InMemoryRelation [CustomerID#564, CompanyName#571, Country#578], StorageLevel(disk, memory, deserialized, 1 replicas)
+      :                       +- *(1) Scan ExistingRDD[CustomerID#564,CompanyName#571,Country#578]
+      +- BroadcastExchange HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=4693]
+         +- Filter isnotnull(ProductID#2046)
+            +- InMemoryTableScan [ProductID#2046, ProductName#2053], [isnotnull(ProductID#2046)]
+                  +- InMemoryRelation [ProductID#2046, ProductName#2053, CatalogPrice#2025], StorageLevel(disk, memory, deserialized, 1 replicas)
+                        +- *(1) Scan ExistingRDD[ProductID#2046,ProductName#2053,CatalogPrice#2025]
+,None)
+
+(3) InMemoryTableScan
+Output [5]: [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461]
+Arguments: [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461], [isnotnull(OrderID#5353), isnotnull(ProductID#5380)]
+
+(4) InMemoryRelation
+Arguments: [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@4593480f,StorageLevel(disk, memory, deserialized, 1 replicas),*(1) Scan ExistingRDD[ProductID#5380,OrderID#5353,UnitPrice#5407,Quantity#5434,Discount#5461]
+,None)
+
+(5) Scan ExistingRDD [codegen id : 1]
+Output [5]: [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461]
+Arguments: [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461], MapPartitionsRDD[313] at checkpoint at NativeMethodAccessorImpl.java:0, ExistingRDD, UnknownPartitioning(0)
+
+(6) TableCacheQueryStage
+Output [5]: [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461]
+Arguments: 0
+
+(7) Filter [codegen id : 4]
+Input [5]: [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461]
+Condition : (isnotnull(OrderID#5353) AND isnotnull(ProductID#5380))
+
+(8) InMemoryTableScan
+Output [3]: [CustomerID#3521, OrderID#3542, OrderDate#3563]
+Arguments: [CustomerID#3521, OrderID#3542, OrderDate#3563], [isnotnull(OrderID#3542), isnotnull(CustomerID#3521)]
+
+(9) InMemoryRelation
+Arguments: [CustomerID#3521, OrderID#3542, OrderDate#3563], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@4593480f,StorageLevel(disk, memory, deserialized, 1 replicas),*(1) Scan ExistingRDD[CustomerID#3521,OrderID#3542,OrderDate#3563]
+,None)
+
+(10) Scan ExistingRDD [codegen id : 1]
+Output [3]: [CustomerID#3521, OrderID#3542, OrderDate#3563]
+Arguments: [CustomerID#3521, OrderID#3542, OrderDate#3563], MapPartitionsRDD[211] at checkpoint at NativeMethodAccessorImpl.java:0, ExistingRDD, UnknownPartitioning(0)
+
+(11) TableCacheQueryStage
+Output [3]: [CustomerID#3521, OrderID#3542, OrderDate#3563]
+Arguments: 1
+
+(12) Filter [codegen id : 1]
+Input [3]: [CustomerID#3521, OrderID#3542, OrderDate#3563]
+Condition : (isnotnull(OrderID#3542) AND isnotnull(CustomerID#3521))
+
+(13) BroadcastExchange
+Input [3]: [CustomerID#3521, OrderID#3542, OrderDate#3563]
+Arguments: HashedRelationBroadcastMode(List(cast(input[1, int, false] as bigint)),false), [plan_id=4788]
+
+(14) BroadcastQueryStage
+Output [3]: [CustomerID#3521, OrderID#3542, OrderDate#3563]
+Arguments: 4
+
+(15) BroadcastHashJoin [codegen id : 4]
+Left keys [1]: [OrderID#5353]
+Right keys [1]: [OrderID#3542]
+Join type: Inner
+Join condition: None
+
+(16) Project [codegen id : 4]
+Output [7]: [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461, CustomerID#3521, OrderDate#3563]
+Input [8]: [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461, CustomerID#3521, OrderID#3542, OrderDate#3563]
+
+(17) InMemoryTableScan
+Output [3]: [CustomerID#564, CompanyName#571, Country#578]
+Arguments: [CustomerID#564, CompanyName#571, Country#578], [isnotnull(CustomerID#564)]
+
+(18) InMemoryRelation
+Arguments: [CustomerID#564, CompanyName#571, Country#578], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@4593480f,StorageLevel(disk, memory, deserialized, 1 replicas),*(1) Scan ExistingRDD[CustomerID#564,CompanyName#571,Country#578]
+,None)
+
+(19) Scan ExistingRDD [codegen id : 1]
+Output [3]: [CustomerID#564, CompanyName#571, Country#578]
+Arguments: [CustomerID#564, CompanyName#571, Country#578], MapPartitionsRDD[48] at checkpoint at NativeMethodAccessorImpl.java:0, ExistingRDD, UnknownPartitioning(0)
+
+(20) TableCacheQueryStage
+Output [3]: [CustomerID#564, CompanyName#571, Country#578]
+Arguments: 2
+
+(21) Filter [codegen id : 2]
+Input [3]: [CustomerID#564, CompanyName#571, Country#578]
+Condition : isnotnull(CustomerID#564)
+
+(22) BroadcastExchange
+Input [3]: [CustomerID#564, CompanyName#571, Country#578]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=4802]
+
+(23) BroadcastQueryStage
+Output [3]: [CustomerID#564, CompanyName#571, Country#578]
+Arguments: 5
+
+(24) BroadcastHashJoin [codegen id : 4]
+Left keys [1]: [CustomerID#3521]
+Right keys [1]: [CustomerID#564]
+Join type: Inner
+Join condition: None
+
+(25) Project [codegen id : 4]
+Output [9]: [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461, CustomerID#3521, OrderDate#3563, CompanyName#571, Country#578]
+Input [10]: [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461, CustomerID#3521, OrderDate#3563, CustomerID#564, CompanyName#571, Country#578]
+
+(26) InMemoryTableScan
+Output [2]: [ProductID#2046, ProductName#2053]
+Arguments: [ProductID#2046, ProductName#2053], [isnotnull(ProductID#2046)]
+
+(27) InMemoryRelation
+Arguments: [ProductID#2046, ProductName#2053, CatalogPrice#2025], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@4593480f,StorageLevel(disk, memory, deserialized, 1 replicas),*(1) Scan ExistingRDD[ProductID#2046,ProductName#2053,CatalogPrice#2025]
+,None)
+
+(28) Scan ExistingRDD [codegen id : 1]
+Output [3]: [ProductID#2046, ProductName#2053, CatalogPrice#2025]
+Arguments: [ProductID#2046, ProductName#2053, CatalogPrice#2025], MapPartitionsRDD[126] at checkpoint at NativeMethodAccessorImpl.java:0, ExistingRDD, UnknownPartitioning(0)
+
+(29) TableCacheQueryStage
+Output [2]: [ProductID#2046, ProductName#2053]
+Arguments: 3
+
+(30) Filter [codegen id : 3]
+Input [2]: [ProductID#2046, ProductName#2053]
+Condition : isnotnull(ProductID#2046)
+
+(31) BroadcastExchange
+Input [2]: [ProductID#2046, ProductName#2053]
+Arguments: HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=4816]
+
+(32) BroadcastQueryStage
+Output [2]: [ProductID#2046, ProductName#2053]
+Arguments: 6
+
+(33) BroadcastHashJoin [codegen id : 4]
+Left keys [1]: [ProductID#5380]
+Right keys [1]: [ProductID#2046]
+Join type: Inner
+Join condition: None
+
+(34) Project [codegen id : 4]
+Output [12]: [OrderID#5353, OrderDate#3563, CustomerID#3521, CompanyName#571, Country#578, ProductID#5380, ProductName#2053, UnitPrice#5407, Quantity#5434, Discount#5461, (cast((UnitPrice#5407 * cast(Quantity#5434 as decimal(10,0))) as decimal(28,4)) * (1 - Discount#5461)) AS Revenue#7195, trunc(OrderDate#3563, month) AS OrderMonth#7207]
+Input [11]: [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461, CustomerID#3521, OrderDate#3563, CompanyName#571, Country#578, ProductID#2046, ProductName#2053]
+
+(35) Filter
+Input [5]: [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461]
+Condition : (isnotnull(OrderID#5353) AND isnotnull(ProductID#5380))
+
+(36) Filter
+Input [3]: [CustomerID#3521, OrderID#3542, OrderDate#3563]
+Condition : (isnotnull(OrderID#3542) AND isnotnull(CustomerID#3521))
+
+(37) BroadcastExchange
+Input [3]: [CustomerID#3521, OrderID#3542, OrderDate#3563]
+Arguments: HashedRelationBroadcastMode(List(cast(input[1, int, false] as bigint)),false), [plan_id=4685]
+
+(38) BroadcastHashJoin
+Left keys [1]: [OrderID#5353]
+Right keys [1]: [OrderID#3542]
+Join type: Inner
+Join condition: None
+
+(39) Project
+Output [7]: [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461, CustomerID#3521, OrderDate#3563]
+Input [8]: [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461, CustomerID#3521, OrderID#3542, OrderDate#3563]
+
+(40) Filter
+Input [3]: [CustomerID#564, CompanyName#571, Country#578]
+Condition : isnotnull(CustomerID#564)
+
+(41) BroadcastExchange
+Input [3]: [CustomerID#564, CompanyName#571, Country#578]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=4689]
+
+(42) BroadcastHashJoin
+Left keys [1]: [CustomerID#3521]
+Right keys [1]: [CustomerID#564]
+Join type: Inner
+Join condition: None
+
+(43) Project
+Output [9]: [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461, CustomerID#3521, OrderDate#3563, CompanyName#571, Country#578]
+Input [10]: [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461, CustomerID#3521, OrderDate#3563, CustomerID#564, CompanyName#571, Country#578]
+
+(44) Filter
+Input [2]: [ProductID#2046, ProductName#2053]
+Condition : isnotnull(ProductID#2046)
+
+(45) BroadcastExchange
+Input [2]: [ProductID#2046, ProductName#2053]
+Arguments: HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=4693]
+
+(46) BroadcastHashJoin
+Left keys [1]: [ProductID#5380]
+Right keys [1]: [ProductID#2046]
+Join type: Inner
+Join condition: None
+
+(47) Project
+Output [12]: [OrderID#5353, OrderDate#3563, CustomerID#3521, CompanyName#571, Country#578, ProductID#5380, ProductName#2053, UnitPrice#5407, Quantity#5434, Discount#5461, (cast((UnitPrice#5407 * cast(Quantity#5434 as decimal(10,0))) as decimal(28,4)) * (1 - Discount#5461)) AS Revenue#7195, trunc(OrderDate#3563, month) AS OrderMonth#7207]
+Input [11]: [ProductID#5380, OrderID#5353, UnitPrice#5407, Quantity#5434, Discount#5461, CustomerID#3521, OrderDate#3563, CompanyName#571, Country#578, ProductID#2046, ProductName#2053]
+
+(48) AdaptiveSparkPlan
+Output [12]: [OrderID#5353, OrderDate#3563, CustomerID#3521, CompanyName#571, Country#578, ProductID#5380, ProductName#2053, UnitPrice#5407, Quantity#5434, Discount#5461, Revenue#7195, OrderMonth#7207]
+Arguments: isFinalPlan=true
+
+(49) TableCacheQueryStage
+Output [6]: [Country#578, OrderDate#3563, ProductID#5380, ProductName#2053, Quantity#5434, Revenue#7195]
+Arguments: 0
+
+(50) Filter [codegen id : 1]
+Input [6]: [Country#578, OrderDate#3563, ProductID#5380, ProductName#2053, Quantity#5434, Revenue#7195]
+Condition : (((isnotnull(OrderDate#3563) AND (Country#578 = France)) AND (OrderDate#3563 >= 1997-01-01)) AND (OrderDate#3563 <= 1997-12-31))
+
+(51) Project [codegen id : 1]
+Output [4]: [ProductID#5380, ProductName#2053, Quantity#5434, Revenue#7195]
+Input [6]: [Country#578, OrderDate#3563, ProductID#5380, ProductName#2053, Quantity#5434, Revenue#7195]
+
+(52) HashAggregate [codegen id : 1]
+Input [4]: [ProductID#5380, ProductName#2053, Quantity#5434, Revenue#7195]
+Keys [2]: [ProductID#5380, ProductName#2053]
+Functions [2]: [partial_sum(Revenue#7195), partial_sum(Quantity#5434)]
+Aggregate Attributes [3]: [sum#13644, isEmpty#13645, sum#13646L]
+Results [5]: [ProductID#5380, ProductName#2053, sum#13647, isEmpty#13648, sum#13649L]
+
+(53) Exchange
+Input [5]: [ProductID#5380, ProductName#2053, sum#13647, isEmpty#13648, sum#13649L]
+Arguments: hashpartitioning(ProductID#5380, ProductName#2053, 4), ENSURE_REQUIREMENTS, [plan_id=6739]
+
+(54) ShuffleQueryStage
+Output [5]: [ProductID#5380, ProductName#2053, sum#13647, isEmpty#13648, sum#13649L]
+Arguments: 1
+
+(55) AQEShuffleRead
+Input [5]: [ProductID#5380, ProductName#2053, sum#13647, isEmpty#13648, sum#13649L]
+Arguments: coalesced
+
+(56) HashAggregate [codegen id : 2]
+Input [5]: [ProductID#5380, ProductName#2053, sum#13647, isEmpty#13648, sum#13649L]
+Keys [2]: [ProductID#5380, ProductName#2053]
+Functions [2]: [sum(Revenue#7195), sum(Quantity#5434)]
+Aggregate Attributes [2]: [sum(Revenue#7195)#12778, sum(Quantity#5434)#12779L]
+Results [4]: [ProductID#5380, ProductName#2053, sum(Revenue#7195)#12778 AS Revenue#12776, sum(Quantity#5434)#12779L AS Quantity#12777L]
+
+(57) TakeOrderedAndProject
+Input [4]: [ProductID#5380, ProductName#2053, Revenue#12776, Quantity#12777L]
+Arguments: 5, [Revenue#12776 DESC NULLS LAST, ProductID#5380 ASC NULLS FIRST], [ProductID#5380, ProductName#2053, Revenue#12776, Quantity#12777L]
+
+(58) Filter
+Input [6]: [Country#578, OrderDate#3563, ProductID#5380, ProductName#2053, Quantity#5434, Revenue#7195]
+Condition : (((isnotnull(OrderDate#3563) AND (Country#578 = France)) AND (OrderDate#3563 >= 1997-01-01)) AND (OrderDate#3563 <= 1997-12-31))
+
+(59) Project
+Output [4]: [ProductID#5380, ProductName#2053, Quantity#5434, Revenue#7195]
+Input [6]: [Country#578, OrderDate#3563, ProductID#5380, ProductName#2053, Quantity#5434, Revenue#7195]
+
+(60) HashAggregate
+Input [4]: [ProductID#5380, ProductName#2053, Quantity#5434, Revenue#7195]
+Keys [2]: [ProductID#5380, ProductName#2053]
+Functions [2]: [partial_sum(Revenue#7195), partial_sum(Quantity#5434)]
+Aggregate Attributes [3]: [sum#13644, isEmpty#13645, sum#13646L]
+Results [5]: [ProductID#5380, ProductName#2053, sum#13647, isEmpty#13648, sum#13649L]
+
+(61) Exchange
+Input [5]: [ProductID#5380, ProductName#2053, sum#13647, isEmpty#13648, sum#13649L]
+Arguments: hashpartitioning(ProductID#5380, ProductName#2053, 4), ENSURE_REQUIREMENTS, [plan_id=6696]
+
+(62) HashAggregate
+Input [5]: [ProductID#5380, ProductName#2053, sum#13647, isEmpty#13648, sum#13649L]
+Keys [2]: [ProductID#5380, ProductName#2053]
+Functions [2]: [sum(Revenue#7195), sum(Quantity#5434)]
+Aggregate Attributes [2]: [sum(Revenue#7195)#12778, sum(Quantity#5434)#12779L]
+Results [4]: [ProductID#5380, ProductName#2053, sum(Revenue#7195)#12778 AS Revenue#12776, sum(Quantity#5434)#12779L AS Quantity#12777L]
+
+(63) TakeOrderedAndProject
+Input [4]: [ProductID#5380, ProductName#2053, Revenue#12776, Quantity#12777L]
+Arguments: 5, [Revenue#12776 DESC NULLS LAST, ProductID#5380 ASC NULLS FIRST], [ProductID#5380, ProductName#2053, Revenue#12776, Quantity#12777L]
+
+(64) AdaptiveSparkPlan
+Output [4]: [ProductID#5380, ProductName#2053, Revenue#12776, Quantity#12777L]
+Arguments: isFinalPlan=true
+
+

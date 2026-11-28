@@ -1,0 +1,85 @@
+\section{Tổng kết}
+\SetSource{Báo cáo nhóm, tr. 43, 44}
+\begin{frame}[plain,t]{Nội dung chính}
+\usebeamerfont{normal text}
+\vspace{5mm}\tableofcontents[currentsection,hideallsubsections,sectionstyle=show/shaded]
+\end{frame}
+
+\SetSource{Báo cáo nhóm, tr. 43, 44}
+\begin{frame}[t]{Ưu điểm và giới hạn}
+\usebeamerfont{normal text}
+
+\begin{columns}[T,onlytextwidth]
+\column{.45\textwidth}
+\begin{block}{Ưu điểm}
+\begin{itemize}
+\item API và thư viện dùng chung.
+\item Tối ưu kế hoạch, tái sử dụng.
+\item Nhiều nguồn, có plan/UI để quan sát.
+\end{itemize}
+\end{block}
+\column{.51\textwidth}
+\begin{block}{Kiểm soát rủi ro}
+\begin{itemize}
+\item Giới hạn collect về driver.
+\item Xem skew/shuffle, chọn partition.
+\item Cache đúng chỗ, unpersist.
+\item Kiểm tra quyền, trạng thái và phục hồi.
+\end{itemize}
+\end{block}
+\end{columns}
+\vspace{4mm}
+\textbf{Phạm vi minh họa:} đúng trên mẫu local; chưa thử vượt RAM, tăng tốc, cluster, streaming hoặc mất node.
+
+\end{frame}
+
+\SetSource{Báo cáo nhóm, tr. 44}
+\begin{frame}[t]{Kết luận}
+\usebeamerfont{normal text}
+
+\begin{enumerate}
+\item \textbf{Kiến thức nền}\par
+Big Data cần gắn dữ liệu với yêu cầu; Spark cung cấp Core, API và thư viện cho nhiều dạng phân tích.
+\vspace{3mm}
+\item \textbf{Giải pháp của nhóm}\par
+Kiểm tra nguồn, giữ đúng quan hệ và mức chi tiết, dùng KPI có quy tắc và đối soát độc lập.
+\vspace{3mm}
+\item \textbf{Kết quả và hướng tiếp theo}\par
+Kiểm chứng dữ liệu lỗi và Northwind; tiếp tục đo có kiểm soát trên dữ liệu lớn và cluster.
+\end{enumerate}
+
+\end{frame}
+
+\section*{Tài liệu tham khảo}
+\SetSource{Báo cáo nhóm, tr. 46, 47, 48}
+\begin{frame}[t]{Tài liệu tham khảo}
+\usebeamerfont{normal text}
+
+\begin{enumerate}
+\item \textbf{Báo cáo nhóm}, bản hoàn chỉnh 17/10/2026.\par
+Big Data, Apache Spark và minh họa Northwind.
+\vspace{3mm}
+\item \textbf{Apache Spark 3.5.8}\par
+\href{https://spark.apache.org/docs/3.5.8/}{RDD, SQL, cluster, streaming, MLlib và GraphX}.
+\vspace{3mm}
+\item \textbf{Apache Hadoop 3.4.0}\par
+\href{https://hadoop.apache.org/docs/r3.4.0/}{HDFS, YARN và MapReduce}.
+\vspace{3mm}
+\item \textbf{NIST và Microsoft}\par
+\href{https://doi.org/10.6028/NIST.SP.1500-1r2}{NIST SP 1500-1r2: định nghĩa Big Data}.\\
+\href{https://github.com/microsoft/sql-server-samples/tree/master/samples/databases/northwind-pubs}{Northwind: dữ liệu mẫu và cấu trúc bán hàng}.
+\end{enumerate}
+
+\end{frame}
+
+\section*{Cảm ơn}
+\SetSource{Báo cáo nhóm, bìa}
+\begin{frame}[t]{Cảm ơn}
+\usebeamerfont{normal text}
+
+\vspace{16mm}
+\begin{beamercolorbox}[rounded=true,shadow=true,sep=5mm,center]{title}
+{\fontsize{23}{28}\selectfont\bfseries Cảm ơn thầy/cô\\và các bạn đã lắng nghe!\par}
+\end{beamercolorbox}
+
+\end{frame}

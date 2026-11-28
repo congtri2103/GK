@@ -1,0 +1,29 @@
+% !TeX program = xelatex
+\RequirePackage{fix-cm}
+\documentclass[12pt,aspectratio=43]{beamer}
+\usepackage{dblaccnt}
+\usepackage[T5]{fontenc}
+\renewcommand{\sfdefault}{cmss}
+\renewcommand{\rmdefault}{cmr}
+\renewcommand{\ttdefault}{cmtt}
+\usefonttheme{professionalfonts}
+\input{unicode-vn.tex}
+\begingroup\fontencoding{T5}\fontfamily{cmss}\selectfont\endgroup
+\DeclareFontShape{T5}{cmss}{m}{n}{<-8.5> vnss8 <8.5-9.5> vnss9 <9.5-11> vnss10 <11-15.5> vnss12 <15.5-> sparkvnss17}{}
+\AtBeginDvi{\special{pdf:mapline +sparkvnss17 default sparkvnss17.pfb}}
+\begingroup\fontencoding{OMX}\fontfamily{cmex}\selectfont\endgroup
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\DeclareFontShape{OT1}{cmr}{m}{n}{<-6>cmr5<6-7>cmr6<7-8>cmr7<8-9>cmr8<9-9.5>cmr9<9.5-11>cmr10<11-15.5>cmr12<15.5->cmr17}{}
+\usepackage{graphicx,booktabs,tabularx,array,tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\pgfplotsset{compat=1.18}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\input{theme.tex}
+\hypersetup{unicode=true,colorlinks=false,pdfborder={0 0 0},urlcolor=blue,linkcolor=blue,
+ pdfauthor={Phạm Nhật Quang; Trần Xuân Vũ; Nguyễn Ngọc Tuấn; Nguyễn Công Trí; Nguyễn Minh Thao},
+ pdftitle={Big Data với Apache Spark và ứng dụng phân tích bán hàng}}
+\begin{document}
+\input{sections/application_frames.tex}
+\end{document}

@@ -1,0 +1,71 @@
+% ===== PHẦN 4 – Người 5: Nguyễn Minh Thao =====
+\section{4. Hadoop và tổng kết}
+\begin{frame}[t]{4. Hadoop và tổng kết}
+\usebeamerfont{normal text}
+\begin{block}{Nội dung phần này}
+\begin{itemize}
+\item Hadoop và so sánh mô hình thực thi
+\item Cache; lựa chọn công cụ và phối hợp
+\item Ưu điểm, rủi ro, kết luận và phát triển
+\end{itemize}
+\end{block}
+\vfill\PartMap
+\end{frame}
+
+\begin{frame}[t]{Hadoop – hạ tầng bổ trợ cho Spark}
+\usebeamerfont{normal text}
+\begin{tabularx}{\linewidth}{@{}YY@{}}\toprule
+\textbf{Thành phần} & \textbf{Vai trò}\\\midrule
+HDFS & Hệ thống tệp phân tán\\[1.5mm]
+YARN & Quản lý và cấp tài nguyên\\[1.5mm]
+MapReduce & Xử lý lô: map–shuffle–reduce\\[1.5mm]
+Hadoop Common & Tiện ích và thư viện chung\\\bottomrule
+\end{tabularx}
+
+\vfill\textbf{Kết hợp:} HDFS lưu dữ liệu; YARN cấp tài nguyên; Spark tính toán.
+\end{frame}
+
+\begin{frame}[t]{Spark và MapReduce}
+\usebeamerfont{normal text}
+\begin{tabularx}{\linewidth}{@{}L{25mm}YY@{}}\toprule
+\textbf{Tiêu chí} & \textbf{Spark} & \textbf{MapReduce}\\\midrule
+Thực thi & DAG & Map–shuffle–reduce\\[1.5mm]
+Trung gian & RAM/cache; đĩa & Đĩa giữa job\\[1.5mm]
+Lặp/tương tác & Tái dùng & Job tiếp\\[1.5mm]
+API & DataFrame/SQL & Map/reduce\\[1.5mm]
+Streaming & Structured Streaming & Engine khác\\[1.5mm]
+Học máy & MLlib & Thư viện ngoài\\[1.5mm]
+Tài nguyên & RAM, CPU, shuffle & I/O, đĩa, CPU\\\bottomrule
+\end{tabularx}
+
+\vfill Đo tốc độ cùng điều kiện.
+\end{frame}
+
+\begin{frame}[t]{Chọn công cụ theo tác vụ}
+\usebeamerfont{normal text}
+\begin{tabularx}{\linewidth}{@{}YY@{}}\toprule
+\textbf{Lựa chọn} & \textbf{Khi phù hợp}\\\midrule
+Spark & SQL tương tác, lặp, học máy\\[.7mm]
+MapReduce & Xử lý lô, mã sẵn có\\[.7mm]
+HDFS + YARN + Spark & Lưu trữ, tài nguyên, tính toán\\\bottomrule
+\end{tabularx}
+
+\begin{block}{Bán hàng: đổi bộ lọc}
+Cache sales giảm đọc/ghép lại; tốn RAM, unpersist.
+\end{block}
+\vfill\textbf{Đánh giá:} độ trễ, tài nguyên và chi phí.
+\end{frame}
+
+\begin{frame}[t]{Ưu điểm và rủi ro}
+\usebeamerfont{normal text}
+\begin{tabularx}{\linewidth}{@{}YY@{}}\toprule
+\textbf{Ưu điểm} & \textbf{Kiểm soát rủi ro}\\\midrule
+API, thư viện & collect: tràn RAM driver\\[1.5mm]
+Tối ưu kế hoạch & Skew: lệch khóa; shuffle\\[1.5mm]
+Tái sử dụng dữ liệu & Cache chiếm RAM; unpersist\\[1.5mm]
+Phục hồi nhờ lineage & Checkpoint; thử phục hồi\\\bottomrule
+\end{tabularx}
+
+\vfill\textbf{Kiểm chứng:} mẫu local.\par
+Chưa thử: vượt RAM, cluster, streaming, mất node.
+\end{frame}

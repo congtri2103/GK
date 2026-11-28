@@ -1,0 +1,125 @@
+\section{Big Data}
+\SetSource{Báo cáo nhóm, tr. 6}
+\begin{frame}[plain,t]{Nội dung chính}
+\usebeamerfont{normal text}
+\vspace{5mm}\tableofcontents[currentsection,hideallsubsections,sectionstyle=show/shaded]
+\end{frame}
+
+\SetSource{Báo cáo nhóm, tr. 6}
+\begin{frame}[t]{Big Data và đặc trưng 5V}
+\usebeamerfont{normal text}
+
+\begin{block}{Khái niệm tương đối}
+Quy mô, tốc độ hoặc độ phức tạp vượt khả năng đáp ứng của giải pháp hiện có về \textsl{thời gian và chi phí}.
+\end{block}
+\vspace{3mm}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[vbox] at (0,0) {\textbf{Volume}\\Khối lượng};
+\node[vbox] at (38,0) {\textbf{Velocity}\\Tốc độ};
+\node[vbox] at (76,0) {\textbf{Variety}\\Đa dạng};
+\node[vbox] at (19,-20) {\textbf{Veracity}\\Độ tin cậy};
+\node[vbox] at (57,-20) {\textbf{Value}\\Giá trị};
+\draw[thin,bluegray] (0,-8)--(19,-12);
+\draw[thin,bluegray] (38,-8)--(19,-12);
+\draw[thin,bluegray] (38,-8)--(57,-12);
+\draw[thin,bluegray] (76,-8)--(57,-12);
+\end{tikzpicture}\end{center}
+
+\end{frame}
+
+\SetSource{Báo cáo nhóm, tr. 7}
+\begin{frame}[t]{Khó khăn khi xử lý dữ liệu lớn}
+\usebeamerfont{normal text}
+
+\begin{tabularx}{\linewidth}{@{}L{36mm}Y@{}}\toprule
+\textbf{Khó khăn} & \textbf{Hệ quả trực tiếp}\\\midrule
+Quy mô, tài nguyên & Vượt RAM, chậm, tăng chi phí\\[1mm]
+\textcolor{deepblue}{Nguồn/schema} & \textcolor{deepblue}{Nối sai, bỏ sót dữ liệu}\\[1mm]
+\textcolor{deepblue}{Chất lượng} & \textcolor{deepblue}{Null, trùng, khóa thiếu làm sai KPI}\\[1mm]
+Tốc độ, độ trễ & Sự kiện cập nhật chậm hoặc đến muộn\\[1mm]
+Tải và vận hành & Lệch khóa, shuffle lớn, task lỗi\\[1mm]
+Quyền/nguồn gốc & Khó bảo vệ, truy vết và tái lập\\\bottomrule
+\end{tabularx}\par
+\vspace{3mm}
+\textcolor{deepblue}{\textbf{Hướng nhóm chọn:}} tính đúng khi nối và tổng hợp nhiều bảng.
+
+\end{frame}
+
+\SetSource{Báo cáo nhóm, tr. 8, 9, 10}
+\begin{frame}[t]{Ứng dụng của Big Data}
+\usebeamerfont{normal text}
+
+\begin{tabularx}{\linewidth}{@{}L{27mm}YY@{}}\toprule
+\textbf{Lĩnh vực} & \textbf{Nguồn dữ liệu} & \textbf{Câu hỏi phân tích}\\\midrule
+Ngân hàng & Giao dịch, lịch sử thanh toán & Giao dịch nào bất thường?\\[3mm]
+Thương mại điện tử & Đơn, lượt xem, giỏ hàng & Sản phẩm nào bán tốt?\\[3mm]
+Y tế & Hồ sơ, lượt khám, cảm biến & Nhu cầu và diễn biến thay đổi thế nào?\\[3mm]
+Digital marketing & Hiển thị, nhấp, chuyển đổi & Kênh nào tạo chuyển đổi?\\\bottomrule
+\end{tabularx}\par
+\vspace{3mm}
+\textbf{Điểm chung:} cần nguồn đáng tin và định nghĩa chỉ số nhất quán.
+
+\end{frame}
+
+\SetSource{Báo cáo nhóm, tr. 11, 12}
+\begin{frame}[t]{Các phương pháp xử lý}
+\usebeamerfont{normal text}
+
+\begin{tabularx}{\linewidth}{@{}L{20mm}YY@{}}\toprule
+ & \textbf{Theo lô (batch)} & \textbf{Theo luồng (stream)}\\\midrule
+Đầu vào & Tập hữu hạn, đã chốt & Sự kiện bổ sung liên tục\\[1mm]
+Ví dụ & Doanh thu tháng & Giao dịch mỗi phút\\[1mm]
+Kiểm soát & Nguồn, bộ lọc, chạy lại & Trạng thái, trễ/trùng, phục hồi\\\bottomrule
+\end{tabularx}\par
+\vspace{1mm}
+\textbf{Quy trình học máy}\par\vspace{1mm}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[flowbox,text width=28mm] (a) at (0,0) {Mục tiêu\\Thu thập};
+\node[flowbox,text width=28mm] (b) at (37,0) {Làm sạch\\Tách tập};
+\node[flowbox,text width=28mm] (c) at (74,0) {Tạo đặc trưng};
+\node[flowbox,text width=28mm] (d) at (74,-14) {Huấn luyện};
+\node[flowbox,text width=28mm] (e) at (37,-14) {Đánh giá};
+\node[flowbox,text width=28mm] (f) at (0,-14) {Triển khai\\Theo dõi};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);\draw[arr] (c)--(d);\draw[arr] (d)--(e);\draw[arr] (e)--(f);
+\end{tikzpicture}\end{center}
+
+\end{frame}
+
+\SetSource{Báo cáo nhóm, tr. 10, 11}
+\begin{frame}[t]{Naïve Bayes}
+\usebeamerfont{normal text}
+
+\begin{block}{Nguyên lý phân loại}
+Chọn lớp có điểm lớn nhất, với giả định các đặc trưng độc lập có điều kiện theo lớp.
+\end{block}
+\begin{center}
+$\widehat c=\arg\max_c P(c)\prod_j P(x_j\mid c)$
+\end{center}
+\begin{center}
+\textbf{Thư có “khuyến mại” và liên kết}\\[2mm]
+Điểm thư rác: \textbf{0,224}\quad Điểm thư thường: \textbf{0,012}\\
+\textcolor{deepblue}{Chọn lớp thư rác theo \textbf{ví dụ giả định}}
+\end{center}
+\vspace{2mm}
+\textbf{Ưu điểm:} đơn giản, phù hợp phân loại văn bản.\\
+\textbf{Giới hạn:} tương quan làm xác suất kém tin cậy.
+
+\end{frame}
+
+\SetSource{Báo cáo nhóm, tr. 12, 13}
+\begin{frame}[t]{Các công cụ và vai trò}
+\usebeamerfont{normal text}
+
+\begin{tabularx}{\linewidth}{@{}L{28mm}Y@{}}\toprule
+\textbf{Vai trò} & \textbf{Công cụ và đặc điểm}\\\midrule
+Lưu trữ & \textbf{Cassandra}: NoSQL phân tán\\
+ & \textbf{MongoDB}: tài liệu BSON linh hoạt\\[2mm]
+Hạ tầng phân tán & \textbf{Hadoop}: HDFS, YARN, MapReduce và Common\\[2mm]
+Engine tính toán & \textbf{Spark}: batch và thư viện phân tích\\
+ & \textbf{Storm}: topology xử lý luồng sự kiện\\[2mm]
+Quy trình phân tích & \textbf{RapidMiner}: chuẩn bị dữ liệu, ML và đánh giá qua giao diện\\\bottomrule
+\end{tabularx}\par
+\vspace{3mm}
+Lưu trữ và tính toán có thể phối hợp qua kết nối phù hợp.
+
+\end{frame}
