@@ -18,7 +18,7 @@ Trên Overleaf, tải toàn bộ thư mục dự án và chọn **XeLaTeX**, **m
 
 - 1–2: bìa và nội dung chính.
 - 3–6: Big Data.
-- 7–18: một section Apache Spark, giữ bố cục cũ, diễn đạt tự nhiên; đã bỏ các câu chốt riêng cuối slide.
+- 7–18: section Apache Spark gồm hai phần: 2.1. Nền tảng và thực thi (7–11), 2.2. Xử lý dữ liệu và thư viện (12–18). Mục lục/header ghi rõ hai phần, không thêm trang ngăn cách; đã bỏ các câu chốt riêng cuối slide.
 - 19–24: Northwind, quy trình, kết quả; 25: phần Demo riêng.
 - 26–30: phần 5, Hadoop và tổng kết.
 - 31: cảm ơn kèm tham khảo.

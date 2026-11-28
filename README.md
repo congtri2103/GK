@@ -20,7 +20,7 @@ Cần XeLaTeX/latexmk hoặc Tectonic. Trên Overleaf, chọn `main.tex` và tr�
 ## Nội dung
 
 1. Big Data
-2. Apache Spark
+2. Apache Spark: 2.1. Nền tảng và thực thi (slide 7–11); 2.2. Xử lý dữ liệu và thư viện (slide 12–18)
 3. Ứng dụng phân tích bán hàng Northwind
 4. Demo
 5. So sánh với Hadoop và tổng kết

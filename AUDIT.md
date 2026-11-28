@@ -100,3 +100,5 @@ Giữ font gốc nên xdvipdfmx còn duy nhất thông báo Type 1 `seac` (obsol
 Bản trước lần sửa câu chữ này được lưu ở `archive/before-2b-refine-20261128/`; các bản sao v35 và `.orig.tex` không thay đổi.
 
 Lần sửa mới nhất: xóa các câu chốt riêng cuối slide trên toàn bộ bài, kể cả dòng định nghĩa DAG, ghi chú local[4] và câu dẫn sang Spark. Nội dung giải thích vẫn có trong `NOTES_THUYET_TRINH.md`; không thay số liệu trong bảng hoặc tổng số 31 trang. Bản trước khi xóa nằm ở `archive/before-bottom-lines-removal-20261128/`.
+
+Cập nhật theo yêu cầu chia Spark để thuyết trình: thêm hai subsection 2.1 (slide 7–11) và 2.2 (slide 12–18), hiển thị trong mục lục và header tương ứng. Không thêm frame; các ánh xạ slide và tổng 31 trang giữ nguyên. Phân công hai người nằm trong ghi chú.

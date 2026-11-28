@@ -5,8 +5,8 @@ Lời dẫn là gợi ý tự nhiên, không đọc nguyên văn. Mỗi slide c�
 | Người | Phụ trách | Thời gian nói |
 |---|---|---|
 | Phạm Nhật Quang | Slide 3–6; giới thiệu 1–2 | 1 phút 50 giây + 25 giây mở đầu |
-| Trần Xuân Vũ | Slide 7–11 | 2 phút 15 giây |
-| Nguyễn Ngọc Tuấn | Slide 12–18 | 3 phút 05 giây |
+| Trần Xuân Vũ | 2.1. Nền tảng và thực thi, slide 7–11 | 2 phút 15 giây |
+| Nguyễn Ngọc Tuấn | 2.2. Xử lý dữ liệu và thư viện, slide 12–18 | 3 phút 05 giây |
 | Nguyễn Công Trí | Slide 19–25 | 3 phút + tối đa 45 giây demo |
 | Nguyễn Minh Thao | Slide 26–31 | 2 phút 30 giây |
 
@@ -276,3 +276,7 @@ Phần ứng dụng đã đối chiếu với `CSDL_BaoCao (2).pdf`, mục 2.6.5
 ## Phần chữ cuối slide
 
 Theo yêu cầu mới, các câu chốt/ghi chú riêng ở đáy slide đã được bỏ khỏi PDF. Phần giải thích tương ứng vẫn có thể dùng khi nói, đặc biệt định nghĩa DAG, local[4], phạm vi thư viện và lưu ý đơn vị tiền; không cần thêm lại thành dòng cuối slide.
+
+## Hai phần Apache Spark
+
+Mục lục và header đã ghi rõ **2.1. Nền tảng và thực thi** (slide 7–11: tổng quan, kiến trúc, PySpark, RDD, thực thi) và **2.2. Xử lý dữ liệu và thư viện** (slide 12–18: DataFrame/SQL, nguồn/schema, Catalyst/AQE, Streaming, MLlib, GraphX, ứng dụng). Giữ điểm chuyển người trước slide 12, không thêm trang ngăn cách hoặc tên người trình bày trên slide. Tổng bài vẫn 31 trang và năm phần chính.

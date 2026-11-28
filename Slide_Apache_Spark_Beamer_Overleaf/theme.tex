@@ -35,6 +35,7 @@
 \setbeamertemplate{headline}{%
  \begin{beamercolorbox}[wd=\paperwidth,ht=2.65mm,dp=1.15mm,leftskip=5mm]{title}
  \sffamily\fontsize{6}{7}\selectfont \insertsectionhead
+ \ifnum\value{section}=2\relax\hspace{3mm}|\hspace{2mm}\insertsubsectionhead\fi
  \end{beamercolorbox}}
 \setbeamertemplate{frametitle}{\nointerlineskip
  \begin{beamercolorbox}[wd=\paperwidth,ht=7.7mm,dp=2.9mm,leftskip=3mm]{frametitle}
