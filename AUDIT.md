@@ -84,7 +84,7 @@ Demo rút gọn các chi tiết tổng hợp/kế hoạch vào lời nói và b�
 
 - Năm phần chính, Spark có hai subsection; không thêm trang ngăn cách hoặc câu chốt riêng cuối slide.
 - Bảng France/Germany của phần kiến thức giữ đúng kết quả 80/30; không đồng nhất ví dụ này với giao dịch Northwind.
-- Giữ font/cỡ chữ chung; riêng slide 30 theo ảnh mới: nền trắng/chữ đen như slide 29, hai cột cân, tiêu đề 17 pt nét thường trên nền xanh, nội dung 12 pt. Giới hạn thông thường 60 từ/frame; slide 30 có ngoại lệ tối đa 130 từ để giữ đủ nội dung người dùng cung cấp. Bảng, sơ đồ và mã không tính vào chữ.
+- Giữ font/cỡ chữ chung; riêng slide 30 theo ảnh mới: nền trắng/chữ đen như slide 29, hai cột cân, tiêu đề 17 pt nét thường trên nền xanh, nội dung 12 pt. Giới hạn thông thường 60 từ/frame; slide 30–31 có ngoại lệ tối đa 130 từ để giữ đủ nội dung người dùng cung cấp; riêng các gạch đầu dòng kết luận slide 31 theo đúng câu trong ảnh. Bảng, sơ đồ và mã không tính vào chữ.
 - Ảnh demo gốc vẫn còn nguyên byte, chưa nhúng. Các frame chờ ảnh ở demo_frames.tex được comment với TODO-DEMO.
 - GraphX dùng Scala; Streaming, MLlib và GraphX là hướng mở rộng, không phải thư viện đã triển khai trong demo.
 
@@ -101,3 +101,9 @@ Thông báo font Type 1 seac (obsolete endchar) đã có từ bản v35; không 
 Thay tiêu đề bằng “Hạn chế của thực nghiệm và lưu ý khi sử dụng Spark”; nền trắng, chữ đen, tiêu đề trắng trên nền xanh như slide 29; hai cột có đường kẻ xám. Trái là đã/chưa thực hiện; phải là Collect, Data Skew/Shuffle, Cache với unpersist() và phục hồi. Đã biên dịch và kiểm tra log/PDF đạt, không tràn; đối chiếu từng trang theo pixel với bản Git trước cho thấy chỉ trang 30 thay đổi. Tổng vẫn 32 trang.
 
 Cập nhật phông nền/chữ slide 30 theo ảnh slide 29: bỏ toàn bộ nền tối, dùng font sans của bộ slide và tiêu đề nét thường. Nội dung và bố cục hai cột giữ nguyên. Đã biên dịch, kiểm tra log/PDF đạt; so pixel xác nhận 31 trang khác không thay đổi.
+
+## Cập nhật riêng slide 31 theo ảnh tham chiếu
+
+Đổi tiêu đề thành “Kết luận và hướng phát triển”. Khối 1 có ba ý Big Data, Apache Spark, Northwind; khối 2 có bốn hướng: dữ liệu lớn, cluster, phục hồi và Streaming/Machine Learning. Giữ nền trắng và font chung, không dùng nền tối của ảnh tham chiếu. Không đổi số trang hoặc các phần khác.
+
+Kiểm tra cuối slide 31: đầy đủ ba kết luận và bốn hướng phát triển đúng câu trong ảnh; không tràn hoặc thiếu ký tự. So pixel với PDF trước khi sửa xác nhận chỉ trang 31 thay đổi, tổng 32 trang.

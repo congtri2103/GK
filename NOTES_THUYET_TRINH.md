@@ -231,12 +231,13 @@ Thực nghiệm đã chạy Northwind trên một máy, chưa đo hiệu năng/t
 Nội dung và bố cục theo ảnh tham chiếu người dùng yêu cầu cho slide 30; đối chiếu phạm vi local với báo cáo mục 2.6.5.5.
 
 
-## Slide 31. Báo cáo cần dữ liệu và xử lý đúng (25 giây)
+## Slide 31. Kết luận và hướng phát triển (25 giây)
 
-Kết lại bằng ba ý liên tiếp: mục tiêu và dữ liệu đáng tin, một engine Spark cho xử lý/truy vấn/thư viện, và Northwind nối bốn tệp với báo cáo có đối chiếu. Hướng tiếp theo là đo có kiểm soát trên dữ liệu lớn, thử cluster và phục hồi. Khi có bằng chứng vận hành, có thể mở rộng sang luồng và học máy.
+Big Data cần mục tiêu rõ ràng và dữ liệu đáng tin cậy; Apache Spark là nền tảng phân tán tích hợp nhiều thư viện. Northwind minh họa quy trình tích hợp và phân tích dữ liệu bán hàng. Bốn hướng phát triển là đánh giá hiệu năng trên dữ liệu lớn, triển khai nhiều máy, kiểm thử phục hồi khi lỗi và mở rộng sang Streaming/Machine Learning.
 
 [Sources]
-Báo cáo nhóm `CSDL_BaoCao (1).pdf`; bản v35 ở `archive/v35-20261128/`.
+Nội dung theo ảnh tham chiếu người dùng yêu cầu cho slide 31; giữ nền trắng và kiểu chữ chung của bộ slide.
+
 
 ## Slide 32. Cảm ơn thầy/cô và các bạn (15 giây)
 

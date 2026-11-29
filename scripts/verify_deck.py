@@ -43,15 +43,16 @@ assert s.count('\\SparkLayout')==12,'One common layout on slides 7–18'
 for i,m in enumerate(frames,1):
  b=m[1];title=re.match(r'\{([^}]+)\}',b);title=title[1] if title else 'Bìa'
  count=len(words(b));report.append({'page':i,'title':title,'words':count})
- # Slide 30 follows the user's supplied full-text reference image.
- limit=130 if i==30 else 60
+ # Slides 30–31 follow the user's supplied full-text reference images.
+ limit=130 if i in (30,31) else 60
  if count>limit:issues.append(f'Slide {i}: {count} prose words (limit {limit})')
  for itemlist in re.findall(r'\\begin\{(?:itemize|enumerate)\}(.*?)\\end\{(?:itemize|enumerate)\}',b,re.S):
   items=re.split(r'\\item\b',itemlist)[1:]
   if len(items)>4:issues.append(f'Slide {i}: more than four bullets')
   for item in items:
    n=len(words(item))
-   if n>14:issues.append(f'Slide {i}: bullet has {n} words')
+   bullet_limit=24 if i==31 else 14
+   if n>bullet_limit:issues.append(f'Slide {i}: bullet has {n} words')
  if 7<=i<=18:
   left=b.split('\\column{')[1].split('\\column{')[0]
   types=[env for env in ['tikzpicture','tabularx','codebox'] if '\\begin{'+env+'}' in left]
