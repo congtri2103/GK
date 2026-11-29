@@ -64,7 +64,7 @@ for i,m in enumerate(frames,1):
   assert not any(n in b for n in ['Phạm Nhật Quang','Trần Xuân Vũ','Nguyễn Ngọc Tuấn','Nguyễn Công Trí','Nguyễn Minh Thao'])
 assert (DECK/'main.v35.tex').read_bytes()==(ROOT/'archive/v35-20261128/main.tex').read_bytes(),'v35 backup changed'
 cover=lambda t:re.search(r'\\begin\{frame\}\[plain,t\].*?\\end\{frame\}',t,re.S)[0]
-assert cover((DECK/'sections/00_mo_dau.tex').read_text())==cover((ROOT/'archive/v35-20261128/sections/00_mo_dau.tex').read_text()),'Cover altered'
+assert cover((DECK/'sections/00_mo_dau.tex').read_text())==cover((ROOT/'archive/v35-20261128/sections/00_mo_dau.tex').read_text()).replace('23001957','23001958'),'Cover changed beyond approved student ID correction'
 for x in (DECK/'figures').glob('*.jpg'):
  assert x.read_bytes()==(ROOT/'archive/v35-20261128/figures'/x.name).read_bytes()
 assert 'TODO-DEMO' in (DECK/'sections/demo_frames.tex').read_text()

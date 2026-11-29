@@ -113,3 +113,7 @@ Kiểm tra cuối slide 31: đầy đủ ba kết luận và bốn hướng phá
 Đổi tiêu đề thành “So sánh Spark và MapReduce”; thay đủ sáu hàng theo ảnh: mô hình thực thi, dữ liệu trung gian, tính toán lặp, thư viện hỗ trợ, tài nguyên và ứng dụng phù hợp. Giữ nền trắng, chữ đen, font và màu tiêu đề chung; tổng 32 trang.
 
 Kiểm tra cuối slide 29: bảng đủ sáu tiêu chí theo ảnh, không tràn trang hoặc thiếu ký tự. So pixel xác nhận chỉ trang 29 thay đổi; tổng vẫn 32 trang.
+
+## Sửa mã sinh viên Trần Xuân Vũ
+
+Theo yêu cầu trực tiếp, đổi MSSV từ 23001957 thành **23001958** trên bìa bản hiện tại. Các tệp nguồn/PDF tham chiếu và archive giữ nguyên; kiểm tra bìa cho phép đúng thay đổi trường MSSV này, vẫn kiểm tra toàn bộ bố cục còn lại.
