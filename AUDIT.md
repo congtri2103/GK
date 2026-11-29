@@ -37,11 +37,11 @@ Khảo sát ngày 28/11/2026 theo yêu cầu thiết kế lại cho bài 10–15
 | 19 | GraphX – phân tích quan hệ dạng đồ thị | VIẾT LẠI | 17 | Giữ đồ thị và phép tính, nêu là hướng mở rộng ngoài PySpark. |
 | 20 | Bản đồ pipeline | VIẾT LẠI | 18 | Dùng sơ đồ xếp tầng để phân biệt thành phần đã dùng/chưa dùng. |
 | 21 | 3. Ứng dụng thực tế | BỎ | — | Bỏ trang ngăn cách ứng dụng. |
-| 22 | Northwind – dữ liệu đầu vào | VIẾT LẠI | 19–21 | Giải thích riêng bài toán, bốn nguồn và quy trình sáu bước. |
-| 23 | Ghép bảng – dùng giá bán lịch sử | VIẾT LẠI | 22–23 | Giữ đơn 10450, đưa đóng góp Spark sang bảng riêng. |
-| 24 | Tổng hợp – quan sát kế hoạch Spark | VIẾT LẠI | 22 | Bỏ ảnh UI, thay bằng bảng cơ chế/lợi ích dễ hiểu. |
+| 22 | Northwind – dữ liệu đầu vào | VIẾT LẠI | 20–22 | Mục tiêu/dữ liệu, kiểm tra và tổng hợp theo mục 2.6.5.1–2.6.5.3. |
+| 23 | Ghép bảng – dùng giá bán lịch sử | VIẾT LẠI | 21–22 | Công thức giá bán theo dòng; chuyển ví dụ 10450 sang ghi chú vì không thuộc mục 2.6. |
+| 24 | Tổng hợp – quan sát kế hoạch Spark | VIẾT LẠI | 22, 24 | Lọc/tổng hợp và quan sát thực thi tách theo 2.6.5.3, 2.6.5.5. |
 | 25 | Demo – từ bộ lọc đến báo cáo | BỎ | 25 (thay bằng hướng dẫn) | Ngừng biên dịch ảnh; để TODO-DEMO và hướng dẫn demo trực tiếp. |
-| 26 | Kết quả – doanh thu và phân bố | VIẾT LẠI | 24 | Giữ đầy đủ KPI và hai nhận xét, bỏ biểu đồ để xem trong demo. |
+| 26 | Kết quả – doanh thu và phân bố | VIẾT LẠI | 23 | Giữ đủ KPI và nhận xét, theo mục 2.6.5.4; biểu đồ xem trong demo. |
 | 27 | Kiểm chứng kết quả | VIẾT LẠI | 25 | Giữ căn cứ đối chiếu; bỏ mẫu doanh thu 53 khỏi slide. |
 | 28 | 4. Hadoop và tổng kết | BỎ | — | Bỏ trang ngăn cách Hadoop/tổng kết. |
 | 29 | Hadoop – hạ tầng bổ trợ cho Spark | VIẾT LẠI | 26 | Giải thích vì sao so sánh và vai trò bổ trợ. |
@@ -59,7 +59,8 @@ Khảo sát ngày 28/11/2026 theo yêu cầu thiết kế lại cho bài 10–15
 | Bìa, nội dung chính | 1–2 | 2 |
 | Big Data | 3–6 | 4 |
 | Apache Spark | 7–18 | 12 |
-| Ứng dụng thực tế | 19–25 | 7 |
+| Ứng dụng thực tế | 19–24 | 6 |
+| Demo | 25 | 1 |
 | Hadoop và tổng kết | 26–30 | 5 |
 | Cảm ơn kèm tham khảo | 31 | 1 |
 
@@ -79,7 +80,7 @@ Bài dự kiến 13 phút 05 giây phần trình bày, cộng 45 giây demo thà
 
 ## Phạm vi kiểm chứng
 
-Phiên chỉnh slide không chạy lại ứng dụng Spark/Streamlit vì mã và dữ liệu đầu vào không nằm trong repo. Đã đọc `CSDL_BaoCao (2).pdf`, mục 2.6.5 (trang PDF 36–40), để đối chiếu phần ứng dụng. Các chứng cứ kiểm tra toàn bộ Northwind là nội dung đã ghi trong báo cáo; số liệu tháng, Top và ví dụ đơn được tính lại từ tài nguyên có sẵn. Không suy ra mức tăng tốc hay khả năng chạy cluster từ mẫu local. Báo cáo có ghi fixture 53 nhưng thiếu đầu vào để tính lại nên vẫn bỏ số này trên slide.
+Phiên chỉnh slide không chạy lại ứng dụng Spark/Streamlit vì mã và dữ liệu đầu vào không nằm trong repo. Đã đọc `CSDL_BaoCao (1).pdf`, mục 2.6.5 (trang PDF 36–40), để đối chiếu phần ứng dụng. Các chứng cứ kiểm tra toàn bộ Northwind là nội dung đã ghi trong báo cáo; số liệu tháng, Top và ví dụ đơn được tính lại từ tài nguyên có sẵn. Không suy ra mức tăng tốc hay khả năng chạy cluster từ mẫu local. Báo cáo có ghi fixture 53 nhưng thiếu đầu vào để tính lại nên vẫn bỏ số này trên slide.
 
 Kiểm tra tĩnh dùng `python3 scripts/verify_deck.py`: 31 frame, năm section, không ngăn cách/nhãn phân công/thanh tiến trình, không ảnh đang biên dịch, 12 layout Spark nhất quán, tối đa 60 từ chữ, tối đa bốn gạch đầu dòng và 14 từ/gạch. Bảng, mã và chữ trong sơ đồ được loại khỏi đếm đúng theo yêu cầu. Các bản `.orig.tex`, `main.v35.tex` và archive không tham gia grep bản biên dịch hiện tại.
 
@@ -93,7 +94,7 @@ Kết quả kiểm tra tĩnh: `tmp/static-check.txt`, `tmp/word-counts.json`. B�
 
 Đã biên dịch thành công cả `main.pdf` (31 trang) và `application.pdf` (7 trang) bằng `build.sh`. Không có lỗi, Overfull/Underfull box, ký tự thiếu hay LaTeX Warning. Đã render và xem đủ 31 trang, kiểm tra lại từng trang có sửa; không thấy chữ/sơ đồ tràn, nhãn chồng hoặc mũi tên đè chữ.
 
-Kiểm tra tự động cuối đạt: bìa giống hệt v35 theo pixel; footer khớp n/31; không ảnh nhúng; ảnh và dữ liệu gốc không đổi; ví dụ France/Germany đúng 80/30; tổng tháng bằng 45.263,3825; phép tính đơn 10450 đúng 425,12. Không frame nào vượt 60 từ chữ. Các kiểm tra này không thay thế việc chạy lại ứng dụng đầy đủ.
+Kiểm tra tự động cuối đạt: bìa giống hệt v35 theo pixel; footer khớp n/31; không ảnh nhúng; ảnh và dữ liệu gốc không đổi; ví dụ France/Germany đúng 80/30; tổng tháng bằng 45.263,3825; phép tính đơn 10450 trong ghi chú đúng 425,12. Không frame nào vượt 60 từ chữ. Các kiểm tra này không thay thế việc chạy lại ứng dụng đầy đủ.
 
 Giữ font gốc nên xdvipdfmx còn duy nhất thông báo Type 1 `seac` (obsolete endchar). Đây là thông báo đã có trong v35; tiếng Việt và bố cục PDF đã được kiểm tra, không có ký tự thiếu.
 
@@ -102,3 +103,21 @@ Bản trước lần sửa câu chữ này được lưu ở `archive/before-2b-
 Lần sửa mới nhất: xóa các câu chốt riêng cuối slide trên toàn bộ bài, kể cả dòng định nghĩa DAG, ghi chú local[4] và câu dẫn sang Spark. Nội dung giải thích vẫn có trong `NOTES_THUYET_TRINH.md`; không thay số liệu trong bảng hoặc tổng số 31 trang. Bản trước khi xóa nằm ở `archive/before-bottom-lines-removal-20261128/`.
 
 Cập nhật theo yêu cầu chia Spark để thuyết trình: thêm hai subsection 2.1 (slide 7–11) và 2.2 (slide 12–18), hiển thị trong mục lục và header tương ứng. Không thêm frame; các ánh xạ slide và tổng 31 trang giữ nguyên. Phân công hai người nằm trong ghi chú.
+
+## Sửa phần ứng dụng theo toàn bộ mục 2.6 — 29/11/2026
+
+Nguồn duy nhất được người dùng chỉ định: `CSDL_BaoCao (1).pdf` (49 trang). Đã đọc lại mục 2.6 ở trang PDF 34–40, tương ứng trang in 33–39. Bản trước mới bao phủ 2.6.5 và thiếu bốn mục ứng dụng chung; bản này bổ sung chúng, giữ tổng 31 trang.
+
+| Slide mới | Nội dung | Mục báo cáo | Trang in / PDF |
+|---|---|---|---|
+| 19 | Phân tích dữ liệu lớn; học máy; thời gian thực; ứng dụng khác | 2.6.1–2.6.4 | 34 / 35 |
+| 20 | Mục tiêu và bốn bảng Northwind | 2.6.5.1 | 35 / 36 |
+| 21 | Kiểm tra dữ liệu, nối N:1 và doanh thu | 2.6.5.1–2.6.5.2 | 35–36 / 36–37 |
+| 22 | Lọc, KPI, tháng, Top và đối chiếu hai API | 2.6.5.3 | 37 / 38 |
+| 23 | Đọc KPI theo bộ lọc | 2.6.5.4 | 38 / 39 |
+| 24 | Các nút kế hoạch và giới hạn local | 2.6.5.5 | 39 / 40 |
+| 25 | Đối chiếu và demo trực tiếp | 2.6.5.3–2.6.5.5 | 37–39 / 38–40 |
+
+Các số liệu Northwind, tháng và Top được giữ nguyên. Ví dụ đơn 10450 (396,8 + 28,32 = 425,12) không có trong mục 2.6, nên chuyển khỏi slide chính sang ghi chú để giữ khả năng truy vết; không gán ví dụ này cho báo cáo. Không khôi phục doanh thu 53 khi thiếu fixture. Không thêm ảnh hay câu chốt ở đáy slide. Hai phần Spark 2.1/2.2 giữ nguyên.
+
+Đã biên dịch lại main (31 trang) và application (7 trang), kiểm tra tĩnh/PDF đều đạt. Đã xem đủ sáu slide ứng dụng mới và xác nhận đủ bốn nhóm 2.6.1–2.6.4; các trang ngoài 2, 19–24, 31 giống hệt bản trước theo pixel. Không có cảnh báo bố cục hoặc ký tự thiếu; còn thông báo font Type 1 seac vốn có.

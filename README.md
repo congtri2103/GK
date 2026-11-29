@@ -5,7 +5,7 @@ Bộ slide Beamer tiếng Việt, 31 trang, tỉ lệ 4:3. Nhóm lớp K68A4, Tr
 - [PDF slide mới nhất](Slide_Apache_Spark_Beamer_Overleaf/main.pdf)
 - [Mã nguồn LaTeX](Slide_Apache_Spark_Beamer_Overleaf/main.tex)
 - [Hướng dẫn biên dịch và Overleaf](Slide_Apache_Spark_Beamer_Overleaf/README_Overleaf.md)
-- [Báo cáo tham chiếu](CSDL_BaoCao%20%282%29.pdf)
+- [Báo cáo tham chiếu](CSDL_BaoCao%20%281%29.pdf)
 - [Ánh xạ và kiểm tra nội dung](AUDIT.md)
 - [Ghi chú thuyết trình, thời lượng và phân công](NOTES_THUYET_TRINH.md)
 
@@ -21,7 +21,7 @@ Cần XeLaTeX/latexmk hoặc Tectonic. Trên Overleaf, chọn `main.tex` và tr�
 
 1. Big Data
 2. Apache Spark: 2.1. Nền tảng và thực thi (slide 7–11); 2.2. Xử lý dữ liệu và thư viện (slide 12–18)
-3. Ứng dụng phân tích bán hàng Northwind
+3. Ứng dụng của Spark theo mục 2.6 báo cáo, sau đó minh họa Northwind
 4. Demo
 5. So sánh với Hadoop và tổng kết
 

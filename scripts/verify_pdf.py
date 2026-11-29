@@ -28,7 +28,7 @@ for i,page in enumerate(D):
   for name in ['Phạm Nhật Quang','Trần Xuân Vũ','Nguyễn Ngọc Tuấn','Nguyễn Công Trí','Nguyễn Minh Thao']:
    if name in s:issues.append(f'Presenter name in slide {i+1}')
 text='\n'.join(p.get_text() for p in D)
-for value in ['23001920','23001957','23001948','23001945','23001936','91','830','2.155','77','45.263,3825','39','9','1.807','1.265.793,0395','89','51.317','7.365,36','7.456,25','128','10450','19/02/1997','396,8','28,32','425,12']:
+for value in ['23001920','23001957','23001948','23001945','23001936','91','830','2.155','77','45.263,3825','39','9','1.807','1.265.793,0395','89','51.317','7.365,36','7.456,25','128']:
  # Math glyph extraction can insert spaces, so remove spaces for numeric vector checks.
  if value not in text and value not in re.sub(r'\s+','',text):issues.append('Missing value '+value)
 for value in ['0,224','0,012','Trong pipeline','Là gì?','2A','2B','Liên hệ:','Đối chiếu gốc','Cần nhớ:']:
@@ -40,6 +40,8 @@ old=fitz.open(A/'main.pdf');assert D[0].get_pixmap().samples==old[0].get_pixmap(
 monthly=list(csv.DictReader((P/'data/monthly.csv').open(encoding='utf-8-sig')))
 assert sum(Decimal(x['Revenue']) for x in monthly)==Decimal('45263.3825')
 assert max(monthly,key=lambda x:Decimal(x['Revenue']))['OrderMonth']=='1997-12-01'
+notes=(R/'NOTES_THUYET_TRINH.md').read_text()
+assert all(v in notes for v in ['10450','19/02/1997','396,8','28,32','425,12'])
 assert Decimal('24.8')*20*Decimal('.8')==Decimal('396.8')
 assert Decimal('5.9')*6*Decimal('.8')==Decimal('28.32')
 assert Decimal('396.8')+Decimal('28.32')==Decimal('425.12')

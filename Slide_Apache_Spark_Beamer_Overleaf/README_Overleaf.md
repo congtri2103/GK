@@ -19,7 +19,7 @@ Trên Overleaf, tải toàn bộ thư mục dự án và chọn **XeLaTeX**, **m
 - 1–2: bìa và nội dung chính.
 - 3–6: Big Data.
 - 7–18: section Apache Spark gồm hai phần: 2.1. Nền tảng và thực thi (7–11), 2.2. Xử lý dữ liệu và thư viện (12–18). Mục lục/header ghi rõ hai phần, không thêm trang ngăn cách; đã bỏ các câu chốt riêng cuối slide.
-- 19–24: Northwind, quy trình, kết quả; 25: phần Demo riêng.
+- 19: bốn hướng ứng dụng theo mục 2.6.1–2.6.4; 20–24: minh họa Northwind theo 2.6.5.1–2.6.5.5; 25: phần Demo riêng.
 - 26–30: phần 5, Hadoop và tổng kết.
 - 31: cảm ơn kèm tham khảo.
 
@@ -37,4 +37,4 @@ Từ repo chạy `python3 scripts/verify_deck.py` để kiểm tra số trang, t
 
 Repo thiếu mã ứng dụng, bốn CSV đầu vào và fixture tiny. Vì vậy không tuyên bố đã chạy lại toàn bộ Spark/Streamlit; số 53 và ví dụ thư rác đã bỏ. Không làm tròn thêm các KPI Northwind. Tectonic còn một thông báo seac do font Type 1 cũ; kiểm tra log/PDF để phân biệt thông báo này với lỗi bố cục.
 
-Phần ứng dụng được đối chiếu với `../CSDL_BaoCao (2).pdf`, mục 2.6.5. Mục lục và header hiện có đủ năm phần, gồm Demo riêng; không thêm trang ngăn cách.
+Phần ứng dụng được đối chiếu với `../CSDL_BaoCao (1).pdf`, toàn bộ mục 2.6 (trang in 33–39). Mục lục và header hiện có đủ năm phần, gồm Demo riêng; không thêm trang ngăn cách.

@@ -1,23 +1,24 @@
-% Slide mới 19; slide v35: 21–22.
-\begin{frame}[t]{Báo cáo bán hàng cần số liệu đáng tin}
+% Phần ứng dụng bám theo CSDL_BaoCao (1).pdf, mục 2.6, trang in 33–39.
+% Slide mới 19; bổ sung theo báo cáo 2.6.1–2.6.4, trang in 34.
+\begin{frame}[t]{Spark được ứng dụng theo bốn hướng chính}
 \usebeamerfont{normal text}
 \begin{storycompact}
-Người quản lý cần biết doanh thu, khách hàng và sản phẩm nổi bật.\par\vspace{3mm}
-\begin{block}{Phạm vi phân tích}
-Báo cáo chọn khách France, đơn 01/01–31/12/1997 và Top 5 sản phẩm.
-\end{block}
-\begin{itemize}
-\item Dữ liệu nằm trong bốn tệp bán hàng rời nhau.
-\item Ghép sai khóa hoặc đếm trùng sẽ làm sai chỉ số.
-\end{itemize}
-
+\begin{tabularx}{\linewidth}{@{}L{31mm}L{32mm}Y@{}}\toprule
+\textbf{Ứng dụng} & \textbf{Thành phần Spark} & \textbf{Ví dụ trong báo cáo}\\\midrule
+Phân tích dữ liệu lớn & SQL/DataFrame & Tích hợp dữ liệu, tổng hợp doanh thu tháng\\[2mm]
+Học máy & MLlib & Phân nhóm khách hàng bằng K-means\\[2mm]
+Xử lý thời gian thực & Structured Streaming & Giám sát log/IoT, đếm lỗi theo cửa sổ\\[2mm]
+Ứng dụng khác & GraphX, MLlib & Phân tích quan hệ, gợi ý sản phẩm\\\bottomrule
+\end{tabularx}
 \end{storycompact}
 \end{frame}
 
-% Slide mới 20; slide v35: 22.
-\begin{frame}[t]{Bốn bảng mô tả dữ liệu Northwind}
+% Slide mới 20; slide v35: 21–22; báo cáo 2.6.5.1, trang in 35.
+\begin{frame}[t]{Northwind dùng để kiểm tra tính đúng}
 \usebeamerfont{normal text}
 \begin{storycompact}
+Northwind là dữ liệu mẫu Microsoft, từ 04/07/1996 đến 06/05/1998.\par
+Mục tiêu là kiểm tra tính đúng khi tích hợp bốn bảng.\par\vspace{4mm}
 \begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
 \node[data,text width=22mm,minimum height=23mm] (c) at (0,0) {Customers\\91 dòng\\Khách hàng};
 \node[data,text width=22mm,minimum height=23mm] (o) at (29,0) {Orders\\830 dòng\\Đơn, ngày đặt};
@@ -27,70 +28,55 @@ Báo cáo chọn khách France, đơn 01/01–31/12/1997 và Top 5 sản phẩm.
 \draw[arr] (o.south)--(29,-16)--node[below]{OrderID}(59,-16)--(d.south);
 \draw[arr] (p.north)--(88.5,16)--node[above]{ProductID}(59,16)--(d.north);
 \end{tikzpicture}\end{center}
-
-Microsoft Northwind là dữ liệu bán hàng mẫu giai đoạn 1996–1998.\par
-Đơn có nhiều dòng, từng dòng lưu lượng, giá và chiết khấu.\par
 \end{storycompact}
 \end{frame}
 
-% Slide mới 21; slide v35: 22–24.
-\begin{frame}[t]{Sáu bước biến dữ liệu thành báo cáo}
+% Slide mới 21; slide v35: 22–23; báo cáo 2.6.5.1–2.6.5.2, trang in 35–36.
+\begin{frame}[t]{Dữ liệu được kiểm tra trước khi tổng hợp}
 \usebeamerfont{normal text}
 \begin{storycompact}
 \begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
-\node[data,text width=15mm,minimum height=18mm] (a) at (0,0) {Đọc\\4 CSV};
-\node[process,text width=15mm,minimum height=18mm] (b) at (18.5,0) {Kiểm tra\\Chuẩn hóa};
-\node[process,text width=15mm,minimum height=18mm] (c) at (37,0) {Ghép\\sales};
-\node[process,text width=15mm,minimum height=18mm] (d) at (55.5,0) {Lọc\\France\\Ngày};
-\node[process,text width=15mm,minimum height=18mm] (e) at (74,0) {Tổng hợp};
-\node[result,text width=15mm,minimum height=18mm] (f) at (92.5,0) {Xuất\\báo cáo};
-\draw[arr] (a)--(b);\draw[arr] (b)--(c);\draw[arr] (c)--(d);\draw[arr] (d)--(e);\draw[arr] (e)--(f);
+\node[data,text width=23mm,minimum height=19mm] (a) at (0,0) {Đọc CSV\\Schema chuỗi};
+\node[process,text width=23mm,minimum height=19mm] (b) at (29,0) {Chuyển kiểu\\Kiểm tra khóa};
+\node[process,text width=23mm,minimum height=19mm] (c) at (58,0) {Nối N:1\\Tính doanh thu};
+\node[result,text width=23mm,minimum height=19mm] (d) at (87,0) {Lọc\\Tổng hợp};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);\draw[arr] (c)--(d);
 \end{tikzpicture}\end{center}
+\vspace{3mm}
 \begin{itemize}
-\item Dòng sai được tách riêng cùng nguyên nhân để kiểm tra.
-\item Khóa và mức chi tiết được giữ đúng khi ghép bảng.
-\item Báo cáo được xuất lên web, CSV/JSON hoặc Parquet.
+\item Kiểm tra ngày, giá, lượng và chiết khấu trước khi nối.
+\item Loại trùng hoàn toàn, cách ly xung đột và thiếu khóa ngoại.
+\item Giữ 2.155 dòng sau khi nối đúng quan hệ nhiều–một.
+\end{itemize}
+\vspace{2mm}
+Dùng giá bán tại từng dòng chi tiết đơn hàng.
+\[\mathrm{Revenue}=\mathrm{UnitPrice}\times\mathrm{Quantity}\times(1-\mathrm{Discount})\]
+\end{storycompact}
+\end{frame}
+
+% Slide mới 22; slide v35: 23–24; báo cáo 2.6.5.3, trang in 37.
+\begin{frame}[t]{Lọc và tổng hợp theo cùng phạm vi}
+\usebeamerfont{normal text}
+\begin{storycompact}
+\begin{block}{Phạm vi báo cáo}
+Khách France, đơn 01/01–31/12/1997; Top 5 sản phẩm.
+\end{block}
+\begin{tabularx}{\linewidth}{@{}L{27mm}Y@{}}\toprule
+\textbf{Đầu ra} & \textbf{Cách tính}\\\midrule
+KPI & Cộng doanh thu, lượng; đếm đơn/khách phân biệt.\\[1mm]
+Theo tháng & Gom theo cả năm và tháng của ngày đặt đơn.\\[1mm]
+Top sản phẩm & Doanh thu giảm dần, ProductID tăng khi bằng nhau.\\\bottomrule
+\end{tabularx}
+\vspace{3mm}
+\begin{itemize}
+\item Top N chỉ giới hạn sản phẩm, không giới hạn KPI.
+\item DataFrame và SQL được đối chiếu trên cùng bộ lọc.
 \end{itemize}
 \end{storycompact}
 \end{frame}
 
-% Slide mới 22; slide v35: 23–24.
-\begin{frame}[t]{Mỗi bước có một cơ chế Spark hỗ trợ}
-\usebeamerfont{normal text}
-\begin{storycompact}
-\begin{tabularx}{\linewidth}{@{}L{25mm}L{40mm}Y@{}}\toprule
-\textbf{Bước} & \textbf{Spark thực hiện} & \textbf{Lợi ích}\\\midrule
-Đọc có kiểu & Schema, ép kiểu & Ngày và giá được đọc đúng.\\[.5mm]
-Ghép bảng & BroadcastHashJoin & Bảng nhỏ được sao tới mọi executor để tránh xáo trộn bảng lớn.\\[.5mm]
-Đổi bộ lọc & Cache, InMemoryTableScan & Không phải đọc và ghép lại.\\[.5mm]
-Gom nhóm & HashAggregate, Exchange & Gom tháng hoặc sản phẩm có xáo trộn theo khóa.\\[.5mm]
-Chạy truy vấn & AQE, AQEShuffleRead & Điều chỉnh khi có thống kê mới.\\\bottomrule
-\end{tabularx}
-
-
-\end{storycompact}
-\end{frame}
-
-% Slide mới 23; slide v35: 23.
-\begin{frame}[t]{Giá bán lịch sử quyết định doanh thu}
-\usebeamerfont{normal text}
-\begin{storycompact}
-\textbf{Đơn 10450, ngày 19/02/1997}\par
-Khách Victuailles en stock tại France.\par\vspace{2mm}
-\begin{tabularx}{\linewidth}{@{}L{25mm}Yr@{}}\toprule
-\textbf{Mặt hàng} & \textbf{Phép tính theo dòng} & \textbf{Doanh thu}\\\midrule
-Ikura & $20\times24{,}8\times(1-20\%)$ & 396,8\\[.7mm]
-Tourtière & $6\times5{,}9\times(1-20\%)$ & 28,32\\\bottomrule
-\end{tabularx}
-
-\vspace{2mm}\textbf{Tổng doanh thu của đơn là 425,12.}\par
-Dùng giá bán đã lưu tại thời điểm đặt hàng.\par
-Đếm đơn và khách phân biệt bằng \InlineCode{countDistinct}, không đếm dòng.\par
-\end{storycompact}
-\end{frame}
-
-% Slide mới 24; slide v35: 26.
-\begin{frame}[t]{Kết quả thay đổi theo phạm vi báo cáo}
+% Slide mới 23; slide v35: 26; báo cáo 2.6.5.4, trang in 38.
+\begin{frame}[t]{Đọc kết quả theo đúng bộ lọc}
 \usebeamerfont{normal text}
 \begin{storycompact}
 Bộ lọc chỉ lấy khách France và các đơn năm 1997.\par\vspace{2mm}
@@ -117,6 +103,25 @@ Lượng & 51.317\\\bottomrule
 
 \vspace{2mm}Tháng 12 cao nhất với 7.365,36 doanh thu.\par
 Carnarvon Tigers dẫn Top 5 với 7.456,25 và lượng 128.\par
+\end{storycompact}
+\end{frame}
+
+% Slide mới 24; slide v35: 24; báo cáo 2.6.5.5, trang in 39.
+\begin{frame}[t]{Quan sát kế hoạch Spark trong chế độ local}
+\usebeamerfont{normal text}
+\begin{storycompact}
+\begin{tabularx}{\linewidth}{@{}L{40mm}Y@{}}\toprule
+\textbf{Nút trong kế hoạch} & \textbf{Ý nghĩa đã quan sát}\\\midrule
+InMemoryTableScan & Đọc dữ liệu đã cache để tái sử dụng.\\[1mm]
+BroadcastHashJoin & Nối với bản sao bảng nhỏ gửi tới executor.\\[1mm]
+HashAggregate, Exchange & Gom nhóm và phân phối dữ liệu theo khóa.\\[1mm]
+AQEShuffleRead & Đọc dữ liệu shuffle sau điều chỉnh AQE.\\\bottomrule
+\end{tabularx}
+\vspace{3mm}
+\begin{itemize}
+\item Minh họa chạy \InlineCode{local[4]} trên Windows, chỉ dùng DataFrame/SQL.
+\item Chưa kiểm chứng cluster, streaming hay tăng tốc so với MapReduce.
+\end{itemize}
 \end{storycompact}
 \end{frame}
 
