@@ -1,0 +1,108 @@
+% Minh họa riêng theo báo cáo 2.6.5; toàn bộ Northwind thuộc phần Demo.
+% Slide mới 23; báo cáo 2.6.5.1.
+\begin{frame}[t]{Demo bán hàng với dữ liệu Northwind}
+\usebeamerfont{normal text}
+\begin{storycompact}
+Northwind là dữ liệu mẫu Microsoft, từ 04/07/1996 đến 06/05/1998.\par
+Mục tiêu là kiểm tra tính đúng khi tích hợp bốn bảng.\par\vspace{4mm}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[data,text width=22mm,minimum height=23mm] (c) at (0,0) {Customers\\91 dòng\\Khách hàng};
+\node[data,text width=22mm,minimum height=23mm] (o) at (29,0) {Orders\\830 dòng\\Đơn, ngày đặt};
+\node[data,text width=24mm,minimum height=23mm] (d) at (59,0) {OrderDetails\\2.155 dòng\\Hàng, lượng\\Giá, chiết khấu};
+\node[data,text width=22mm,minimum height=23mm] (p) at (88.5,0) {Products\\77 dòng\\Tên sản phẩm};
+\draw[arr] (c.north)--(0,16)--node[above]{CustomerID}(29,16)--(o.north);
+\draw[arr] (o.south)--(29,-16)--node[below]{OrderID}(59,-16)--(d.south);
+\draw[arr] (p.north)--(88.5,16)--node[above]{ProductID}(59,16)--(d.north);
+\end{tikzpicture}\end{center}
+\end{storycompact}
+\end{frame}
+
+% Slide mới 24; báo cáo 2.6.5.1–2.6.5.3.
+\begin{frame}[t]{Dữ liệu được kiểm tra trước khi tổng hợp}
+\usebeamerfont{normal text}
+\begin{storycompact}
+Minh họa chạy \InlineCode{local[4]} trên Windows.\par\vspace{2mm}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[data,text width=23mm,minimum height=19mm] (a) at (0,0) {Đọc CSV\\Schema chuỗi};
+\node[process,text width=23mm,minimum height=19mm] (b) at (29,0) {Chuyển kiểu\\Kiểm tra khóa};
+\node[process,text width=23mm,minimum height=19mm] (c) at (58,0) {Nối N:1\\Tính doanh thu};
+\node[result,text width=23mm,minimum height=19mm] (d) at (87,0) {Lọc\\Tổng hợp};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);\draw[arr] (c)--(d);
+\end{tikzpicture}\end{center}
+\vspace{3mm}
+\begin{itemize}
+\item Kiểm tra ngày, giá, lượng và chiết khấu trước khi nối.
+\item Loại trùng hoàn toàn, cách ly xung đột và thiếu khóa ngoại.
+\item Giữ 2.155 dòng sau khi nối đúng quan hệ nhiều–một.
+\end{itemize}
+\vspace{2mm}
+Dùng giá bán tại từng dòng chi tiết đơn hàng.
+\[\mathrm{Revenue}=\mathrm{UnitPrice}\times\mathrm{Quantity}\times(1-\mathrm{Discount})\]
+\end{storycompact}
+\end{frame}
+
+% Slide mới 25; báo cáo 2.6.5.4.
+\begin{frame}[t]{Đọc kết quả theo đúng bộ lọc}
+\usebeamerfont{normal text}
+\begin{storycompact}
+Bộ lọc: khách France, đơn 01/01–31/12/1997, Top 5 sản phẩm.\par\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+\column{.53\textwidth}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[anchor=west,font=\bfseries] at (-13,12) {France 1997};
+\node[result,text width=24mm,minimum height=14mm] at (0,0) {Doanh thu\\45.263,3825};
+\node[data,text width=24mm,minimum height=14mm] at (30,0) {Số đơn\\39};
+\node[data,text width=24mm,minimum height=14mm] at (0,-18) {Số khách\\9};
+\node[data,text width=24mm,minimum height=14mm] at (30,-18) {Lượng bán\\1.807};
+\end{tikzpicture}\end{center}
+
+\column{.43\textwidth}
+\textbf{Toàn bộ dữ liệu}\par\smallskip\begin{tabularx}{\linewidth}{@{}Yr@{}}\toprule
+\textbf{Chỉ số} & \textbf{Giá trị}\\\midrule
+Doanh thu & 1.265.793,0395\\[.7mm]
+Đơn & 830\\[.7mm]
+Khách & 89\\[.7mm]
+Lượng & 51.317\\\bottomrule
+\end{tabularx}
+
+\end{columns}
+
+\vspace{2mm}Tháng 12 cao nhất với 7.365,36 doanh thu.\par
+Carnarvon Tigers dẫn Top 5 với 7.456,25 và lượng 128.\par
+\end{storycompact}
+\end{frame}
+
+% Slide mới 26; báo cáo 2.6.5.3–2.6.5.5.
+\begin{frame}[t]{Demo báo cáo và đối chiếu kết quả}
+\usebeamerfont{normal text}
+\begin{storycompact}
+\begin{columns}[T,onlytextwidth]
+\column{.51\textwidth}
+\textbf{Căn cứ tin cậy}\par\vspace{2mm}\begin{tabularx}{\linewidth}{@{}L{20mm}Y@{}}\toprule
+\textbf{Kiểm tra} & \textbf{Đối chiếu}\\\midrule
+Tệp xuất & Parquet đọc lại: 2.155 dòng\\[.7mm]
+Hai API & DataFrame và SQL khớp\\[.7mm]
+Tính độc lập & Phép tính Decimal độc lập\\[.7mm]
+Kế hoạch & Cache, nối broadcast, gom nhóm, AQE\\\bottomrule
+\end{tabularx}
+
+\column{.45\textwidth}
+\textbf{Demo trực tiếp}\par\vspace{2mm}\begin{enumerate}
+\item Chọn France, năm 1997 và Top 5.
+\item Bấm Phân tích rồi xem KPI, biểu đồ.
+\item Mở tab “Spark hoạt động” để xem kế hoạch.
+\item Tải báo cáo để đối chiếu bộ lọc.
+\end{enumerate}
+\end{columns}
+\end{storycompact}
+\end{frame}
+
+% TODO-DEMO: chèn ảnh sau khi chạy lại demo.
+% Các ảnh gốc vẫn được giữ trong figures; hai frame sau không được biên dịch.
+% \begin{frame}[t]{Giao diện báo cáo sau lần chạy mới}
+% \includegraphics[width=\linewidth]{figures/dashboard_france_1997.jpg}
+% \end{frame}
+% TODO-DEMO: chèn ảnh sau khi chạy lại demo.
+% \begin{frame}[t]{Kế hoạch thực thi sau lần chạy mới}
+% \includegraphics[width=\linewidth]{figures/spark_ui_jobs_france_1997.jpg}
+% \end{frame}

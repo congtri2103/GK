@@ -1,4 +1,4 @@
-# Ghi chú thuyết trình – bản 31 slide
+# Ghi chú thuyết trình – bản 32 slide
 
 Lời dẫn là gợi ý tự nhiên, không đọc nguyên văn. Mỗi slide có 2–3 câu; đoạn [Sources] không đọc thành lời. Thời lượng là kế hoạch, chưa tập dượt.
 
@@ -7,10 +7,10 @@ Lời dẫn là gợi ý tự nhiên, không đọc nguyên văn. Mỗi slide c�
 | Phạm Nhật Quang | Slide 3–6; giới thiệu 1–2 | 1 phút 50 giây + 25 giây mở đầu |
 | Trần Xuân Vũ | 2.1. Nền tảng và thực thi, slide 7–11 | 2 phút 15 giây |
 | Nguyễn Ngọc Tuấn | 2.2. Xử lý dữ liệu và thư viện, slide 12–18 | 3 phút 05 giây |
-| Nguyễn Công Trí | Slide 19–25 | 3 phút + tối đa 45 giây demo |
-| Nguyễn Minh Thao | Slide 26–31 | 2 phút 30 giây |
+| Nguyễn Công Trí | Slide 19–26 | 3 phút 15 giây + tối đa 45 giây demo |
+| Nguyễn Minh Thao | Slide 27–32 | 2 phút 30 giây |
 
-Tổng phần nói **13 phút 05 giây**; tính cả demo là **13 phút 50 giây**. Nhãn phân công chỉ có trong file này; trên slide chỉ có tên thành viên ở bìa.
+Tổng phần nói **13 phút 20 giây**; tính cả demo là **14 phút 05 giây**. Nhãn phân công chỉ có trong file này; trên slide chỉ có tên thành viên ở bìa.
 
 ## Slide 1. Bìa (10 giây)
 
@@ -144,94 +144,100 @@ Báo cáo Northwind dùng phần xử lý bảng: đọc CSV, kiểm tra schema/
 [Sources]
 https://spark.apache.org/docs/3.5.8/
 
-## Slide 19. Spark được ứng dụng theo bốn hướng chính (20 giây)
+## Slide 19. Phân tích dữ liệu lớn để lập báo cáo (20 giây)
 
-Theo đúng mục 2.6.1–2.6.4, Spark được dùng để tích hợp/tổng hợp dữ liệu, học máy, xử lý luồng và phân tích quan hệ hoặc gợi ý sản phẩm. Chỉ nêu mỗi nhóm một ví dụ có trong báo cáo: doanh thu tháng, K-means cho khách hàng, đếm lỗi dịch vụ và quan hệ tài khoản/trang web. Từ bốn nhóm này, phần sau chọn minh họa bán hàng để kiểm tra schema, join, tổng hợp và thực thi.
-
-[Sources]
-`CSDL_BaoCao (1).pdf`, mục 2.6.1–2.6.4; trang in 34, trang PDF 35.
-
-## Slide 20. Northwind dùng để kiểm tra tính đúng (25 giây)
-
-Mục tiêu của minh họa là kiểm tra việc tích hợp và tổng hợp bốn bảng, không chứng minh dữ liệu mẫu Northwind là Big Data. Bốn bảng lần lượt có 91 khách hàng, 830 đơn, 2.155 chi tiết và 77 sản phẩm, với khoảng ngày 04/07/1996–06/05/1998. Theo quan hệ một–nhiều, kiểm tra khóa ở phía một trước khi nối giúp tránh nhân bản giao dịch; sau nối mỗi dòng vẫn ứng với một cặp đơn và sản phẩm.
+Ứng dụng đầu tiên trong mục 2.6.1 là tích hợp và phân tích dữ liệu để lập báo cáo doanh thu tháng và sản phẩm đóng góp cao. SQL/DataFrame đọc giao dịch, khách hàng, sản phẩm rồi chuẩn hóa, nối và tổng hợp. Cần chốt khóa nối, đơn vị tiền, chiết khấu và giao dịch bị loại trước khi đọc biểu đồ; đây là ứng dụng chung, chưa trình bày Northwind.
 
 [Sources]
-`CSDL_BaoCao (1).pdf`, mục 2.6.5.1; trang in 35, trang PDF 36.
+Báo cáo CSDL_BaoCao (1).pdf, mục 2.6.1. Các ứng dụng chung ở trang in 34 / PDF 35; minh họa ở trang in 35–39 / PDF 36–40.
 
-## Slide 21. Dữ liệu được kiểm tra trước khi tổng hợp (25 giây)
+## Slide 20. Học máy để phân nhóm khách hàng (20 giây)
 
-Quy trình trong báo cáo bắt đầu bằng đọc CSV theo schema chuỗi, chuyển kiểu và kiểm tra khóa, rồi nối N:1 và tính doanh thu trước khi lọc/tổng hợp. Dòng sai được cách ly kèm nguyên nhân; bản trùng hoàn toàn được loại, còn xung đột và khóa ngoại thiếu phải được xử lý trước khi nối để giữ 2.155 chi tiết Northwind. Công thức dùng giá tại dòng chi tiết nhân lượng và một trừ chiết khấu, chưa trừ giá vốn hoặc thuế/phí nên không gọi là lợi nhuận.
-
-[Sources]
-`CSDL_BaoCao (1).pdf`, mục 2.6.5.1–2.6.5.2; trang in 35–36, trang PDF 36–37.
-
-## Slide 22. Lọc và tổng hợp theo cùng phạm vi (25 giây)
-
-Lọc theo Country của khách hàng và OrderDate của đơn, lấy cả hai đầu khoảng ngày; ví dụ giao diện chọn France năm 1997 và Top 5. KPI dùng tổng doanh thu Decimal, tổng Quantity và đếm phân biệt OrderID/CustomerID; tháng phải kèm năm, còn Top sản phẩm xếp thêm ProductID để xử lý hòa doanh thu và không làm thay đổi KPI. DataFrame/SQL được đối chiếu cùng bộ lọc, sau đó đối chiếu thêm Decimal độc lập, chỉ thu các bảng kết quả nhỏ lên giao diện và xuất tệp.
+Mục 2.6.2 minh họa K-means phân nhóm khách bằng tần suất và giá trị giao dịch. Tạo đặc trưng và xử lý khác biệt thang đo giúp tránh một cột chi phối khoảng cách. Sau phân cụm cần đánh giá ý nghĩa nghiệp vụ từng nhóm; tính toán phân tán không tự bảo đảm chất lượng mô hình.
 
 [Sources]
-`CSDL_BaoCao (1).pdf`, mục 2.6.5.3; trang in 37, trang PDF 38.
+Báo cáo CSDL_BaoCao (1).pdf, mục 2.6.2. Các ứng dụng chung ở trang in 34 / PDF 35; minh họa ở trang in 35–39 / PDF 36–40.
 
-## Slide 23. Đọc kết quả theo đúng bộ lọc (30 giây)
+## Slide 21. Xử lý thời gian thực để giám sát (20 giây)
 
-Theo Bảng 2.10, France năm 1997 cho doanh thu 45.263,3825, 39 đơn, 9 khách và lượng 1.807; toàn bộ dữ liệu cho 1.265.793,0395, 830 đơn, 89 khách và 51.317. Có 91 khách nguồn nhưng 89 khách phát sinh giao dịch; Carnarvon Tigers đứng đầu Top 5 với 7.456,25 và lượng 128, còn tổng bảng tháng bằng KPI và tháng 12 cao nhất 7.365,36 theo CSV đi kèm. Tiền theo đơn vị nguồn chưa xác định, giao diện làm tròn hai chữ số nhưng slide giữ số Decimal đầy đủ.
-
-[Sources]
-`CSDL_BaoCao (1).pdf`, mục 2.6.5.4; trang in 38, trang PDF 39; data/monthly.csv và data/top_products.csv.
-
-## Slide 24. Quan sát kế hoạch Spark trong chế độ local (30 giây)
-
-Bảng 2.11 ghi nhận đọc cache, nối broadcast, gom nhóm/shuffle và đọc shuffle sau điều chỉnh AQE trong kế hoạch thực tế. Báo cáo chỉ xác nhận ứng dụng DataFrame/SQL chạy local[4] trên Windows; bốn luồng không ấn định số task của mọi stage, và tổng job cả phiên không phải số job của một truy vấn. Chưa có kiểm chứng cluster, streaming hay mức tăng tốc; RDD là ví dụ học tập riêng, không phải phần nghiệp vụ bán hàng.
+Mục 2.6.3 dùng Structured Streaming tổng hợp sự kiện từ Kafka hoặc nguồn khác cho giám sát log/IoT, chẳng hạn đếm lỗi theo cửa sổ. Khi giải thích độ trễ và phục hồi, phải xét trigger, thời gian sự kiện, watermark, nơi ghi và checkpoint. Giao diện cập nhật chưa đủ chứng minh đã triển khai streaming hoặc bảo đảm thời gian thực cứng.
 
 [Sources]
-`CSDL_BaoCao (1).pdf`, mục 2.6.5.5; trang in 39, trang PDF 40.
+Báo cáo CSDL_BaoCao (1).pdf, mục 2.6.3. Các ứng dụng chung ở trang in 34 / PDF 35; minh họa ở trang in 35–39 / PDF 36–40.
 
-## Slide 25. Đối chiếu kết quả trước khi xem demo (25 giây)
+## Slide 22. Ứng dụng khác: quan hệ và gợi ý sản phẩm (20 giây)
 
-Giải thích vì sao có thể tin báo cáo: số dòng giữ đúng khi ghép, DataFrame/SQL khớp nhau, tính độc lập và đọc lại tệp cho cùng kết quả theo bằng chứng gốc. Chuyển sang demo bằng cách chọn France/1997/Top 5, bấm Phân tích, xem KPI và biểu đồ, mở tab Spark hoạt động rồi tải báo cáo. Repo hiện chỉ có bằng chứng và đầu ra, nên không khẳng định đã chạy lại ứng dụng trong phiên chỉnh slide; nếu môi trường demo chưa sẵn thì trình bày miệng các bước và không bật ảnh cũ.
-
-**Bàn giao:** Nguyễn Công Trí dành tối đa 45 giây demo, rồi bàn giao cho Nguyễn Minh Thao trước slide 26.
+Mục 2.6.4 nêu GraphX cho quan hệ giữa tài khoản hoặc trang web, và MLlib cho gợi ý sản phẩm. Chọn thư viện theo dữ liệu có dạng bảng, sự kiện hay đồ thị và theo đầu ra cần dùng. Kết thúc phần ứng dụng chung tại đây, rồi mới chuyển sang phần Demo riêng.
 
 [Sources]
-Báo cáo nhóm `CSDL_BaoCao (1).pdf`; bản v35 ở `archive/v35-20261128/`.
-Báo cáo gốc, `data/monthly.csv`, `data/top_products.csv`, `data/formatted_plan.txt`; không dùng ảnh cũ như bằng chứng của lần demo mới.
+Báo cáo CSDL_BaoCao (1).pdf, mục 2.6.4. Các ứng dụng chung ở trang in 34 / PDF 35; minh họa ở trang in 35–39 / PDF 36–40.
 
-## Slide 26. Spark và Hadoop có thể bổ trợ nhau (25 giây)
+## Slide 23. Demo bán hàng với dữ liệu Northwind (25 giây)
+
+Phần Demo bắt đầu ở đây; Northwind là dữ liệu mẫu Microsoft dùng để kiểm tra tích hợp và tổng hợp bốn bảng, không đại diện quy mô Big Data. Bốn bảng có 91 khách, 830 đơn, 2.155 chi tiết và 77 sản phẩm, với ngày đơn từ 04/07/1996 đến 06/05/1998. Cần kiểm tra khóa ở phía một trước khi nối để tránh nhân bản giao dịch.
+
+[Sources]
+Báo cáo CSDL_BaoCao (1).pdf, mục 2.6.5.1. Các ứng dụng chung ở trang in 34 / PDF 35; minh họa ở trang in 35–39 / PDF 36–40.
+
+## Slide 24. Dữ liệu được kiểm tra trước khi tổng hợp (30 giây)
+
+Minh họa chạy local[4] trên Windows: đọc CSV theo schema chuỗi, chuyển kiểu, kiểm tra khóa rồi nối N:1 và tính doanh thu theo giá bán ở chi tiết đơn. Dòng sai được cách ly, nối giữ 2.155 chi tiết; công thức Revenue = UnitPrice × Quantity × (1 − Discount) chưa trừ giá vốn/thuế/phí nên không gọi là lợi nhuận. Sau đó lọc Country/OrderDate, đếm phân biệt đơn/khách, gom tháng kèm năm và chỉ giới hạn Top N ở bảng sản phẩm.
+
+[Sources]
+Báo cáo CSDL_BaoCao (1).pdf, mục 2.6.5.1–2.6.5.3. Các ứng dụng chung ở trang in 34 / PDF 35; minh họa ở trang in 35–39 / PDF 36–40.
+
+## Slide 25. Đọc kết quả theo đúng bộ lọc (30 giây)
+
+France năm 1997 cho doanh thu 45.263,3825, 39 đơn, 9 khách và lượng 1.807; toàn bộ cho 1.265.793,0395, 830 đơn, 89 khách và 51.317. Carnarvon Tigers dẫn Top 5 với 7.456,25 và lượng 128; tổng tháng khớp KPI, tháng 12 cao nhất 7.365,36 theo CSV đi kèm. Tiền theo đơn vị nguồn chưa xác định; slide giữ Decimal đầy đủ, giao diện làm tròn hai chữ số.
+
+[Sources]
+Báo cáo CSDL_BaoCao (1).pdf, mục 2.6.5.4; data/monthly.csv và data/top_products.csv. Các ứng dụng chung ở trang in 34 / PDF 35; minh họa ở trang in 35–39 / PDF 36–40.
+
+## Slide 26. Demo báo cáo và đối chiếu kết quả (30 giây)
+
+Đối chiếu DataFrame/SQL, Decimal độc lập và Parquet đọc lại 2.155 dòng theo bằng chứng trong báo cáo. Khi demo, chọn France/1997/Top 5, xem KPI/biểu đồ, mở tab Spark hoạt động để giải thích cache, nối broadcast, gom nhóm/shuffle và AQE, rồi tải báo cáo. Báo cáo chỉ kiểm chứng local; không khẳng định đã chạy lại ứng dụng trong phiên sửa slide hoặc đã đo tăng tốc, chạy cluster hay streaming.
+
+**Bàn giao:** Nguyễn Công Trí dành tối đa 45 giây demo, rồi bàn giao cho Nguyễn Minh Thao trước slide 27.
+
+[Sources]
+Báo cáo CSDL_BaoCao (1).pdf, mục 2.6.5.3–2.6.5.5. Các ứng dụng chung ở trang in 34 / PDF 35; minh họa ở trang in 35–39 / PDF 36–40.
+
+## Slide 27. Spark và Hadoop có thể bổ trợ nhau (25 giây)
 
 Hadoop và Spark thường xuất hiện cùng nhau nhưng tên Hadoop bao trùm cả hạ tầng lẫn MapReduce. Trong sơ đồ, MapReduce nằm trong hệ Hadoop, còn Spark nằm ngoài và dùng được HDFS/YARN. Vì vậy phần so sánh tiếp theo đặt hai bộ máy tính toán cạnh nhau, không coi Spark thay toàn bộ Hadoop.
 
 [Sources]
 https://hadoop.apache.org/docs/r3.4.0/
 
-## Slide 27. Một bài toán có hai cách thực thi (30 giây)
+## Slide 28. Một bài toán có hai cách thực thi (30 giây)
 
 Cùng thao tác lọc, nối và tổng hợp được tổ chức thành các job MapReduce với dữ liệu trung gian ghi đĩa. Spark mô tả DAG và có thể giữ sales trong cache để truy vấn đổi bộ lọc tái dùng phần đọc/ghép. Spark vẫn có I/O, shuffle và spill khi thiếu bộ nhớ, nên sơ đồ không có ý nghĩa khẳng định nhanh hơn một số lần cố định.
 
 [Sources]
 https://hadoop.apache.org/docs/r3.4.0/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html
 
-## Slide 28. Chọn engine theo tác vụ và tài nguyên (30 giây)
+## Slide 29. Chọn engine theo tác vụ và tài nguyên (30 giây)
 
 Đọc bảng từ mô hình và trung gian đến tác vụ lặp, API/thư viện, tài nguyên và tình huống phù hợp. Spark thuận cho tương tác, lặp, máy học hoặc luồng khi tài nguyên phù hợp; MapReduce có thể hợp lý với lô một lượt và mã/vận hành sẵn có. Khi cần lưu trữ và cấp tài nguyên Hadoop, có thể phối hợp HDFS + YARN + Spark; mọi so tốc độ phải cùng điều kiện đo.
 
 [Sources]
 https://spark.apache.org/docs/3.5.8/
 
-## Slide 29. Thực nghiệm local chưa đủ để suy rộng (25 giây)
+## Slide 30. Thực nghiệm local chưa đủ để suy rộng (25 giây)
 
 Bằng chứng hiện có giới hạn ở Northwind chạy local; chưa thử vượt RAM, cluster, tăng tốc, luồng thật hay mất node. collect quá lớn có thể làm driver tràn RAM, lệch khóa làm shuffle/task chậm, cache phải có unpersist và cơ chế trạng thái/phục hồi cần kiểm tra. Những giới hạn này quyết định phép thử tiếp theo, không phủ nhận vai trò của minh họa đã có.
 
 [Sources]
 https://spark.apache.org/docs/3.5.8/tuning.html
 
-## Slide 30. Báo cáo cần dữ liệu và xử lý đúng (25 giây)
+## Slide 31. Báo cáo cần dữ liệu và xử lý đúng (25 giây)
 
 Kết lại bằng ba ý liên tiếp: mục tiêu và dữ liệu đáng tin, một engine Spark cho xử lý/truy vấn/thư viện, và Northwind nối bốn tệp với báo cáo có đối chiếu. Hướng tiếp theo là đo có kiểm soát trên dữ liệu lớn, thử cluster và phục hồi. Khi có bằng chứng vận hành, có thể mở rộng sang luồng và học máy.
 
 [Sources]
 Báo cáo nhóm `CSDL_BaoCao (1).pdf`; bản v35 ở `archive/v35-20261128/`.
 
-## Slide 31. Cảm ơn thầy/cô và các bạn (15 giây)
+## Slide 32. Cảm ơn thầy/cô và các bạn (15 giây)
 
 Cảm ơn thầy/cô và các bạn, đồng thời chỉ rõ các tài liệu để tra cứu thêm. Mời trao đổi về định nghĩa chỉ số, cách ghép, lựa chọn công cụ hoặc phạm vi thực nghiệm.
 
@@ -261,24 +267,18 @@ Kỳ vọng minh họa: France 80, Germany 30. Với CSV có header, cần thêm
 
 Số 53 và hai điểm thư rác đã bỏ khỏi nội dung trình chiếu. Không dùng chúng trong lời nói trừ khi có dữ liệu và mục đích minh họa được xác nhận lại.
 
-## Điều chỉnh câu chữ sau góp ý
-
-Giữ thứ tự 31 slide, bố cục và sơ đồ đã có; chủ yếu sửa cách diễn đạt. Bỏ nhãn “Cần nhớ”, không dùng “Trong pipeline”, “Ví dụ:” hoặc câu chuyển kiểu mũi tên. Slide 12–18 đi từ xử lý bảng đến nguồn/schema, tối ưu truy vấn, thư viện mở rộng và phạm vi ứng dụng; mã đọc tệp và các vòng cập nhật thuật toán không trình bày trên slide.
-
-Phần ứng dụng đã đối chiếu với `CSDL_BaoCao (1).pdf`, mục 2.6.5, trang PDF 36–40 (trang in 35–39): bốn bảng, công thức doanh thu, kiểm tra chất lượng, đối chiếu kết quả, quan sát thực thi local. Báo cáo mới có ghi kết quả fixture 53 nhưng không có đầu vào fixture trong repo, nên không khôi phục số này lên slide và không coi là phép tính đã chạy lại.
-
 ## Phần chữ cuối slide
 
 Theo yêu cầu mới, các câu chốt/ghi chú riêng ở đáy slide đã được bỏ khỏi PDF. Phần giải thích tương ứng vẫn có thể dùng khi nói, đặc biệt định nghĩa DAG, local[4], phạm vi thư viện và lưu ý đơn vị tiền; không cần thêm lại thành dòng cuối slide.
 
 ## Hai phần Apache Spark
 
-Mục lục và header đã ghi rõ **2.1. Nền tảng và thực thi** (slide 7–11: tổng quan, kiến trúc, PySpark, RDD, thực thi) và **2.2. Xử lý dữ liệu và thư viện** (slide 12–18: DataFrame/SQL, nguồn/schema, Catalyst/AQE, Streaming, MLlib, GraphX, ứng dụng). Giữ điểm chuyển người trước slide 12, không thêm trang ngăn cách hoặc tên người trình bày trên slide. Tổng bài vẫn 31 trang và năm phần chính.
+Mục lục và header đã ghi rõ **2.1. Nền tảng và thực thi** (slide 7–11: tổng quan, kiến trúc, PySpark, RDD, thực thi) và **2.2. Xử lý dữ liệu và thư viện** (slide 12–18: DataFrame/SQL, nguồn/schema, Catalyst/AQE, Streaming, MLlib, GraphX, ứng dụng). Giữ điểm chuyển người trước slide 12, không thêm trang ngăn cách hoặc tên người trình bày trên slide. Tổng bài có 32 trang và năm phần chính.
 
 ## Ví dụ đơn hàng đã chuyển khỏi slide chính
 
 Ví dụ cũ của đơn **10450**, ngày **19/02/1997**, khách Victuailles en stock tại France: Ikura, 20 × 24,8 × (1 − 20%) = **396,8**; Tourtière, 6 × 5,9 × (1 − 20%) = **28,32**; tổng **425,12**. Các giá trị này được lưu để truy vết bản cũ, không được trình bày như ví dụ có trong mục 2.6 của báo cáo được chỉ định. Slide chính thay ví dụ này bằng nội dung lọc/tổng hợp và phạm vi thực thi đúng theo báo cáo.
 
-## Nguồn cho phần ứng dụng đã sửa
+## Ranh giới ứng dụng và Demo
 
-Phần 3 lấy **toàn bộ mục 2.6** của `CSDL_BaoCao (1).pdf`, không chỉ 2.6.5. Slide 19 tóm tắt 2.6.1–2.6.4; slide 20–24 lần lượt theo 2.6.5.1–2.6.5.5. Các dẫn nguồn ghi rõ số trang in và trang PDF để đối chiếu.
+Phần 3 (19–22) chỉ gồm bốn ứng dụng chung theo 2.6.1–2.6.4; không có dữ liệu, quy trình hoặc kết quả Northwind. Phần 4 (23–26) chứa toàn bộ minh họa Northwind thuộc 2.6.5 và thao tác demo trực tiếp. Nguồn là CSDL_BaoCao (1).pdf; không thêm ảnh chụp màn hình hoặc câu chốt ở đáy slide.

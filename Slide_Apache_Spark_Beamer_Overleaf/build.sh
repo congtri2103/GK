@@ -1,9 +1,9 @@
 #!/bin/sh
-# One command from this folder or its parent: ./build.sh [main|application|backup]
+# One command from this folder or its parent: ./build.sh [main|application|demo|backup]
 set -eu
 cd "$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 entry=${1:-main}
-case "$entry" in main|application|backup) ;; *) echo 'Use: ./build.sh [main|application|backup]' >&2; exit 2;; esac
+case "$entry" in main|application|demo|backup) ;; *) echo 'Use: ./build.sh [main|application|demo|backup]' >&2; exit 2;; esac
 mkdir -p build
 if command -v latexmk >/dev/null 2>&1 && command -v xelatex >/dev/null 2>&1; then
     latexmk -xelatex -outdir=build "$entry.tex" > "build/$entry.compiler.txt" 2>&1

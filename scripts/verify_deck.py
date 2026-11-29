@@ -32,7 +32,7 @@ def words(s):
  return re.findall(r'[^\W_]+(?:[.,:/–-][^\W_]+)*',s,re.U)
 s=expand(DECK/'main.tex');frames=list(re.finditer(r'\\begin\{frame\}(?:\[[^]]*\])?(.*?)\\end\{frame\}',s,re.S));issues=[];report=[]
 assert 29<=len(frames)<=32,len(frames)
-assert len(frames)==31,len(frames)
+assert len(frames)==32,len(frames)
 ban=['Là gì?','Trong pipeline','Thao tác demo','Hướng nhóm','Giải pháp của nhóm','Đáp án độc lập','nghiệm thu','bàn giao','Đối chiếu gốc','Liên hệ:','2A','2B','PipelineBar','PartMap','PipelineLink','Cần nhớ:']
 for t in ban:
  if t.casefold() in s.casefold():issues.append('Forbidden active content: '+t)
@@ -64,7 +64,8 @@ cover=lambda t:re.search(r'\\begin\{frame\}\[plain,t\].*?\\end\{frame\}',t,re.S)
 assert cover((DECK/'sections/00_mo_dau.tex').read_text())==cover((ROOT/'archive/v35-20261128/sections/00_mo_dau.tex').read_text()),'Cover altered'
 for x in (DECK/'figures').glob('*.jpg'):
  assert x.read_bytes()==(ROOT/'archive/v35-20261128/figures'/x.name).read_bytes()
-assert 'TODO-DEMO' in (DECK/'sections/application_frames.tex').read_text()
+assert 'TODO-DEMO' in (DECK/'sections/demo_frames.tex').read_text()
+assert 'Northwind' not in (DECK/'sections/application_frames.tex').read_text()
 ROOT.joinpath('tmp/word-counts.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
 for row in report:print(f"{row['page']:2} | {row['words']:2} | {row['title']}")
 print('FAILURES',issues)

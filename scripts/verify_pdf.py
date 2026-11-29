@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""PDF content/geometry checks and page rendering for the current 31-slide deck."""
+"""PDF content/geometry checks and page rendering for the current 32-slide deck."""
 from pathlib import Path
 from decimal import Decimal
 from collections import defaultdict
 import csv,re,json
 import pymupdf as fitz
 from PIL import Image,ImageDraw
-R=Path(__file__).resolve().parents[1];P=R/'Slide_Apache_Spark_Beamer_Overleaf';A=R/'archive/v35-20261128';O=R/'tmp/redesign31/review';O.mkdir(parents=True,exist_ok=True)
-D=fitz.open(P/'main.pdf');assert len(D)==31
+R=Path(__file__).resolve().parents[1];P=R/'Slide_Apache_Spark_Beamer_Overleaf';A=R/'archive/v35-20261128';O=R/'tmp/deck-review';O.mkdir(parents=True,exist_ok=True)
+D=fitz.open(P/'main.pdf');assert len(D)==32
 issues=[]
 for i,page in enumerate(D):
  page.get_pixmap(matrix=fitz.Matrix(2.4,2.4)).save(O/f'page-{i+1:02}.png')
  s=page.get_text()
- if i and f'{i+1}/31' not in s:issues.append(f'Footer {i+1}')
+ if i and f'{i+1}/32' not in s:issues.append(f'Footer {i+1}')
  if page.get_images():issues.append(f'Raster image in slide {i+1}')
  for link in page.get_links():
   b=link['from']

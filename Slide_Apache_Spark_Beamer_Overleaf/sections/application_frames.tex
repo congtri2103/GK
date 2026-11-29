@@ -1,164 +1,77 @@
-% Phần ứng dụng bám theo CSDL_BaoCao (1).pdf, mục 2.6, trang in 33–39.
-% Slide mới 19; bổ sung theo báo cáo 2.6.1–2.6.4, trang in 34.
-\begin{frame}[t]{Spark được ứng dụng theo bốn hướng chính}
+% PHẦN 3: Ứng dụng của Spark — CSDL_BaoCao (1).pdf, mục 2.6.1–2.6.4, trang in 34.
+% Slide mới 19; thay slide tổng quan ứng dụng của bản 31 trang.
+\begin{frame}[t]{Phân tích dữ liệu lớn để lập báo cáo}
 \usebeamerfont{normal text}
 \begin{storycompact}
-\begin{tabularx}{\linewidth}{@{}L{31mm}L{32mm}Y@{}}\toprule
-\textbf{Ứng dụng} & \textbf{Thành phần Spark} & \textbf{Ví dụ trong báo cáo}\\\midrule
-Phân tích dữ liệu lớn & SQL/DataFrame & Tích hợp dữ liệu, tổng hợp doanh thu tháng\\[2mm]
-Học máy & MLlib & Phân nhóm khách hàng bằng K-means\\[2mm]
-Xử lý thời gian thực & Structured Streaming & Giám sát log/IoT, đếm lỗi theo cửa sổ\\[2mm]
-Ứng dụng khác & GraphX, MLlib & Phân tích quan hệ, gợi ý sản phẩm\\\bottomrule
-\end{tabularx}
-\end{storycompact}
-\end{frame}
-
-% Slide mới 20; slide v35: 21–22; báo cáo 2.6.5.1, trang in 35.
-\begin{frame}[t]{Northwind dùng để kiểm tra tính đúng}
-\usebeamerfont{normal text}
-\begin{storycompact}
-Northwind là dữ liệu mẫu Microsoft, từ 04/07/1996 đến 06/05/1998.\par
-Mục tiêu là kiểm tra tính đúng khi tích hợp bốn bảng.\par\vspace{4mm}
+Doanh nghiệp cần doanh thu theo tháng và sản phẩm nổi bật.\par\vspace{4mm}
 \begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
-\node[data,text width=22mm,minimum height=23mm] (c) at (0,0) {Customers\\91 dòng\\Khách hàng};
-\node[data,text width=22mm,minimum height=23mm] (o) at (29,0) {Orders\\830 dòng\\Đơn, ngày đặt};
-\node[data,text width=24mm,minimum height=23mm] (d) at (59,0) {OrderDetails\\2.155 dòng\\Hàng, lượng\\Giá, chiết khấu};
-\node[data,text width=22mm,minimum height=23mm] (p) at (88.5,0) {Products\\77 dòng\\Tên sản phẩm};
-\draw[arr] (c.north)--(0,16)--node[above]{CustomerID}(29,16)--(o.north);
-\draw[arr] (o.south)--(29,-16)--node[below]{OrderID}(59,-16)--(d.south);
-\draw[arr] (p.north)--(88.5,16)--node[above]{ProductID}(59,16)--(d.north);
+\node[data,text width=28mm,minimum height=22mm] (i) at (0,0) {Giao dịch\\Khách hàng\\Sản phẩm};
+\node[process,text width=31mm,minimum height=22mm] (s) at (39,0) {SQL/DataFrame\\Chuẩn hóa, nối\\Tổng hợp};
+\node[result,text width=28mm,minimum height=22mm] (o) at (78,0) {Doanh thu tháng\\Sản phẩm\\đóng góp cao};
+\draw[arr] (i)--(s);\draw[arr] (s)--(o);
 \end{tikzpicture}\end{center}
-\end{storycompact}
-\end{frame}
-
-% Slide mới 21; slide v35: 22–23; báo cáo 2.6.5.1–2.6.5.2, trang in 35–36.
-\begin{frame}[t]{Dữ liệu được kiểm tra trước khi tổng hợp}
-\usebeamerfont{normal text}
-\begin{storycompact}
-\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
-\node[data,text width=23mm,minimum height=19mm] (a) at (0,0) {Đọc CSV\\Schema chuỗi};
-\node[process,text width=23mm,minimum height=19mm] (b) at (29,0) {Chuyển kiểu\\Kiểm tra khóa};
-\node[process,text width=23mm,minimum height=19mm] (c) at (58,0) {Nối N:1\\Tính doanh thu};
-\node[result,text width=23mm,minimum height=19mm] (d) at (87,0) {Lọc\\Tổng hợp};
-\draw[arr] (a)--(b);\draw[arr] (b)--(c);\draw[arr] (c)--(d);
-\end{tikzpicture}\end{center}
-\vspace{3mm}
+\vspace{4mm}
 \begin{itemize}
-\item Kiểm tra ngày, giá, lượng và chiết khấu trước khi nối.
-\item Loại trùng hoàn toàn, cách ly xung đột và thiếu khóa ngoại.
-\item Giữ 2.155 dòng sau khi nối đúng quan hệ nhiều–một.
-\end{itemize}
-\vspace{2mm}
-Dùng giá bán tại từng dòng chi tiết đơn hàng.
-\[\mathrm{Revenue}=\mathrm{UnitPrice}\times\mathrm{Quantity}\times(1-\mathrm{Discount})\]
-\end{storycompact}
-\end{frame}
-
-% Slide mới 22; slide v35: 23–24; báo cáo 2.6.5.3, trang in 37.
-\begin{frame}[t]{Lọc và tổng hợp theo cùng phạm vi}
-\usebeamerfont{normal text}
-\begin{storycompact}
-\begin{block}{Phạm vi báo cáo}
-Khách France, đơn 01/01–31/12/1997; Top 5 sản phẩm.
-\end{block}
-\begin{tabularx}{\linewidth}{@{}L{27mm}Y@{}}\toprule
-\textbf{Đầu ra} & \textbf{Cách tính}\\\midrule
-KPI & Cộng doanh thu, lượng; đếm đơn/khách phân biệt.\\[1mm]
-Theo tháng & Gom theo cả năm và tháng của ngày đặt đơn.\\[1mm]
-Top sản phẩm & Doanh thu giảm dần, ProductID tăng khi bằng nhau.\\\bottomrule
-\end{tabularx}
-\vspace{3mm}
-\begin{itemize}
-\item Top N chỉ giới hạn sản phẩm, không giới hạn KPI.
-\item DataFrame và SQL được đối chiếu trên cùng bộ lọc.
+\item Xác định đơn vị tiền và cách tính chiết khấu.
+\item Kiểm tra khóa nối để tránh nhân bản giao dịch.
+\item Theo dõi giao dịch bị loại trước khi đọc biểu đồ.
 \end{itemize}
 \end{storycompact}
 \end{frame}
 
-% Slide mới 23; slide v35: 26; báo cáo 2.6.5.4, trang in 38.
-\begin{frame}[t]{Đọc kết quả theo đúng bộ lọc}
+% Slide mới 20; báo cáo 2.6.2, trang in 34.
+\begin{frame}[t]{Học máy để phân nhóm khách hàng}
 \usebeamerfont{normal text}
 \begin{storycompact}
-Bộ lọc chỉ lấy khách France và các đơn năm 1997.\par\vspace{2mm}
-\begin{columns}[T,onlytextwidth]
-\column{.53\textwidth}
+MLlib có thể phân nhóm khách hàng bằng K-means.\par\vspace{4mm}
 \begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
-\node[anchor=west,font=\bfseries] at (-13,12) {France 1997};
-\node[result,text width=24mm,minimum height=14mm] at (0,0) {Doanh thu\\45.263,3825};
-\node[data,text width=24mm,minimum height=14mm] at (30,0) {Số đơn\\39};
-\node[data,text width=24mm,minimum height=14mm] at (0,-18) {Số khách\\9};
-\node[data,text width=24mm,minimum height=14mm] at (30,-18) {Lượng bán\\1.807};
+\node[data,text width=28mm,minimum height=20mm] (i) at (0,0) {Tần suất mua\\Giá trị giao dịch};
+\node[process,text width=31mm,minimum height=20mm] (s) at (39,0) {Chuẩn hóa\\K-means};
+\node[result,text width=28mm,minimum height=20mm] (o) at (78,0) {Nhóm khách\\có hành vi\\gần nhau};
+\draw[arr] (i)--(s);\draw[arr] (s)--(o);
 \end{tikzpicture}\end{center}
-
-\column{.43\textwidth}
-\textbf{Toàn bộ dữ liệu}\par\smallskip\begin{tabularx}{\linewidth}{@{}Yr@{}}\toprule
-\textbf{Chỉ số} & \textbf{Giá trị}\\\midrule
-Doanh thu & 1.265.793,0395\\[.7mm]
-Đơn & 830\\[.7mm]
-Khách & 89\\[.7mm]
-Lượng & 51.317\\\bottomrule
-\end{tabularx}
-
-\end{columns}
-
-\vspace{2mm}Tháng 12 cao nhất với 7.365,36 doanh thu.\par
-Carnarvon Tigers dẫn Top 5 với 7.456,25 và lượng 128.\par
-\end{storycompact}
-\end{frame}
-
-% Slide mới 24; slide v35: 24; báo cáo 2.6.5.5, trang in 39.
-\begin{frame}[t]{Quan sát kế hoạch Spark trong chế độ local}
-\usebeamerfont{normal text}
-\begin{storycompact}
-\begin{tabularx}{\linewidth}{@{}L{40mm}Y@{}}\toprule
-\textbf{Nút trong kế hoạch} & \textbf{Ý nghĩa đã quan sát}\\\midrule
-InMemoryTableScan & Đọc dữ liệu đã cache để tái sử dụng.\\[1mm]
-BroadcastHashJoin & Nối với bản sao bảng nhỏ gửi tới executor.\\[1mm]
-HashAggregate, Exchange & Gom nhóm và phân phối dữ liệu theo khóa.\\[1mm]
-AQEShuffleRead & Đọc dữ liệu shuffle sau điều chỉnh AQE.\\\bottomrule
-\end{tabularx}
-\vspace{3mm}
+\vspace{4mm}
 \begin{itemize}
-\item Minh họa chạy \InlineCode{local[4]} trên Windows, chỉ dùng DataFrame/SQL.
-\item Chưa kiểm chứng cluster, streaming hay tăng tốc so với MapReduce.
+\item Tạo đặc trưng từ hành vi giao dịch của khách.
+\item Chuẩn hóa để giảm ảnh hưởng khác biệt thang đo.
+\item Đánh giá ý nghĩa từng nhóm trước khi sử dụng.
 \end{itemize}
 \end{storycompact}
 \end{frame}
 
-% ===== PHẦN 4: DEMO =====
-\section{4. Demo}
-% Slide mới 25; slide v35: 25, 27.
-\begin{frame}[t]{Đối chiếu kết quả trước khi xem demo}
+% Slide mới 21; báo cáo 2.6.3, trang in 34.
+\begin{frame}[t]{Xử lý thời gian thực để giám sát}
 \usebeamerfont{normal text}
 \begin{storycompact}
-\begin{columns}[T,onlytextwidth]
-\column{.51\textwidth}
-\textbf{Căn cứ tin cậy}\par\vspace{2mm}\begin{tabularx}{\linewidth}{@{}L{20mm}Y@{}}\toprule
-\textbf{Kiểm tra} & \textbf{Đối chiếu}\\\midrule
-Số dòng & Khớp nguồn, giữ 2.155 dòng sales\\[.7mm]
-Hai API & DataFrame và SQL cho cùng kết quả\\[.7mm]
-Tính độc lập & Đối chiếu phép tính Decimal\\[.7mm]
-Tệp xuất & Ghi rồi đọc lại khớp dữ liệu\\\bottomrule
-\end{tabularx}
-
-\column{.45\textwidth}
-\textbf{Demo trực tiếp}\par\vspace{2mm}\begin{enumerate}
-\item Chọn France, năm 1997 và Top 5.
-\item Bấm Phân tích rồi xem KPI, biểu đồ.
-\item Mở tab “Spark hoạt động” để xem kế hoạch.
-\item Tải báo cáo để đối chiếu bộ lọc.
-\end{enumerate}
-\end{columns}
+Structured Streaming nhận sự kiện từ Kafka.\par\vspace{4mm}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[data,text width=28mm,minimum height=19mm] (i) at (0,0) {Sự kiện\\log/IoT};
+\node[process,text width=31mm,minimum height=19mm] (s) at (39,0) {Đếm lỗi\\theo cửa sổ};
+\node[result,text width=28mm,minimum height=19mm] (o) at (78,0) {Bảng giám sát\\cập nhật};
+\draw[arr] (i)--(s);\draw[arr] (s)--(o);
+\end{tikzpicture}\end{center}
+\vspace{4mm}
+\begin{itemize}
+\item Nhịp kích hoạt (trigger) ảnh hưởng độ trễ cập nhật.
+\item Thời gian sự kiện và watermark giúp quản lý dữ liệu trễ.
+\item Nơi ghi và checkpoint cần được cấu hình để phục hồi.
+\end{itemize}
 \end{storycompact}
 \end{frame}
 
-
-% TODO-DEMO: chèn ảnh sau khi chạy lại demo.
-% Các ảnh gốc vẫn được giữ trong figures; hai frame sau không được biên dịch.
-% \begin{frame}[t]{Giao diện báo cáo sau lần chạy mới}
-% \includegraphics[width=\linewidth]{figures/dashboard_france_1997.jpg}
-% \end{frame}
-% TODO-DEMO: chèn ảnh sau khi chạy lại demo.
-% \begin{frame}[t]{Kế hoạch thực thi sau lần chạy mới}
-% \includegraphics[width=\linewidth]{figures/spark_ui_jobs_france_1997.jpg}
-% \end{frame}
+% Slide mới 22; báo cáo 2.6.4, trang in 34.
+\begin{frame}[t]{Ứng dụng khác: quan hệ và gợi ý sản phẩm}
+\usebeamerfont{normal text}
+\begin{storycompact}
+\begin{tabularx}{\linewidth}{@{}L{31mm}L{20mm}Y@{}}\toprule
+\textbf{Ứng dụng} & \textbf{Thư viện} & \textbf{Dữ liệu và kết quả}\\\midrule
+Phân tích quan hệ & GraphX & Liên kết giữa tài khoản hoặc trang web.\\[4mm]
+Gợi ý sản phẩm & MLlib & Đề xuất sản phẩm từ dữ liệu tương tác.\\\bottomrule
+\end{tabularx}
+\vspace{5mm}
+\begin{itemize}
+\item GraphX mô hình hóa đối tượng và quan hệ bằng đỉnh, cạnh.
+\item Chọn thư viện theo dạng dữ liệu và yêu cầu đầu ra.
+\end{itemize}
+\end{storycompact}
+\end{frame}
