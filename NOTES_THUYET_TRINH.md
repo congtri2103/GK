@@ -223,12 +223,13 @@ https://hadoop.apache.org/docs/r3.4.0/hadoop-mapreduce-client/hadoop-mapreduce-c
 [Sources]
 https://spark.apache.org/docs/3.5.8/
 
-## Slide 30. Thực nghiệm local chưa đủ để suy rộng (25 giây)
+## Slide 30. Hạn chế của thực nghiệm và lưu ý khi sử dụng Spark (25 giây)
 
-Bằng chứng hiện có giới hạn ở Northwind chạy local; chưa thử vượt RAM, cluster, tăng tốc, luồng thật hay mất node. collect quá lớn có thể làm driver tràn RAM, lệch khóa làm shuffle/task chậm, cache phải có unpersist và cơ chế trạng thái/phục hồi cần kiểm tra. Những giới hạn này quyết định phép thử tiếp theo, không phủ nhận vai trò của minh họa đã có.
+Thực nghiệm đã chạy Northwind trên một máy, chưa đo hiệu năng/tăng tốc, xử lý vượt RAM, nhiều máy, luồng hay phục hồi. Khi dùng Spark, collect có thể gây tràn RAM driver; lệch dữ liệu và shuffle có thể làm chậm xử lý. Giải phóng cache bằng unpersist() khi dùng xong và kiểm tra trạng thái xử lý sau sự cố.
 
 [Sources]
-https://spark.apache.org/docs/3.5.8/tuning.html
+Nội dung và bố cục theo ảnh tham chiếu người dùng yêu cầu cho slide 30; đối chiếu phạm vi local với báo cáo mục 2.6.5.5.
+
 
 ## Slide 31. Báo cáo cần dữ liệu và xử lý đúng (25 giây)
 

@@ -84,7 +84,7 @@ Demo rút gọn các chi tiết tổng hợp/kế hoạch vào lời nói và b�
 
 - Năm phần chính, Spark có hai subsection; không thêm trang ngăn cách hoặc câu chốt riêng cuối slide.
 - Bảng France/Germany của phần kiến thức giữ đúng kết quả 80/30; không đồng nhất ví dụ này với giao dịch Northwind.
-- Font và cỡ chữ giữ nguyên. Tối đa 60 từ chữ/frame, bốn gạch đầu dòng/frame, 14 từ/gạch; biểu đồ, bảng và mã không tính vào chữ.
+- Giữ font/cỡ chữ chung; riêng slide 30 theo ảnh mới: nền tối, hai cột cân, tiêu đề 14,4 pt đậm để giữ một dòng, nội dung 12 pt. Giới hạn thông thường 60 từ/frame; slide 30 có ngoại lệ tối đa 130 từ để giữ đủ nội dung người dùng cung cấp. Bảng, sơ đồ và mã không tính vào chữ.
 - Ảnh demo gốc vẫn còn nguyên byte, chưa nhúng. Các frame chờ ảnh ở demo_frames.tex được comment với TODO-DEMO.
 - GraphX dùng Scala; Streaming, MLlib và GraphX là hướng mở rộng, không phải thư viện đã triển khai trong demo.
 
@@ -95,3 +95,7 @@ Chỉnh slide không chạy lại Spark/Streamlit do repo thiếu mã và dữ l
 Kiểm tra tĩnh bằng python3 scripts/verify_deck.py; kiểm tra PDF/render bằng scripts/verify_pdf.py. PDF hiện tại có 32 trang với footer n/32; bìa so theo pixel với v35, kiểm tra số liệu, tài nguyên gốc, chữ ngoài trang, ký tự thiếu và log. Ảnh rà soát ở tmp/deck-review; log ở Slide_Apache_Spark_Beamer_Overleaf/build.
 
 Thông báo font Type 1 seac (obsolete endchar) đã có từ bản v35; không phải lỗi tiếng Việt. Đã biên dịch thành công main (32 trang), application (4 trang) và demo (4 trang). Kiểm tra tĩnh và PDF đều đạt; đã xem trực quan các slide mới, mục lục và trang cuối. Bìa và phần kiến thức Spark giữ nguyên; hai PDF riêng khớp nội dung trong main. Không có box tràn, ký tự thiếu hay LaTeX Warning.
+
+## Cập nhật riêng slide 30 theo ảnh tham chiếu
+
+Thay tiêu đề bằng “Hạn chế của thực nghiệm và lưu ý khi sử dụng Spark”; nền tối, hai cột có tiêu đề xanh và đường kẻ xám. Trái là đã/chưa thực hiện; phải là Collect, Data Skew/Shuffle, Cache với unpersist() và phục hồi. Đã biên dịch và kiểm tra log/PDF đạt, không tràn; đối chiếu từng trang theo pixel với bản Git trước cho thấy chỉ trang 30 thay đổi. Tổng vẫn 32 trang.

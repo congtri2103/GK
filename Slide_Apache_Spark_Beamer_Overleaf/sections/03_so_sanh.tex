@@ -69,30 +69,47 @@ Phù hợp & Tương tác, lặp, ML, luồng & Lô một lượt, mã sẵn có
 \end{storycompact}
 \end{frame}
 
-% Slide mới 30; slide v35: 32.
-\begin{frame}[t]{Thực nghiệm local chưa đủ để suy rộng}
-\usebeamerfont{normal text}
+% Slide mới 30; slide v35: 32. Theo đúng nội dung/bố cục ảnh tham chiếu người dùng.
+\begingroup
+\definecolor{slideThirtyBackground}{RGB}{13,13,13}
+\definecolor{slideThirtyText}{RGB}{230,230,230}
+\definecolor{slideThirtyHeading}{RGB}{100,100,255}
+\setbeamercolor{background canvas}{bg=slideThirtyBackground}
+\setbeamercolor{normal text}{fg=slideThirtyText,bg=slideThirtyBackground}
+\setbeamercolor{itemize/enumerate body}{fg=slideThirtyText}
+\setbeamercolor{footline}{fg=slideThirtyText,bg=slideThirtyBackground}
+\setbeamerfont{frametitle}{family=\sffamily,size=\fontsize{14.4}{17.3}\selectfont,series=\bfseries}
+\setbeamertemplate{itemize item}{\textcolor{slideThirtyText}{$\bullet$}}
+\begin{frame}[t]{Hạn chế của thực nghiệm và lưu ý khi sử dụng Spark}
+\usebeamerfont{normal text}\color{slideThirtyText}
 \begin{storycompact}
 \begin{columns}[T,onlytextwidth]
-\column{.56\textwidth}
-\begin{tabularx}{\linewidth}{@{}L{21mm}Y@{}}\toprule
-\textbf{Phạm vi} & \textbf{Bằng chứng}\\\midrule
-Đã kiểm tra & Northwind trên một máy\\[.7mm]
-Chưa đo & Mức tăng tốc\\[.7mm]
-Chưa thử & Vượt RAM, cụm, luồng thật, mất nút\\\bottomrule
-\end{tabularx}
-
-\column{.40\textwidth}
+\column{.485\textwidth}
+\textcolor{slideThirtyHeading}{\textbf{Hạn chế thực nghiệm}}\par
+\vspace{2mm}\textcolor{white!20!black}{\rule{\linewidth}{.4pt}}\par\vspace{2mm}
+\textbf{Đã thực hiện}\par\vspace{1mm}
+- Northwind trên một máy.\par\vspace{2mm}
+\textbf{Chưa thực hiện}\par\vspace{1mm}
+\setlength{\leftmargini}{3mm}
 \begin{itemize}
-\item \InlineCode{collect} kéo dữ liệu về driver, có thể tràn RAM.
-\item Lệch khóa hoặc shuffle lớn có thể làm task chậm.
-\item Cache chiếm RAM nên cần \InlineCode{unpersist} khi dùng xong.
-\item Trạng thái cần được kiểm tra khi thử phục hồi.
+\color{slideThirtyText}
+\setlength{\itemsep}{1mm}
+\item Đo hiệu năng và mức tăng tốc.
+\item Xử lý dữ liệu vượt RAM.
+\item Triển khai trên nhiều máy.
+\item Xử lý luồng và thử nghiệm phục hồi.
 \end{itemize}
-
+\column{.485\textwidth}
+\textcolor{slideThirtyHeading}{\textbf{Lưu ý khi sử dụng Spark}}\par
+\vspace{2mm}\textcolor{white!20!black}{\rule{\linewidth}{.4pt}}\par\vspace{2mm}
+\textbf{Collect:} Có thể gây tràn RAM Driver.\par\vspace{3mm}
+\textbf{Data Skew và Shuffle:} Có thể làm chậm xử lý.\par\vspace{3mm}
+\textbf{Cache:} Giải phóng bằng \colorbox{white!8!black}{\InlineCode{unpersist()}} khi dùng xong.\par\vspace{3mm}
+\textbf{Phục hồi:} Kiểm tra trạng thái xử lý sau sự cố.
 \end{columns}
 \end{storycompact}
 \end{frame}
+\endgroup
 
 % Slide mới 31; slide v35: 33.
 \begin{frame}[t]{Báo cáo cần dữ liệu và xử lý đúng}
