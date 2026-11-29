@@ -84,7 +84,7 @@ Demo rút gọn các chi tiết tổng hợp/kế hoạch vào lời nói và b�
 
 - Năm phần chính, Spark có hai subsection; không thêm trang ngăn cách hoặc câu chốt riêng cuối slide.
 - Bảng France/Germany của phần kiến thức giữ đúng kết quả 80/30; không đồng nhất ví dụ này với giao dịch Northwind.
-- Giữ font/cỡ chữ chung; riêng slide 30 theo ảnh mới: nền tối, hai cột cân, tiêu đề 14,4 pt đậm để giữ một dòng, nội dung 12 pt. Giới hạn thông thường 60 từ/frame; slide 30 có ngoại lệ tối đa 130 từ để giữ đủ nội dung người dùng cung cấp. Bảng, sơ đồ và mã không tính vào chữ.
+- Giữ font/cỡ chữ chung; riêng slide 30 theo ảnh mới: nền trắng/chữ đen như slide 29, hai cột cân, tiêu đề 17 pt nét thường trên nền xanh, nội dung 12 pt. Giới hạn thông thường 60 từ/frame; slide 30 có ngoại lệ tối đa 130 từ để giữ đủ nội dung người dùng cung cấp. Bảng, sơ đồ và mã không tính vào chữ.
 - Ảnh demo gốc vẫn còn nguyên byte, chưa nhúng. Các frame chờ ảnh ở demo_frames.tex được comment với TODO-DEMO.
 - GraphX dùng Scala; Streaming, MLlib và GraphX là hướng mở rộng, không phải thư viện đã triển khai trong demo.
 
@@ -98,4 +98,6 @@ Thông báo font Type 1 seac (obsolete endchar) đã có từ bản v35; không 
 
 ## Cập nhật riêng slide 30 theo ảnh tham chiếu
 
-Thay tiêu đề bằng “Hạn chế của thực nghiệm và lưu ý khi sử dụng Spark”; nền tối, hai cột có tiêu đề xanh và đường kẻ xám. Trái là đã/chưa thực hiện; phải là Collect, Data Skew/Shuffle, Cache với unpersist() và phục hồi. Đã biên dịch và kiểm tra log/PDF đạt, không tràn; đối chiếu từng trang theo pixel với bản Git trước cho thấy chỉ trang 30 thay đổi. Tổng vẫn 32 trang.
+Thay tiêu đề bằng “Hạn chế của thực nghiệm và lưu ý khi sử dụng Spark”; nền trắng, chữ đen, tiêu đề trắng trên nền xanh như slide 29; hai cột có đường kẻ xám. Trái là đã/chưa thực hiện; phải là Collect, Data Skew/Shuffle, Cache với unpersist() và phục hồi. Đã biên dịch và kiểm tra log/PDF đạt, không tràn; đối chiếu từng trang theo pixel với bản Git trước cho thấy chỉ trang 30 thay đổi. Tổng vẫn 32 trang.
+
+Cập nhật phông nền/chữ slide 30 theo ảnh slide 29: bỏ toàn bộ nền tối, dùng font sans của bộ slide và tiêu đề nét thường. Nội dung và bố cục hai cột giữ nguyên. Đã biên dịch, kiểm tra log/PDF đạt; so pixel xác nhận 31 trang khác không thay đổi.

@@ -71,28 +71,21 @@ Phù hợp & Tương tác, lặp, ML, luồng & Lô một lượt, mã sẵn có
 
 % Slide mới 30; slide v35: 32. Theo đúng nội dung/bố cục ảnh tham chiếu người dùng.
 \begingroup
-\definecolor{slideThirtyBackground}{RGB}{13,13,13}
-\definecolor{slideThirtyText}{RGB}{230,230,230}
-\definecolor{slideThirtyHeading}{RGB}{100,100,255}
-\setbeamercolor{background canvas}{bg=slideThirtyBackground}
-\setbeamercolor{normal text}{fg=slideThirtyText,bg=slideThirtyBackground}
-\setbeamercolor{itemize/enumerate body}{fg=slideThirtyText}
-\setbeamercolor{footline}{fg=slideThirtyText,bg=slideThirtyBackground}
-\setbeamerfont{frametitle}{family=\sffamily,size=\fontsize{14.4}{17.3}\selectfont,series=\bfseries}
-\setbeamertemplate{itemize item}{\textcolor{slideThirtyText}{$\bullet$}}
+\setbeamerfont{frametitle}{family=\sffamily,size=\fontsize{17}{20.7}\selectfont,series=\mdseries}
+\setbeamertemplate{itemize item}{$\bullet$}
 \begin{frame}[t]{Hạn chế của thực nghiệm và lưu ý khi sử dụng Spark}
-\usebeamerfont{normal text}\color{slideThirtyText}
+\usebeamerfont{normal text}\color{black}
 \begin{storycompact}
 \begin{columns}[T,onlytextwidth]
 \column{.485\textwidth}
-\textcolor{slideThirtyHeading}{\textbf{Hạn chế thực nghiệm}}\par
+\textcolor{black}{\textbf{Hạn chế thực nghiệm}}\par
 \vspace{2mm}\textcolor{white!20!black}{\rule{\linewidth}{.4pt}}\par\vspace{2mm}
 \textbf{Đã thực hiện}\par\vspace{1mm}
 - Northwind trên một máy.\par\vspace{2mm}
 \textbf{Chưa thực hiện}\par\vspace{1mm}
 \setlength{\leftmargini}{3mm}
 \begin{itemize}
-\color{slideThirtyText}
+\color{black}
 \setlength{\itemsep}{1mm}
 \item Đo hiệu năng và mức tăng tốc.
 \item Xử lý dữ liệu vượt RAM.
@@ -100,11 +93,11 @@ Phù hợp & Tương tác, lặp, ML, luồng & Lô một lượt, mã sẵn có
 \item Xử lý luồng và thử nghiệm phục hồi.
 \end{itemize}
 \column{.485\textwidth}
-\textcolor{slideThirtyHeading}{\textbf{Lưu ý khi sử dụng Spark}}\par
+\textcolor{black}{\textbf{Lưu ý khi sử dụng Spark}}\par
 \vspace{2mm}\textcolor{white!20!black}{\rule{\linewidth}{.4pt}}\par\vspace{2mm}
 \textbf{Collect:} Có thể gây tràn RAM Driver.\par\vspace{3mm}
 \textbf{Data Skew và Shuffle:} Có thể làm chậm xử lý.\par\vspace{3mm}
-\textbf{Cache:} Giải phóng bằng \colorbox{white!8!black}{\InlineCode{unpersist()}} khi dùng xong.\par\vspace{3mm}
+\textbf{Cache:} Giải phóng bằng \colorbox{black!7}{\InlineCode{unpersist()}} khi dùng xong.\par\vspace{3mm}
 \textbf{Phục hồi:} Kiểm tra trạng thái xử lý sau sự cố.
 \end{columns}
 \end{storycompact}
