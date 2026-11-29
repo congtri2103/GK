@@ -52,20 +52,19 @@ Minh họa cùng phép lọc, nối và tổng hợp trên hai engine.\par\vspac
 \end{storycompact}
 \end{frame}
 
-% Slide mới 29; slide v35: 30–31.
-\begin{frame}[t]{Chọn engine theo tác vụ và tài nguyên}
+% Slide mới 29; slide v35: 30–31. Nội dung bảng theo ảnh tham chiếu người dùng.
+\begin{frame}[t]{So sánh Spark và MapReduce}
 \usebeamerfont{normal text}
 \begin{storycompact}
 \begin{tabularx}{\linewidth}{@{}L{25mm}YY@{}}\toprule
 \textbf{Tiêu chí} & \textbf{Spark} & \textbf{MapReduce}\\\midrule
-Mô hình & DAG liền mạch & Map–shuffle–reduce\\[1.5mm]
-Trung gian & RAM/cache, có thể ghi đĩa & Ghi đĩa giữa các job\\[1.5mm]
-Lặp, tương tác & Tái dùng kết quả & Chạy chuỗi job tiếp\\[1.5mm]
-API, thư viện & SQL, Streaming, MLlib & Map/reduce, công cụ khác\\[1.5mm]
-Tài nguyên & RAM, CPU, mạng & I/O, đĩa, CPU\\[1.5mm]
-Phù hợp & Tương tác, lặp, ML, luồng & Lô một lượt, mã sẵn có\\\bottomrule
+Mô hình thực thi & DAG & Map – Shuffle – Reduce\\[1mm]
+Dữ liệu trung gian & RAM, Cache hoặc đĩa & Ghi đĩa giữa các Job\\[1mm]
+Tính toán lặp & Tái sử dụng dữ liệu & Thực hiện các Job tiếp theo\\[1mm]
+Thư viện hỗ trợ & SQL, Streaming, MLlib & Map, Reduce và công cụ khác\\[1mm]
+Tài nguyên & Chú trọng RAM, CPU và mạng & Chú trọng đọc ghi đĩa và CPU\\[1mm]
+Ứng dụng phù hợp & Phân tích tương tác, học máy, xử lý luồng & Xử lý dữ liệu theo lô\\\bottomrule
 \end{tabularx}
-
 \end{storycompact}
 \end{frame}
 

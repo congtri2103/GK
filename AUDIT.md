@@ -107,3 +107,9 @@ Cập nhật phông nền/chữ slide 30 theo ảnh slide 29: bỏ toàn bộ n�
 Đổi tiêu đề thành “Kết luận và hướng phát triển”. Khối 1 có ba ý Big Data, Apache Spark, Northwind; khối 2 có bốn hướng: dữ liệu lớn, cluster, phục hồi và Streaming/Machine Learning. Giữ nền trắng và font chung, không dùng nền tối của ảnh tham chiếu. Không đổi số trang hoặc các phần khác.
 
 Kiểm tra cuối slide 31: đầy đủ ba kết luận và bốn hướng phát triển đúng câu trong ảnh; không tràn hoặc thiếu ký tự. So pixel với PDF trước khi sửa xác nhận chỉ trang 31 thay đổi, tổng 32 trang.
+
+## Cập nhật riêng slide 29 theo ảnh tham chiếu
+
+Đổi tiêu đề thành “So sánh Spark và MapReduce”; thay đủ sáu hàng theo ảnh: mô hình thực thi, dữ liệu trung gian, tính toán lặp, thư viện hỗ trợ, tài nguyên và ứng dụng phù hợp. Giữ nền trắng, chữ đen, font và màu tiêu đề chung; tổng 32 trang.
+
+Kiểm tra cuối slide 29: bảng đủ sáu tiêu chí theo ảnh, không tràn trang hoặc thiếu ký tự. So pixel xác nhận chỉ trang 29 thay đổi; tổng vẫn 32 trang.

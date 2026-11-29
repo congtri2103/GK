@@ -216,12 +216,13 @@ Cùng thao tác lọc, nối và tổng hợp được tổ chức thành các j
 [Sources]
 https://hadoop.apache.org/docs/r3.4.0/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html
 
-## Slide 29. Chọn engine theo tác vụ và tài nguyên (30 giây)
+## Slide 29. So sánh Spark và MapReduce (30 giây)
 
-Đọc bảng từ mô hình và trung gian đến tác vụ lặp, API/thư viện, tài nguyên và tình huống phù hợp. Spark thuận cho tương tác, lặp, máy học hoặc luồng khi tài nguyên phù hợp; MapReduce có thể hợp lý với lô một lượt và mã/vận hành sẵn có. Khi cần lưu trữ và cấp tài nguyên Hadoop, có thể phối hợp HDFS + YARN + Spark; mọi so tốc độ phải cùng điều kiện đo.
+So sánh theo sáu tiêu chí trong ảnh: mô hình thực thi, dữ liệu trung gian, tính toán lặp, thư viện hỗ trợ, tài nguyên và ứng dụng phù hợp. Spark mô tả DAG, tái dùng dữ liệu qua cache ở RAM hoặc đĩa; MapReduce tổ chức map–shuffle–reduce và ghi trung gian giữa các job. Hai hệ đều xử lý được dữ liệu theo lô; bảng nhấn mạnh điểm phù hợp của Spark với tương tác, học máy và luồng, không phải phép đo khẳng định tốc độ.
 
 [Sources]
-https://spark.apache.org/docs/3.5.8/
+Nội dung bảng theo ảnh tham chiếu người dùng yêu cầu cho slide 29; giữ phông nền/chữ của bộ slide.
+
 
 ## Slide 30. Hạn chế của thực nghiệm và lưu ý khi sử dụng Spark (25 giây)
 
